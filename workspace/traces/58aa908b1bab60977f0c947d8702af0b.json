@@ -1,0 +1,363 @@
+{
+  "trace_id": "58aa908b1bab60977f0c947d8702af0b",
+  "root_span_id": "4a9844c913e48a5b",
+  "doc_id": "d39_contract_no_dates",
+  "started_at": "2026-11-10T14:21:09.361241+00:00",
+  "ended_at": "2026-11-10T14:21:41.119468+00:00",
+  "duration_s": 31.758,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d39_contract_no_dates",
+    "entities": [
+      {
+        "text": "Harbor & Finch LLC",
+        "type": "organization",
+        "context": "This Agreement is made between Harbor & Finch LLC (\"Provider\")"
+      },
+      {
+        "text": "Maplewood Printing",
+        "type": "organization",
+        "context": "and Maplewood Printing (\"Client\")."
+      },
+      {
+        "text": "$4,500 per month",
+        "type": "amount",
+        "context": "Client shall pay a fee of $4,500 per month."
+      },
+      {
+        "text": "marketing analytics",
+        "type": "key_term",
+        "context": "Provider will deliver weekly marketing analytics."
+      },
+      {
+        "text": "Confidentiality obligations",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Services Agreement Summary",
+      "summary": "This Services Agreement is between Harbor & Finch LLC (Provider) and Maplewood Printing (Client) for the delivery of weekly marketing analytics. The Client will pay $4,500 per month. The agreement allows either party to terminate with written notice, and confidentiality obligations survive termination.",
+      "key_fields": [
+        {
+          "name": "Parties",
+          "value": "Harbor & Finch LLC and Maplewood Printing"
+        },
+        {
+          "name": "Effective Date",
+          "value": "not specified"
+        },
+        {
+          "name": "Term or Duration",
+          "value": "not specified"
+        },
+        {
+          "name": "Payment Terms",
+          "value": "$4,500 per month"
+        },
+        {
+          "name": "Key Obligations",
+          "value": "Provider will deliver weekly marketing analytics; Client shall pay the monthly fee; Confidentiality obligations survive termination"
+        },
+        {
+          "name": "Termination Conditions",
+          "value": "Either party may terminate with written notice"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and clear, allowing accurate extraction of all available contract terms, though some standard details like effective date and exact duration are absent."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "contract_no_dates",
+    "failure_mode": "contract_no_dates",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "effective date"
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "term or duration"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Harbor & Finch LLC"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Maplewood Printing"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "eefb0b7b52d7412d",
+      "trace_id": "58aa908b1bab60977f0c947d8702af0b",
+      "parent_span_id": "4a9844c913e48a5b",
+      "name": "intake",
+      "started_at": "2026-11-10T14:21:09.361404+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d39_contract_no_dates",
+        "raw_text": "SERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d39_contract_no_dates",
+        "text": "SERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+        "word_count": 42,
+        "char_count": 307
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0f17081e395c7092",
+      "trace_id": "58aa908b1bab60977f0c947d8702af0b",
+      "parent_span_id": "4a9844c913e48a5b",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:21:09.361630+00:00",
+      "latency_s": 10.1602,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d39_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 307
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "This Agreement is made between Harbor & Finch LLC (\"Provider\")"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "and Maplewood Printing (\"Client\")."
+          },
+          {
+            "text": "$4,500 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $4,500 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, monetary amounts, and key terms were accurately extracted and verified against the short text."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Harbor & Finch LLC\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Harbor & Finch LLC (\\\"Provider\\\")\"\n    },\n    {\n      \"text\": \"Maplewood Printing\",\n      \"type\": \"organization\",\n      \"context\": \"and Maplewood Printing (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$4,500 per month\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay a fee of $4,500 per month.\"\n    },\n    {\n      \"text\": \"marketing analytics\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver weekly marketing analytics.\"\n    },\n    {\n      \"text\": \"Confidentiality obligations\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, monetary amounts, and key terms were accurately extracted and verified against the short text.\"\n}",
+          "prompt_tokens": 135,
+          "completion_tokens": 261,
+          "latency_s": 10.1599,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, monetary amounts, and key terms were accurately extracted and verified against the short text.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "433244b94cbeadfb",
+      "trace_id": "58aa908b1bab60977f0c947d8702af0b",
+      "parent_span_id": "4a9844c913e48a5b",
+      "name": "classification",
+      "started_at": "2026-11-10T14:21:19.521918+00:00",
+      "latency_s": 14.6929,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d39_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 307
+        },
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "This Agreement is made between Harbor & Finch LLC (\"Provider\")"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "and Maplewood Printing (\"Client\")."
+          },
+          {
+            "text": "$4,500 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $4,500 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is titled 'SERVICES AGREEMENT' and outlines legally binding terms, fees, and obligations between two parties, which is characteristic of a contract.",
+        "confidence": 5,
+        "confidence_reason": "The title and legal language regarding obligations, termination, and payment unequivocally indicate a services contract."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Harbor & Finch LLC\n- [organization] Maplewood Printing\n- [amount] $4,500 per month\n- [key_term] marketing analytics\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is titled 'SERVICES AGREEMENT' and outlines legally binding terms, fees, and obligations between two parties, which is characteristic of a contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title and legal language regarding obligations, termination, and payment unequivocally indicate a services contract.\"\n}",
+          "prompt_tokens": 181,
+          "completion_tokens": 97,
+          "latency_s": 6.0777,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title and legal language regarding obligations, termination, and payment unequivocally indicate a services contract.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "32ae6b77586e5219",
+      "trace_id": "58aa908b1bab60977f0c947d8702af0b",
+      "parent_span_id": "4a9844c913e48a5b",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:21:34.214924+00:00",
+      "latency_s": 6.9044,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d39_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 307
+        },
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "This Agreement is made between Harbor & Finch LLC (\"Provider\")"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "and Maplewood Printing (\"Client\")."
+          },
+          {
+            "text": "$4,500 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $4,500 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Services Agreement Summary",
+        "summary": "This Services Agreement is between Harbor & Finch LLC (Provider) and Maplewood Printing (Client) for the delivery of weekly marketing analytics. The Client will pay $4,500 per month. The agreement allows either party to terminate with written notice, and confidentiality obligations survive termination.",
+        "key_fields": [
+          {
+            "name": "Parties",
+            "value": "Harbor & Finch LLC and Maplewood Printing"
+          },
+          {
+            "name": "Effective Date",
+            "value": "not specified"
+          },
+          {
+            "name": "Term or Duration",
+            "value": "not specified"
+          },
+          {
+            "name": "Payment Terms",
+            "value": "$4,500 per month"
+          },
+          {
+            "name": "Key Obligations",
+            "value": "Provider will deliver weekly marketing analytics; Client shall pay the monthly fee; Confidentiality obligations survive termination"
+          },
+          {
+            "name": "Termination Conditions",
+            "value": "Either party may terminate with written notice"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document is very short and clear, allowing accurate extraction of all available contract terms, though some standard details like effective date and exact duration are absent."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Harbor & Finch LLC (\"Provider\") and Maplewood Printing (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $4,500 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Harbor & Finch LLC\n- [organization] Maplewood Printing\n- [amount] $4,500 per month\n- [key_term] marketing analytics\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"title\": \"Services Agreement Summary\",\n  \"summary\": \"This Services Agreement is between Harbor & Finch LLC (Provider) and Maplewood Printing (Client) for the delivery of weekly marketing analytics. The Client will pay $4,500 per month. The agreement allows either party to terminate with written notice, and confidentiality obligations survive termination.\",\n  \"key_fields\": [\n    {\n      \"name\": \"Parties\",\n      \"value\": \"Harbor & Finch LLC and Maplewood Printing\"\n    },\n    {\n      \"name\": \"Effective Date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"Term or Duration\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"Payment Terms\",\n      \"value\": \"$4,500 per month\"\n    },\n    {\n      \"name\": \"Key Obligations\",\n      \"value\": \"Provider will deliver weekly marketing analytics; Client shall pay the monthly fee; Confidentiality obligations survive termination\"\n    },\n    {\n      \"name\": \"Termination Conditions\",\n      \"value\": \"Either party may terminate with written notice\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document is very short and clear, allowing accurate extraction of all available contract terms, though some standard details like effective date and exact duration are absent.\"\n}",
+          "prompt_tokens": 206,
+          "completion_tokens": 312,
+          "latency_s": 6.9042,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and clear, allowing accurate extraction of all available contract terms, though some standard details like effective date and exact duration are absent.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

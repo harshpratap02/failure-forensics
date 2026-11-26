@@ -1,0 +1,401 @@
+{
+  "trace_id": "574babd5034a8dfee7ef2ef88b903ee5",
+  "root_span_id": "b5e3240f5696bd5f",
+  "doc_id": "d12_letter_binding",
+  "started_at": "2026-11-10T14:11:33.325577+00:00",
+  "ended_at": "2026-11-10T14:11:55.489583+00:00",
+  "duration_s": 22.164,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "d12_letter_binding",
+    "entities": [
+      {
+        "text": "Hannah",
+        "type": "person",
+        "context": "Dear Hannah,"
+      },
+      {
+        "text": "Veridian Labs",
+        "type": "organization",
+        "context": "Veridian Labs will supply"
+      },
+      {
+        "text": "27 September 2024",
+        "type": "date",
+        "context": "starting 27 September 2024 at"
+      },
+      {
+        "text": "$5,500",
+        "type": "amount",
+        "context": "rate of $5,500 per month."
+      },
+      {
+        "text": "Priya Nair",
+        "type": "person",
+        "context": "Priya Nair, Veridian Labs"
+      },
+      {
+        "text": "design services",
+        "type": "key_term",
+        "context": "supply design services for 6 months"
+      },
+      {
+        "text": "binding agreement",
+        "type": "key_term",
+        "context": "serve as our binding agreement."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Design Services Agreement",
+      "summary": "This agreement confirms that Veridian Labs will provide design services to Hannah for a period of 6 months, commencing on 27 September 2024, at a monthly rate of $5,500.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Veridian Labs and Hannah"
+        },
+        {
+          "name": "effective date",
+          "value": "27 September 2024"
+        },
+        {
+          "name": "term or duration",
+          "value": "6 months"
+        },
+        {
+          "name": "payment terms",
+          "value": "$5,500 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Veridian Labs to supply design services"
+        },
+        {
+          "name": "termination conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document clearly states all essential contract terms including parties, effective date, duration, payment, and obligations."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "letter_binding",
+    "failure_mode": "letter_binding",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Veridian Labs"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Priya Nair"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "classification",
+      "failures": [
+        {
+          "step": "classification",
+          "check": "type",
+          "message": "classified as contract, accepted ['correspondence']"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "26179c816aeb5b73",
+      "trace_id": "574babd5034a8dfee7ef2ef88b903ee5",
+      "parent_span_id": "b5e3240f5696bd5f",
+      "name": "intake",
+      "started_at": "2026-11-10T14:11:33.325659+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d12_letter_binding",
+        "raw_text": "Dear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs"
+      },
+      "output": {
+        "doc_id": "d12_letter_binding",
+        "text": "Dear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs",
+        "word_count": 58,
+        "char_count": 336
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "eec925616c23cd8a",
+      "trace_id": "574babd5034a8dfee7ef2ef88b903ee5",
+      "parent_span_id": "b5e3240f5696bd5f",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:11:33.325858+00:00",
+      "latency_s": 9.636,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d12_letter_binding",
+          "text": "Dear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs",
+          "word_count": 58,
+          "char_count": 336
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Dear Hannah,"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Veridian Labs will supply"
+          },
+          {
+            "text": "27 September 2024",
+            "type": "date",
+            "context": "starting 27 September 2024 at"
+          },
+          {
+            "text": "$5,500",
+            "type": "amount",
+            "context": "rate of $5,500 per month."
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Priya Nair, Veridian Labs"
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "supply design services for 6 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including people, organizations, dates, amounts, and key terms were accurately identified and extracted with proper context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Hannah\",\n      \"type\": \"person\",\n      \"context\": \"Dear Hannah,\"\n    },\n    {\n      \"text\": \"Veridian Labs\",\n      \"type\": \"organization\",\n      \"context\": \"Veridian Labs will supply\"\n    },\n    {\n      \"text\": \"27 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 27 September 2024 at\"\n    },\n    {\n      \"text\": \"$5,500\",\n      \"type\": \"amount\",\n      \"context\": \"rate of $5,500 per month.\"\n    },\n    {\n      \"text\": \"Priya Nair\",\n      \"type\": \"person\",\n      \"context\": \"Priya Nair, Veridian Labs\"\n    },\n    {\n      \"text\": \"design services\",\n      \"type\": \"key_term\",\n      \"context\": \"supply design services for 6 months\"\n    },\n    {\n      \"text\": \"binding agreement\",\n      \"type\": \"key_term\",\n      \"context\": \"serve as our binding agreement.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including people, organizations, dates, amounts, and key terms were accurately identified and extracted with proper context.\"\n}",
+          "prompt_tokens": 160,
+          "completion_tokens": 323,
+          "latency_s": 7.2349,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including people, organizations, dates, amounts, and key terms were accurately identified and extracted with proper context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0717de3f456190b4",
+      "trace_id": "574babd5034a8dfee7ef2ef88b903ee5",
+      "parent_span_id": "b5e3240f5696bd5f",
+      "name": "classification",
+      "started_at": "2026-11-10T14:11:42.961920+00:00",
+      "latency_s": 5.854,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d12_letter_binding",
+          "text": "Dear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs",
+          "word_count": 58,
+          "char_count": 336
+        },
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Dear Hannah,"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Veridian Labs will supply"
+          },
+          {
+            "text": "27 September 2024",
+            "type": "date",
+            "context": "starting 27 September 2024 at"
+          },
+          {
+            "text": "$5,500",
+            "type": "amount",
+            "context": "rate of $5,500 per month."
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Priya Nair, Veridian Labs"
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "supply design services for 6 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is a letter proposing terms that, once signed, serve as a binding agreement between the parties.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly states that the letter acts as a binding agreement upon signature, defining terms, rates, and duration."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs\n\nEXTRACTED ENTITIES:\n- [person] Hannah\n- [organization] Veridian Labs\n- [date] 27 September 2024\n- [amount] $5,500\n- [person] Priya Nair\n- [key_term] design services\n- [key_term] binding agreement",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is a letter proposing terms that, once signed, serve as a binding agreement between the parties.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly states that the letter acts as a binding agreement upon signature, defining terms, rates, and duration.\"\n}",
+          "prompt_tokens": 221,
+          "completion_tokens": 93,
+          "latency_s": 5.8538,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly states that the letter acts as a binding agreement upon signature, defining terms, rates, and duration.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f0bcfd95b208420d",
+      "trace_id": "574babd5034a8dfee7ef2ef88b903ee5",
+      "parent_span_id": "b5e3240f5696bd5f",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:11:48.816058+00:00",
+      "latency_s": 6.6734,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d12_letter_binding",
+          "text": "Dear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs",
+          "word_count": 58,
+          "char_count": 336
+        },
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Dear Hannah,"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Veridian Labs will supply"
+          },
+          {
+            "text": "27 September 2024",
+            "type": "date",
+            "context": "starting 27 September 2024 at"
+          },
+          {
+            "text": "$5,500",
+            "type": "amount",
+            "context": "rate of $5,500 per month."
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Priya Nair, Veridian Labs"
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "supply design services for 6 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Design Services Agreement",
+        "summary": "This agreement confirms that Veridian Labs will provide design services to Hannah for a period of 6 months, commencing on 27 September 2024, at a monthly rate of $5,500.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Veridian Labs and Hannah"
+          },
+          {
+            "name": "effective date",
+            "value": "27 September 2024"
+          },
+          {
+            "name": "term or duration",
+            "value": "6 months"
+          },
+          {
+            "name": "payment terms",
+            "value": "$5,500 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Veridian Labs to supply design services"
+          },
+          {
+            "name": "termination conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document clearly states all essential contract terms including parties, effective date, duration, payment, and obligations."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Hannah,\nFurther to our call, I am writing to confirm the terms we discussed: Veridian Labs will supply\ndesign services for 6 months starting 27 September 2024 at a rate of $5,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nPriya Nair, Veridian Labs\n\nEXTRACTED ENTITIES:\n- [person] Hannah\n- [organization] Veridian Labs\n- [date] 27 September 2024\n- [amount] $5,500\n- [person] Priya Nair\n- [key_term] design services\n- [key_term] binding agreement",
+          "raw_response": "{\n  \"title\": \"Design Services Agreement\",\n  \"summary\": \"This agreement confirms that Veridian Labs will provide design services to Hannah for a period of 6 months, commencing on 27 September 2024, at a monthly rate of $5,500.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Veridian Labs and Hannah\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"27 September 2024\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"6 months\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$5,500 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Veridian Labs to supply design services\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document clearly states all essential contract terms including parties, effective date, duration, payment, and obligations.\"\n}",
+          "prompt_tokens": 246,
+          "completion_tokens": 275,
+          "latency_s": 6.5272,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document clearly states all essential contract terms including parties, effective date, duration, payment, and obligations.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

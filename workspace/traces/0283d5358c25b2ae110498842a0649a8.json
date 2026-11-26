@@ -1,0 +1,355 @@
+{
+  "trace_id": "0283d5358c25b2ae110498842a0649a8",
+  "root_span_id": "4cd2dc9681633fa1",
+  "doc_id": "x10_contract_open_ended",
+  "started_at": "2026-11-22T14:51:01.756252+00:00",
+  "ended_at": "2026-11-22T14:51:15.449601+00:00",
+  "duration_s": 13.693,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "x10_contract_open_ended",
+    "entities": [
+      {
+        "text": "Redwood Partners",
+        "type": "organization",
+        "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+      },
+      {
+        "text": "Orchard Digital GmbH",
+        "type": "organization",
+        "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+      },
+      {
+        "text": "$7,200",
+        "type": "amount",
+        "context": "Client shall pay $7,200 per month."
+      },
+      {
+        "text": "training workshops",
+        "type": "key_term",
+        "context": "Consultant will provide training workshops."
+      },
+      {
+        "text": "Consulting Agreement",
+        "type": "key_term",
+        "context": "CONSULTING AGREEMENT"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Consulting Agreement between Redwood Partners and Orchard Digital GmbH",
+      "summary": "This consulting agreement establishes that Redwood Partners will provide training workshops for Orchard Digital GmbH in exchange for a monthly payment of $7,200. The agreement remains in effect until terminated in writing by either party.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Redwood Partners and Orchard Digital GmbH"
+        },
+        {
+          "name": "effective date",
+          "value": "not specified"
+        },
+        {
+          "name": "term or duration",
+          "value": "Continues until either party gives written notice of termination"
+        },
+        {
+          "name": "payment terms",
+          "value": "$7,200 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Consultant will provide training workshops"
+        },
+        {
+          "name": "termination conditions",
+          "value": "Written notice of termination by either party"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and clearly states all required contractual elements."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "variants",
+    "family": "contract_open_ended",
+    "failure_mode": "none",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "effective date"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Redwood Partners"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "77b250a93f47865c",
+      "trace_id": "0283d5358c25b2ae110498842a0649a8",
+      "parent_span_id": "4cd2dc9681633fa1",
+      "name": "intake",
+      "started_at": "2026-11-22T14:51:01.756325+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "x10_contract_open_ended",
+        "raw_text": "CONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination."
+      },
+      "output": {
+        "doc_id": "x10_contract_open_ended",
+        "text": "CONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.",
+        "word_count": 36,
+        "char_count": 274
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "e248cff2a8c77a3f",
+      "trace_id": "0283d5358c25b2ae110498842a0649a8",
+      "parent_span_id": "4cd2dc9681633fa1",
+      "name": "extraction",
+      "started_at": "2026-11-22T14:51:01.756480+00:00",
+      "latency_s": 1.5385,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x10_contract_open_ended",
+          "text": "CONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.",
+          "word_count": 36,
+          "char_count": 274
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "$7,200",
+            "type": "amount",
+            "context": "Client shall pay $7,200 per month."
+          },
+          {
+            "text": "training workshops",
+            "type": "key_term",
+            "context": "Consultant will provide training workshops."
+          },
+          {
+            "text": "Consulting Agreement",
+            "type": "key_term",
+            "context": "CONSULTING AGREEMENT"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all relevant entities such as organizations, amounts, and key terms were easily identified and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nCONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Redwood Partners\",\n      \"type\": \"organization\",\n      \"context\": \"This agreement is between Redwood Partners (\\\"Consultant\\\") and Orchard Digital GmbH (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"Orchard Digital GmbH\",\n      \"type\": \"organization\",\n      \"context\": \"This agreement is between Redwood Partners (\\\"Consultant\\\") and Orchard Digital GmbH (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$7,200\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay $7,200 per month.\"\n    },\n    {\n      \"text\": \"training workshops\",\n      \"type\": \"key_term\",\n      \"context\": \"Consultant will provide training workshops.\"\n    },\n    {\n      \"text\": \"Consulting Agreement\",\n      \"type\": \"key_term\",\n      \"context\": \"CONSULTING AGREEMENT\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all relevant entities such as organizations, amounts, and key terms were easily identified and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 130,
+          "completion_tokens": 274,
+          "latency_s": 1.4275,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all relevant entities such as organizations, amounts, and key terms were easily identified and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "2ad5ef515122dcaa",
+      "trace_id": "0283d5358c25b2ae110498842a0649a8",
+      "parent_span_id": "4cd2dc9681633fa1",
+      "name": "classification",
+      "started_at": "2026-11-22T14:51:03.295029+00:00",
+      "latency_s": 5.8118,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x10_contract_open_ended",
+          "text": "CONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.",
+          "word_count": 36,
+          "char_count": 274
+        },
+        "entities": [
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "$7,200",
+            "type": "amount",
+            "context": "Client shall pay $7,200 per month."
+          },
+          {
+            "text": "training workshops",
+            "type": "key_term",
+            "context": "Consultant will provide training workshops."
+          },
+          {
+            "text": "Consulting Agreement",
+            "type": "key_term",
+            "context": "CONSULTING AGREEMENT"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document establishes a formal consulting agreement between two parties, detailing services, payment terms, and termination conditions.",
+        "confidence": 5,
+        "confidence_reason": "The title and body explicitly state it is an agreement containing binding terms and conditions between the parties."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nCONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.\n\nEXTRACTED ENTITIES:\n- [organization] Redwood Partners\n- [organization] Orchard Digital GmbH\n- [amount] $7,200\n- [key_term] training workshops\n- [key_term] Consulting Agreement",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document establishes a formal consulting agreement between two parties, detailing services, payment terms, and termination conditions.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title and body explicitly state it is an agreement containing binding terms and conditions between the parties.\"\n}",
+          "prompt_tokens": 171,
+          "completion_tokens": 89,
+          "latency_s": 1.2393,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title and body explicitly state it is an agreement containing binding terms and conditions between the parties.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "c8d5eb59c6f4d31c",
+      "trace_id": "0283d5358c25b2ae110498842a0649a8",
+      "parent_span_id": "4cd2dc9681633fa1",
+      "name": "summarization",
+      "started_at": "2026-11-22T14:51:09.106844+00:00",
+      "latency_s": 6.3427,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x10_contract_open_ended",
+          "text": "CONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.",
+          "word_count": 36,
+          "char_count": 274
+        },
+        "entities": [
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\")."
+          },
+          {
+            "text": "$7,200",
+            "type": "amount",
+            "context": "Client shall pay $7,200 per month."
+          },
+          {
+            "text": "training workshops",
+            "type": "key_term",
+            "context": "Consultant will provide training workshops."
+          },
+          {
+            "text": "Consulting Agreement",
+            "type": "key_term",
+            "context": "CONSULTING AGREEMENT"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Consulting Agreement between Redwood Partners and Orchard Digital GmbH",
+        "summary": "This consulting agreement establishes that Redwood Partners will provide training workshops for Orchard Digital GmbH in exchange for a monthly payment of $7,200. The agreement remains in effect until terminated in writing by either party.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Redwood Partners and Orchard Digital GmbH"
+          },
+          {
+            "name": "effective date",
+            "value": "not specified"
+          },
+          {
+            "name": "term or duration",
+            "value": "Continues until either party gives written notice of termination"
+          },
+          {
+            "name": "payment terms",
+            "value": "$7,200 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Consultant will provide training workshops"
+          },
+          {
+            "name": "termination conditions",
+            "value": "Written notice of termination by either party"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short and clearly states all required contractual elements."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nCONSULTING AGREEMENT\nThis agreement is between Redwood Partners (\"Consultant\") and Orchard Digital GmbH (\"Client\").\nConsultant will provide training workshops. Client shall pay $7,200 per month.\nThe agreement continues until either party gives written notice of termination.\n\nEXTRACTED ENTITIES:\n- [organization] Redwood Partners\n- [organization] Orchard Digital GmbH\n- [amount] $7,200\n- [key_term] training workshops\n- [key_term] Consulting Agreement",
+          "raw_response": "{\n  \"title\": \"Consulting Agreement between Redwood Partners and Orchard Digital GmbH\",\n  \"summary\": \"This consulting agreement establishes that Redwood Partners will provide training workshops for Orchard Digital GmbH in exchange for a monthly payment of $7,200. The agreement remains in effect until terminated in writing by either party.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Redwood Partners and Orchard Digital GmbH\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"Continues until either party gives written notice of termination\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$7,200 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Consultant will provide training workshops\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Written notice of termination by either party\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short and clearly states all required contractual elements.\"\n}",
+          "prompt_tokens": 196,
+          "completion_tokens": 278,
+          "latency_s": 1.5818,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and clearly states all required contractual elements.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "case_b2771413",
+  "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+  "doc_id": "doc_004_ambiguous_letter_contract",
+  "created_at": "2026-11-06T17:17:34.858398+00:00",
+  "input_text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+  "failing_step": "classification",
+  "category": "misclassification",
+  "bad_output": {
+    "doc_type": "contract",
+    "runner_up_type": "correspondence",
+    "rationale": "The document is written in the form of a letter but explicitly states that signing it will serve as a binding agreement for consulting services, containing terms and conditions."
+  },
+  "corrected_output": {
+    "doc_type": "correspondence"
+  },
+  "acceptable_types": [
+    "correspondence"
+  ],
+  "diagnosis_agreed": false,
+  "note": "",
+  "pipeline_version": "v1"
+}

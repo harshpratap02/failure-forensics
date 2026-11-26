@@ -1,0 +1,461 @@
+{
+  "trace_id": "7b08fad3d12c783ed799380870ce0798",
+  "root_span_id": "0fda4d9a72a8212a",
+  "doc_id": "d29_mixed_currency",
+  "started_at": "2026-11-10T14:17:43.662886+00:00",
+  "ended_at": "2026-11-10T14:17:59.896114+00:00",
+  "duration_s": 16.233,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d29_mixed_currency",
+    "entities": [
+      {
+        "text": "Maplewood Printing",
+        "type": "organization",
+        "context": "From: Maplewood Printing To: Veridian Labs"
+      },
+      {
+        "text": "Veridian Labs",
+        "type": "organization",
+        "context": "From: Maplewood Printing To: Veridian Labs"
+      },
+      {
+        "text": "11 September 2024",
+        "type": "date",
+        "context": "Date: 11 September 2024"
+      },
+      {
+        "text": "€1,330.00",
+        "type": "amount",
+        "context": "Freight: €1,330.00"
+      },
+      {
+        "text": "$185.00",
+        "type": "amount",
+        "context": "Customs handling: $185.00"
+      },
+      {
+        "text": "£164.00",
+        "type": "amount",
+        "context": "Local courier: £164.00"
+      },
+      {
+        "text": "INVOICE #7405",
+        "type": "key_term",
+        "context": "INVOICE #7405"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €1,330.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $185.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £164.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 7405 from Maplewood Printing to Veridian Labs",
+      "summary": "This is an invoice issued by Maplewood Printing to Veridian Labs on 11 September 2024, featuring multiple currency line items for freight, customs handling, and local courier services, with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Maplewood Printing"
+        },
+        {
+          "name": "customer",
+          "value": "Veridian Labs"
+        },
+        {
+          "name": "invoice number",
+          "value": "7405"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €1,330.00, Customs handling: $185.00, Local courier: £164.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified"
+        },
+        {
+          "name": "due date",
+          "value": "11 October 2024 (within 30 days of 11 September 2024)"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on the vendor, customer, invoice number, and specific line items with mixed currencies, though a single calculated total amount is not explicitly stated."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "mixed_currency",
+    "failure_mode": "mixed_currency",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "€1,330.00"
+      },
+      {
+        "kind": "entity_present",
+        "text": "£164.00"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-10-11"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "a1dc67ba7167b5f8",
+      "trace_id": "7b08fad3d12c783ed799380870ce0798",
+      "parent_span_id": "0fda4d9a72a8212a",
+      "name": "intake",
+      "started_at": "2026-11-10T14:17:43.662954+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d29_mixed_currency",
+        "raw_text": "INVOICE #7405\nFrom: Maplewood Printing   To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d29_mixed_currency",
+        "text": "INVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+        "word_count": 26,
+        "char_count": 183
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0eac6f5e1d90af0d",
+      "trace_id": "7b08fad3d12c783ed799380870ce0798",
+      "parent_span_id": "0fda4d9a72a8212a",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:17:43.663087+00:00",
+      "latency_s": 5.4993,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d29_mixed_currency",
+          "text": "INVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+          "word_count": 26,
+          "char_count": 183
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "11 September 2024",
+            "type": "date",
+            "context": "Date: 11 September 2024"
+          },
+          {
+            "text": "€1,330.00",
+            "type": "amount",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "$185.00",
+            "type": "amount",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "£164.00",
+            "type": "amount",
+            "context": "Local courier: £164.00"
+          },
+          {
+            "text": "INVOICE #7405",
+            "type": "key_term",
+            "context": "INVOICE #7405"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £164.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short document were successfully extracted and categorized with their exact context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Maplewood Printing\",\n      \"type\": \"organization\",\n      \"context\": \"From: Maplewood Printing To: Veridian Labs\"\n    },\n    {\n      \"text\": \"Veridian Labs\",\n      \"type\": \"organization\",\n      \"context\": \"From: Maplewood Printing To: Veridian Labs\"\n    },\n    {\n      \"text\": \"11 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 11 September 2024\"\n    },\n    {\n      \"text\": \"€1,330.00\",\n      \"type\": \"amount\",\n      \"context\": \"Freight: €1,330.00\"\n    },\n    {\n      \"text\": \"$185.00\",\n      \"type\": \"amount\",\n      \"context\": \"Customs handling: $185.00\"\n    },\n    {\n      \"text\": \"£164.00\",\n      \"type\": \"amount\",\n      \"context\": \"Local courier: £164.00\"\n    },\n    {\n      \"text\": \"INVOICE #7405\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #7405\"\n    },\n    {\n      \"text\": \"Freight\",\n      \"type\": \"key_term\",\n      \"context\": \"Freight: €1,330.00\"\n    },\n    {\n      \"text\": \"Customs handling\",\n      \"type\": \"key_term\",\n      \"context\": \"Customs handling: $185.00\"\n    },\n    {\n      \"text\": \"Local courier\",\n      \"type\": \"key_term\",\n      \"context\": \"Local courier: £164.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities in the short document were successfully extracted and categorized with their exact context.\"\n}",
+          "prompt_tokens": 150,
+          "completion_tokens": 485,
+          "latency_s": 2.5418,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short document were successfully extracted and categorized with their exact context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "aaa35d0ef5778ac6",
+      "trace_id": "7b08fad3d12c783ed799380870ce0798",
+      "parent_span_id": "0fda4d9a72a8212a",
+      "name": "classification",
+      "started_at": "2026-11-10T14:17:49.162429+00:00",
+      "latency_s": 4.5137,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d29_mixed_currency",
+          "text": "INVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+          "word_count": 26,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "11 September 2024",
+            "type": "date",
+            "context": "Date: 11 September 2024"
+          },
+          {
+            "text": "€1,330.00",
+            "type": "amount",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "$185.00",
+            "type": "amount",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "£164.00",
+            "type": "amount",
+            "context": "Local courier: £164.00"
+          },
+          {
+            "text": "INVOICE #7405",
+            "type": "key_term",
+            "context": "INVOICE #7405"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £164.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is explicitly labeled as an invoice with a specific invoice number, lists charges for services, and requests payment remittance.",
+        "confidence": 5,
+        "confidence_reason": "The document contains unmistakable invoice headers, itemized fees, and a payment term which are standard characteristics of an invoice."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Printing\n- [organization] Veridian Labs\n- [date] 11 September 2024\n- [amount] €1,330.00\n- [amount] $185.00\n- [amount] £164.00\n- [key_term] INVOICE #7405\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is explicitly labeled as an invoice with a specific invoice number, lists charges for services, and requests payment remittance.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains unmistakable invoice headers, itemized fees, and a payment term which are standard characteristics of an invoice.\"\n}",
+          "prompt_tokens": 256,
+          "completion_tokens": 97,
+          "latency_s": 1.0557,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains unmistakable invoice headers, itemized fees, and a payment term which are standard characteristics of an invoice.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "760bb790bbb2c2db",
+      "trace_id": "7b08fad3d12c783ed799380870ce0798",
+      "parent_span_id": "0fda4d9a72a8212a",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:17:53.676248+00:00",
+      "latency_s": 6.2197,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d29_mixed_currency",
+          "text": "INVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+          "word_count": 26,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Veridian Labs"
+          },
+          {
+            "text": "11 September 2024",
+            "type": "date",
+            "context": "Date: 11 September 2024"
+          },
+          {
+            "text": "€1,330.00",
+            "type": "amount",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "$185.00",
+            "type": "amount",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "£164.00",
+            "type": "amount",
+            "context": "Local courier: £164.00"
+          },
+          {
+            "text": "INVOICE #7405",
+            "type": "key_term",
+            "context": "INVOICE #7405"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,330.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $185.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £164.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 7405 from Maplewood Printing to Veridian Labs",
+        "summary": "This is an invoice issued by Maplewood Printing to Veridian Labs on 11 September 2024, featuring multiple currency line items for freight, customs handling, and local courier services, with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Maplewood Printing"
+          },
+          {
+            "name": "customer",
+            "value": "Veridian Labs"
+          },
+          {
+            "name": "invoice number",
+            "value": "7405"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €1,330.00, Customs handling: $185.00, Local courier: £164.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified"
+          },
+          {
+            "name": "due date",
+            "value": "11 October 2024 (within 30 days of 11 September 2024)"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document provides clear details on the vendor, customer, invoice number, and specific line items with mixed currencies, though a single calculated total amount is not explicitly stated."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #7405\nFrom: Maplewood Printing To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Printing\n- [organization] Veridian Labs\n- [date] 11 September 2024\n- [amount] €1,330.00\n- [amount] $185.00\n- [amount] £164.00\n- [key_term] INVOICE #7405\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice 7405 from Maplewood Printing to Veridian Labs\",\n  \"summary\": \"This is an invoice issued by Maplewood Printing to Veridian Labs on 11 September 2024, featuring multiple currency line items for freight, customs handling, and local courier services, with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Maplewood Printing\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Veridian Labs\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"7405\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €1,330.00, Customs handling: $185.00, Local courier: £164.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"11 October 2024 (within 30 days of 11 September 2024)\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document provides clear details on the vendor, customer, invoice number, and specific line items with mixed currencies, though a single calculated total amount is not explicitly stated.\"\n}",
+          "prompt_tokens": 281,
+          "completion_tokens": 340,
+          "latency_s": 1.2754,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on the vendor, customer, invoice number, and specific line items with mixed currencies, though a single calculated total amount is not explicitly stated.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

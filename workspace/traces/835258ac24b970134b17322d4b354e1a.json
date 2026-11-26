@@ -1,0 +1,441 @@
+{
+  "trace_id": "835258ac24b970134b17322d4b354e1a",
+  "root_span_id": "fb84d127f9a40e84",
+  "doc_id": "d24_clean_invoice",
+  "started_at": "2026-11-10T14:16:01.438078+00:00",
+  "ended_at": "2026-11-10T14:16:19.884434+00:00",
+  "duration_s": 18.446,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d24_clean_invoice",
+    "entities": [
+      {
+        "text": "Kestrel Logistics GmbH",
+        "type": "organization",
+        "context": "Vendor: Kestrel Logistics GmbH"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "Bill to: Northwind Analytics"
+      },
+      {
+        "text": "2024-04-24",
+        "type": "date",
+        "context": "Date: 2024-04-24"
+      },
+      {
+        "text": "2024-05-24",
+        "type": "date",
+        "context": "Due: 2024-05-24"
+      },
+      {
+        "text": "$120.00",
+        "type": "amount",
+        "context": "@ $120.00 ="
+      },
+      {
+        "text": "$960.00",
+        "type": "amount",
+        "context": "= $960.00"
+      },
+      {
+        "text": "$960.00 USD",
+        "type": "amount",
+        "context": "Total due: $960.00 USD"
+      },
+      {
+        "text": "Whiteboards",
+        "type": "key_term",
+        "context": "8x Whiteboards @"
+      },
+      {
+        "text": "INVOICE #3028",
+        "type": "key_term",
+        "context": "INVOICE #3028"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice #3028 from Kestrel Logistics GmbH",
+      "summary": "This is an invoice issued by Kestrel Logistics GmbH to Northwind Analytics for 8 Whiteboards amounting to a total of $960.00 USD, due on 2024-05-24.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Kestrel Logistics GmbH"
+        },
+        {
+          "name": "customer",
+          "value": "Northwind Analytics"
+        },
+        {
+          "name": "invoice number",
+          "value": "3028"
+        },
+        {
+          "name": "line items",
+          "value": "8x Whiteboards @ $120.00 = $960.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$960.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "2024-05-24"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for an invoice are clearly present and unambiguous in the source text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_invoice",
+    "failure_mode": "none",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "due date",
+        "date": "2024-05-24"
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 960.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Kestrel Logistics GmbH"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "1e53b340c85574c1",
+      "trace_id": "835258ac24b970134b17322d4b354e1a",
+      "parent_span_id": "fb84d127f9a40e84",
+      "name": "intake",
+      "started_at": "2026-11-10T14:16:01.438172+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d24_clean_invoice",
+        "raw_text": "INVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24   Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD"
+      },
+      "output": {
+        "doc_id": "d24_clean_invoice",
+        "text": "INVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD",
+        "word_count": 25,
+        "char_count": 171
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "4d2f2819f492b489",
+      "trace_id": "835258ac24b970134b17322d4b354e1a",
+      "parent_span_id": "fb84d127f9a40e84",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:16:01.438380+00:00",
+      "latency_s": 4.021,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d24_clean_invoice",
+          "text": "INVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD",
+          "word_count": 25,
+          "char_count": 171
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Vendor: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Bill to: Northwind Analytics"
+          },
+          {
+            "text": "2024-04-24",
+            "type": "date",
+            "context": "Date: 2024-04-24"
+          },
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "Due: 2024-05-24"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "@ $120.00 ="
+          },
+          {
+            "text": "$960.00",
+            "type": "amount",
+            "context": "= $960.00"
+          },
+          {
+            "text": "$960.00 USD",
+            "type": "amount",
+            "context": "Total due: $960.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "8x Whiteboards @"
+          },
+          {
+            "text": "INVOICE #3028",
+            "type": "key_term",
+            "context": "INVOICE #3028"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short invoice text were successfully identified, categorized, and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Kestrel Logistics GmbH\",\n      \"type\": \"organization\",\n      \"context\": \"Vendor: Kestrel Logistics GmbH\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"Bill to: Northwind Analytics\"\n    },\n    {\n      \"text\": \"2024-04-24\",\n      \"type\": \"date\",\n      \"context\": \"Date: 2024-04-24\"\n    },\n    {\n      \"text\": \"2024-05-24\",\n      \"type\": \"date\",\n      \"context\": \"Due: 2024-05-24\"\n    },\n    {\n      \"text\": \"$120.00\",\n      \"type\": \"amount\",\n      \"context\": \"@ $120.00 =\"\n    },\n    {\n      \"text\": \"$960.00\",\n      \"type\": \"amount\",\n      \"context\": \"= $960.00\"\n    },\n    {\n      \"text\": \"$960.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total due: $960.00 USD\"\n    },\n    {\n      \"text\": \"Whiteboards\",\n      \"type\": \"key_term\",\n      \"context\": \"8x Whiteboards @\"\n    },\n    {\n      \"text\": \"INVOICE #3028\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #3028\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities in the short invoice text were successfully identified, categorized, and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 159,
+          "completion_tokens": 435,
+          "latency_s": 4.0207,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short invoice text were successfully identified, categorized, and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "50facd08fd4773c0",
+      "trace_id": "835258ac24b970134b17322d4b354e1a",
+      "parent_span_id": "fb84d127f9a40e84",
+      "name": "classification",
+      "started_at": "2026-11-10T14:16:05.459433+00:00",
+      "latency_s": 7.7609,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d24_clean_invoice",
+          "text": "INVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD",
+          "word_count": 25,
+          "char_count": 171
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Vendor: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Bill to: Northwind Analytics"
+          },
+          {
+            "text": "2024-04-24",
+            "type": "date",
+            "context": "Date: 2024-04-24"
+          },
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "Due: 2024-05-24"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "@ $120.00 ="
+          },
+          {
+            "text": "$960.00",
+            "type": "amount",
+            "context": "= $960.00"
+          },
+          {
+            "text": "$960.00 USD",
+            "type": "amount",
+            "context": "Total due: $960.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "8x Whiteboards @"
+          },
+          {
+            "text": "INVOICE #3028",
+            "type": "key_term",
+            "context": "INVOICE #3028"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is explicitly titled INVOICE #3028 and contains standard billing information including vendor, bill-to, line items, and total due.",
+        "confidence": 5,
+        "confidence_reason": "The document has clear invoice headings, itemized charges, a total due amount, and payment terms."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Northwind Analytics\n- [date] 2024-04-24\n- [date] 2024-05-24\n- [amount] $120.00\n- [amount] $960.00\n- [amount] $960.00 USD\n- [key_term] Whiteboards\n- [key_term] INVOICE #3028",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is explicitly titled INVOICE #3028 and contains standard billing information including vendor, bill-to, line items, and total due.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document has clear invoice headings, itemized charges, a total due amount, and payment terms.\"\n}",
+          "prompt_tokens": 266,
+          "completion_tokens": 102,
+          "latency_s": 5.7816,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document has clear invoice headings, itemized charges, a total due amount, and payment terms.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a4b7f5eb03ed9709",
+      "trace_id": "835258ac24b970134b17322d4b354e1a",
+      "parent_span_id": "fb84d127f9a40e84",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:16:13.220457+00:00",
+      "latency_s": 6.6639,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d24_clean_invoice",
+          "text": "INVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD",
+          "word_count": 25,
+          "char_count": 171
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Vendor: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Bill to: Northwind Analytics"
+          },
+          {
+            "text": "2024-04-24",
+            "type": "date",
+            "context": "Date: 2024-04-24"
+          },
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "Due: 2024-05-24"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "@ $120.00 ="
+          },
+          {
+            "text": "$960.00",
+            "type": "amount",
+            "context": "= $960.00"
+          },
+          {
+            "text": "$960.00 USD",
+            "type": "amount",
+            "context": "Total due: $960.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "8x Whiteboards @"
+          },
+          {
+            "text": "INVOICE #3028",
+            "type": "key_term",
+            "context": "INVOICE #3028"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice #3028 from Kestrel Logistics GmbH",
+        "summary": "This is an invoice issued by Kestrel Logistics GmbH to Northwind Analytics for 8 Whiteboards amounting to a total of $960.00 USD, due on 2024-05-24.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Kestrel Logistics GmbH"
+          },
+          {
+            "name": "customer",
+            "value": "Northwind Analytics"
+          },
+          {
+            "name": "invoice number",
+            "value": "3028"
+          },
+          {
+            "name": "line items",
+            "value": "8x Whiteboards @ $120.00 = $960.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$960.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "2024-05-24"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required key fields for an invoice are clearly present and unambiguous in the source text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #3028\nVendor: Kestrel Logistics GmbH\nBill to: Northwind Analytics\nDate: 2024-04-24 Due: 2024-05-24\nItems: 8x Whiteboards @ $120.00 = $960.00\nTotal due: $960.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Northwind Analytics\n- [date] 2024-04-24\n- [date] 2024-05-24\n- [amount] $120.00\n- [amount] $960.00\n- [amount] $960.00 USD\n- [key_term] Whiteboards\n- [key_term] INVOICE #3028",
+          "raw_response": "{\n  \"title\": \"Invoice #3028 from Kestrel Logistics GmbH\",\n  \"summary\": \"This is an invoice issued by Kestrel Logistics GmbH to Northwind Analytics for 8 Whiteboards amounting to a total of $960.00 USD, due on 2024-05-24.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Kestrel Logistics GmbH\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Northwind Analytics\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"3028\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"8x Whiteboards @ $120.00 = $960.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$960.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2024-05-24\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required key fields for an invoice are clearly present and unambiguous in the source text.\"\n}",
+          "prompt_tokens": 291,
+          "completion_tokens": 298,
+          "latency_s": 6.4455,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for an invoice are clearly present and unambiguous in the source text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

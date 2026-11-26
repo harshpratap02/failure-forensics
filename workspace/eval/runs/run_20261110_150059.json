@@ -1,0 +1,47 @@
+{
+  "run_id": "run_20261110_150059",
+  "label": "smoke test v1",
+  "started_at": "2026-11-10T15:00:59.748507+00:00",
+  "pipeline_version": "v1",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 1,
+  "summary": {
+    "cases": 2,
+    "resolved": 0,
+    "still_failing": 2,
+    "flaky": 0,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 0.0
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "'due date' is 'Within 30 days of 12 June 2024', expected 'not specified'",
+      "trace_ids": [
+        "60ce8d7b83fbcc9eefc5a9616d679296"
+      ]
+    },
+    {
+      "case_id": "case_b2771413",
+      "doc_id": "doc_004_ambiguous_letter_contract",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "370896be213144c6b7d588787294cd88"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+{
+  "trace_id": "49b1bbad23fee3006c3833835e0035e5",
+  "root_span_id": "69bbe1ba0c994f64",
+  "doc_id": "d38_clean_invoice",
+  "started_at": "2026-11-10T14:20:35.755358+00:00",
+  "ended_at": "2026-11-10T14:21:09.340111+00:00",
+  "duration_s": 33.585,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d38_clean_invoice",
+    "entities": [
+      {
+        "text": "Harbor & Finch LLC",
+        "type": "organization",
+        "context": "Vendor: Harbor & Finch LLC"
+      },
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "Bill to: Brightline Supplies Ltd."
+      },
+      {
+        "text": "2024-08-02",
+        "type": "date",
+        "context": "Date: 2024-08-02 Due:"
+      },
+      {
+        "text": "2024-09-01",
+        "type": "date",
+        "context": "Due: 2024-09-01"
+      },
+      {
+        "text": "$55.00",
+        "type": "amount",
+        "context": "Laptop stands @ $55.00 = $715.00"
+      },
+      {
+        "text": "$715.00",
+        "type": "amount",
+        "context": "stands @ $55.00 = $715.00"
+      },
+      {
+        "text": "$715.00 USD",
+        "type": "amount",
+        "context": "Total due: $715.00 USD"
+      },
+      {
+        "text": "Laptop stands",
+        "type": "key_term",
+        "context": "Items: 13x Laptop stands @ $55.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 5744 from Harbor & Finch LLC",
+      "summary": "Invoice #5744 issued by Harbor & Finch LLC to Brightline Supplies Ltd. for 13 laptop stands, totaling $715.00 USD with a due date of September 1, 2024.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Harbor & Finch LLC"
+        },
+        {
+          "name": "customer",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "invoice number",
+          "value": "5744"
+        },
+        {
+          "name": "line items",
+          "value": "13x Laptop stands @ $55.00 = $715.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$715.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "2024-09-01"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, totals, and dates are clearly stated in the document."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_invoice",
+    "failure_mode": "none",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "due date",
+        "date": "2024-09-01"
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 715.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Harbor & Finch LLC"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "8ab2fc16c023a7f1",
+      "trace_id": "49b1bbad23fee3006c3833835e0035e5",
+      "parent_span_id": "69bbe1ba0c994f64",
+      "name": "intake",
+      "started_at": "2026-11-10T14:20:35.755441+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d38_clean_invoice",
+        "raw_text": "INVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02   Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD"
+      },
+      "output": {
+        "doc_id": "d38_clean_invoice",
+        "text": "INVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD",
+        "word_count": 28,
+        "char_count": 174
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "90c2d2bf983869d5",
+      "trace_id": "49b1bbad23fee3006c3833835e0035e5",
+      "parent_span_id": "69bbe1ba0c994f64",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:20:35.755589+00:00",
+      "latency_s": 15.9939,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d38_clean_invoice",
+          "text": "INVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD",
+          "word_count": 28,
+          "char_count": 174
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "Vendor: Harbor & Finch LLC"
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Bill to: Brightline Supplies Ltd."
+          },
+          {
+            "text": "2024-08-02",
+            "type": "date",
+            "context": "Date: 2024-08-02 Due:"
+          },
+          {
+            "text": "2024-09-01",
+            "type": "date",
+            "context": "Due: 2024-09-01"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Laptop stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00",
+            "type": "amount",
+            "context": "stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00 USD",
+            "type": "amount",
+            "context": "Total due: $715.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 13x Laptop stands @ $55.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short, clearly structured, and all entities were successfully identified and extracted with exact context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Harbor & Finch LLC\",\n      \"type\": \"organization\",\n      \"context\": \"Vendor: Harbor & Finch LLC\"\n    },\n    {\n      \"text\": \"Brightline Supplies Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Bill to: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"2024-08-02\",\n      \"type\": \"date\",\n      \"context\": \"Date: 2024-08-02 Due:\"\n    },\n    {\n      \"text\": \"2024-09-01\",\n      \"type\": \"date\",\n      \"context\": \"Due: 2024-09-01\"\n    },\n    {\n      \"text\": \"$55.00\",\n      \"type\": \"amount\",\n      \"context\": \"Laptop stands @ $55.00 = $715.00\"\n    },\n    {\n      \"text\": \"$715.00\",\n      \"type\": \"amount\",\n      \"context\": \"stands @ $55.00 = $715.00\"\n    },\n    {\n      \"text\": \"$715.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total due: $715.00 USD\"\n    },\n    {\n      \"text\": \"Laptop stands\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 13x Laptop stands @ $55.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short, clearly structured, and all entities were successfully identified and extracted with exact context.\"\n}",
+          "prompt_tokens": 161,
+          "completion_tokens": 424,
+          "latency_s": 11.2094,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clearly structured, and all entities were successfully identified and extracted with exact context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "6d1a0babca199b24",
+      "trace_id": "49b1bbad23fee3006c3833835e0035e5",
+      "parent_span_id": "69bbe1ba0c994f64",
+      "name": "classification",
+      "started_at": "2026-11-10T14:20:51.749530+00:00",
+      "latency_s": 8.8378,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d38_clean_invoice",
+          "text": "INVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD",
+          "word_count": 28,
+          "char_count": 174
+        },
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "Vendor: Harbor & Finch LLC"
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Bill to: Brightline Supplies Ltd."
+          },
+          {
+            "text": "2024-08-02",
+            "type": "date",
+            "context": "Date: 2024-08-02 Due:"
+          },
+          {
+            "text": "2024-09-01",
+            "type": "date",
+            "context": "Due: 2024-09-01"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Laptop stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00",
+            "type": "amount",
+            "context": "stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00 USD",
+            "type": "amount",
+            "context": "Total due: $715.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 13x Laptop stands @ $55.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains standard invoice elements such as an invoice number, vendor, bill-to party, dates, itemized products, and total due.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE #5744' and lists clear billing details, line items, and payment terms."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Harbor & Finch LLC\n- [organization] Brightline Supplies Ltd.\n- [date] 2024-08-02\n- [date] 2024-09-01\n- [amount] $55.00\n- [amount] $715.00\n- [amount] $715.00 USD\n- [key_term] Laptop stands",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, vendor, bill-to party, dates, itemized products, and total due.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE #5744' and lists clear billing details, line items, and payment terms.\"\n}",
+          "prompt_tokens": 254,
+          "completion_tokens": 104,
+          "latency_s": 8.8376,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE #5744' and lists clear billing details, line items, and payment terms.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "519d2e85dac2c8e3",
+      "trace_id": "49b1bbad23fee3006c3833835e0035e5",
+      "parent_span_id": "69bbe1ba0c994f64",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:21:00.587464+00:00",
+      "latency_s": 8.7525,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d38_clean_invoice",
+          "text": "INVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD",
+          "word_count": 28,
+          "char_count": 174
+        },
+        "entities": [
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "Vendor: Harbor & Finch LLC"
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Bill to: Brightline Supplies Ltd."
+          },
+          {
+            "text": "2024-08-02",
+            "type": "date",
+            "context": "Date: 2024-08-02 Due:"
+          },
+          {
+            "text": "2024-09-01",
+            "type": "date",
+            "context": "Due: 2024-09-01"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Laptop stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00",
+            "type": "amount",
+            "context": "stands @ $55.00 = $715.00"
+          },
+          {
+            "text": "$715.00 USD",
+            "type": "amount",
+            "context": "Total due: $715.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 13x Laptop stands @ $55.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 5744 from Harbor & Finch LLC",
+        "summary": "Invoice #5744 issued by Harbor & Finch LLC to Brightline Supplies Ltd. for 13 laptop stands, totaling $715.00 USD with a due date of September 1, 2024.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Harbor & Finch LLC"
+          },
+          {
+            "name": "customer",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "invoice number",
+            "value": "5744"
+          },
+          {
+            "name": "line items",
+            "value": "13x Laptop stands @ $55.00 = $715.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$715.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "2024-09-01"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice details including vendor, customer, line items, totals, and dates are clearly stated in the document."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #5744\nVendor: Harbor & Finch LLC\nBill to: Brightline Supplies Ltd.\nDate: 2024-08-02 Due: 2024-09-01\nItems: 13x Laptop stands @ $55.00 = $715.00\nTotal due: $715.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Harbor & Finch LLC\n- [organization] Brightline Supplies Ltd.\n- [date] 2024-08-02\n- [date] 2024-09-01\n- [amount] $55.00\n- [amount] $715.00\n- [amount] $715.00 USD\n- [key_term] Laptop stands",
+          "raw_response": "{\n  \"title\": \"Invoice 5744 from Harbor & Finch LLC\",\n  \"summary\": \"Invoice #5744 issued by Harbor & Finch LLC to Brightline Supplies Ltd. for 13 laptop stands, totaling $715.00 USD with a due date of September 1, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Harbor & Finch LLC\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"5744\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"13x Laptop stands @ $55.00 = $715.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$715.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2024-09-01\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice details including vendor, customer, line items, totals, and dates are clearly stated in the document.\"\n}",
+          "prompt_tokens": 279,
+          "completion_tokens": 308,
+          "latency_s": 8.7523,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, totals, and dates are clearly stated in the document.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

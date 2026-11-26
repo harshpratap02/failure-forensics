@@ -1,0 +1,365 @@
+{
+  "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+  "root_span_id": "b1eeeda726127cb6",
+  "doc_id": "doc_004_ambiguous_letter_contract",
+  "started_at": "2026-11-04T19:43:41.444515+00:00",
+  "ended_at": "2026-11-04T19:44:10.443383+00:00",
+  "duration_s": 28.999,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "doc_004_ambiguous_letter_contract",
+    "entities": [
+      {
+        "text": "Ms. Okafor",
+        "type": "person",
+        "context": "Dear Ms. Okafor,"
+      },
+      {
+        "text": "Redwood Partners",
+        "type": "organization",
+        "context": "Redwood Partners will supply"
+      },
+      {
+        "text": "1 September 2024",
+        "type": "date",
+        "context": "starting 1 September 2024 at a rate"
+      },
+      {
+        "text": "$9,500",
+        "type": "amount",
+        "context": "at a rate of $9,500 per month."
+      },
+      {
+        "text": "Daniel Reyes",
+        "type": "person",
+        "context": "Daniel Reyes, Redwood Partners"
+      },
+      {
+        "text": "Redwood Partners",
+        "type": "organization",
+        "context": "Daniel Reyes, Redwood Partners"
+      },
+      {
+        "text": "consulting services",
+        "type": "key_term",
+        "context": "supply consulting services for six months"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Consulting Services Agreement - Redwood Partners and Ms. Okafor",
+      "summary": "This document confirms the binding agreement between Redwood Partners, represented by Daniel Reyes, and Ms. Okafor for Redwood Partners to supply consulting services for a term of six months beginning on 1 September 2024 at a rate of $9,500 per month.",
+      "key_fields": [
+        {
+          "name": "Parties",
+          "value": "Redwood Partners and Ms. Okafor"
+        },
+        {
+          "name": "Effective Date",
+          "value": "1 September 2024"
+        },
+        {
+          "name": "Term or Duration",
+          "value": "Six months"
+        },
+        {
+          "name": "Payment Terms",
+          "value": "$9,500 per month"
+        },
+        {
+          "name": "Key Obligations",
+          "value": "Redwood Partners will supply consulting services"
+        },
+        {
+          "name": "Termination Conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is a clear, short letter containing all essential contract terms including parties, effective date, duration, payment, and obligations."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "correspondence",
+    "failure_mode": "ambiguous_type"
+  },
+  "spans": [
+    {
+      "span_id": "80478c4c3e4fb7e3",
+      "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+      "parent_span_id": "b1eeeda726127cb6",
+      "name": "intake",
+      "started_at": "2026-11-04T19:43:41.444684+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_004_ambiguous_letter_contract",
+        "raw_text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners"
+      },
+      "output": {
+        "doc_id": "doc_004_ambiguous_letter_contract",
+        "text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+        "word_count": 59,
+        "char_count": 353
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "091f4a0a94827a41",
+      "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+      "parent_span_id": "b1eeeda726127cb6",
+      "name": "extraction",
+      "started_at": "2026-11-04T19:43:41.444964+00:00",
+      "latency_s": 5.9352,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_004_ambiguous_letter_contract",
+          "text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+          "word_count": 59,
+          "char_count": 353
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Ms. Okafor",
+            "type": "person",
+            "context": "Dear Ms. Okafor,"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Redwood Partners will supply"
+          },
+          {
+            "text": "1 September 2024",
+            "type": "date",
+            "context": "starting 1 September 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Daniel Reyes",
+            "type": "person",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "consulting services",
+            "type": "key_term",
+            "context": "supply consulting services for six months"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Ms. Okafor\",\n      \"type\": \"person\",\n      \"context\": \"Dear Ms. Okafor,\"\n    },\n    {\n      \"text\": \"Redwood Partners\",\n      \"type\": \"organization\",\n      \"context\": \"Redwood Partners will supply\"\n    },\n    {\n      \"text\": \"1 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 1 September 2024 at a rate\"\n    },\n    {\n      \"text\": \"$9,500\",\n      \"type\": \"amount\",\n      \"context\": \"at a rate of $9,500 per month.\"\n    },\n    {\n      \"text\": \"Daniel Reyes\",\n      \"type\": \"person\",\n      \"context\": \"Daniel Reyes, Redwood Partners\"\n    },\n    {\n      \"text\": \"Redwood Partners\",\n      \"type\": \"organization\",\n      \"context\": \"Daniel Reyes, Redwood Partners\"\n    },\n    {\n      \"text\": \"consulting services\",\n      \"type\": \"key_term\",\n      \"context\": \"supply consulting services for six months\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.\"\n}",
+          "prompt_tokens": 159,
+          "completion_tokens": 326,
+          "latency_s": 1.1927,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "bd975e5357f0e48b",
+      "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+      "parent_span_id": "b1eeeda726127cb6",
+      "name": "classification",
+      "started_at": "2026-11-04T19:43:47.380204+00:00",
+      "latency_s": 5.6408,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_004_ambiguous_letter_contract",
+          "text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+          "word_count": 59,
+          "char_count": 353
+        },
+        "entities": [
+          {
+            "text": "Ms. Okafor",
+            "type": "person",
+            "context": "Dear Ms. Okafor,"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Redwood Partners will supply"
+          },
+          {
+            "text": "1 September 2024",
+            "type": "date",
+            "context": "starting 1 September 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Daniel Reyes",
+            "type": "person",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "consulting services",
+            "type": "key_term",
+            "context": "supply consulting services for six months"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is written in the form of a letter but explicitly states that signing it will serve as a binding agreement for consulting services, containing terms and conditions.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly defines itself as a binding agreement upon signature, making it a contract despite its letter format."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners\n\nEXTRACTED ENTITIES:\n- [person] Ms. Okafor\n- [organization] Redwood Partners\n- [date] 1 September 2024\n- [amount] $9,500\n- [person] Daniel Reyes\n- [organization] Redwood Partners\n- [key_term] consulting services",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is written in the form of a letter but explicitly states that signing it will serve as a binding agreement for consulting services, containing terms and conditions.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly defines itself as a binding agreement upon signature, making it a contract despite its letter format.\"\n}",
+          "prompt_tokens": 219,
+          "completion_tokens": 102,
+          "latency_s": 0.8337,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly defines itself as a binding agreement upon signature, making it a contract despite its letter format.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5624ba6989f5e58b",
+      "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+      "parent_span_id": "b1eeeda726127cb6",
+      "name": "summarization",
+      "started_at": "2026-11-04T19:43:53.021119+00:00",
+      "latency_s": 17.4221,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_004_ambiguous_letter_contract",
+          "text": "Dear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners",
+          "word_count": 59,
+          "char_count": 353
+        },
+        "entities": [
+          {
+            "text": "Ms. Okafor",
+            "type": "person",
+            "context": "Dear Ms. Okafor,"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Redwood Partners will supply"
+          },
+          {
+            "text": "1 September 2024",
+            "type": "date",
+            "context": "starting 1 September 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Daniel Reyes",
+            "type": "person",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "Daniel Reyes, Redwood Partners"
+          },
+          {
+            "text": "consulting services",
+            "type": "key_term",
+            "context": "supply consulting services for six months"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Consulting Services Agreement - Redwood Partners and Ms. Okafor",
+        "summary": "This document confirms the binding agreement between Redwood Partners, represented by Daniel Reyes, and Ms. Okafor for Redwood Partners to supply consulting services for a term of six months beginning on 1 September 2024 at a rate of $9,500 per month.",
+        "key_fields": [
+          {
+            "name": "Parties",
+            "value": "Redwood Partners and Ms. Okafor"
+          },
+          {
+            "name": "Effective Date",
+            "value": "1 September 2024"
+          },
+          {
+            "name": "Term or Duration",
+            "value": "Six months"
+          },
+          {
+            "name": "Payment Terms",
+            "value": "$9,500 per month"
+          },
+          {
+            "name": "Key Obligations",
+            "value": "Redwood Partners will supply consulting services"
+          },
+          {
+            "name": "Termination Conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is a clear, short letter containing all essential contract terms including parties, effective date, duration, payment, and obligations."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Ms. Okafor,\nFurther to our call, I am writing to confirm the terms we discussed: Redwood Partners will supply\nconsulting services for six months starting 1 September 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nDaniel Reyes, Redwood Partners\n\nEXTRACTED ENTITIES:\n- [person] Ms. Okafor\n- [organization] Redwood Partners\n- [date] 1 September 2024\n- [amount] $9,500\n- [person] Daniel Reyes\n- [organization] Redwood Partners\n- [key_term] consulting services",
+          "raw_response": "{\n  \"title\": \"Consulting Services Agreement - Redwood Partners and Ms. Okafor\",\n  \"summary\": \"This document confirms the binding agreement between Redwood Partners, represented by Daniel Reyes, and Ms. Okafor for Redwood Partners to supply consulting services for a term of six months beginning on 1 September 2024 at a rate of $9,500 per month.\",\n  \"key_fields\": [\n    {\n      \"name\": \"Parties\",\n      \"value\": \"Redwood Partners and Ms. Okafor\"\n    },\n    {\n      \"name\": \"Effective Date\",\n      \"value\": \"1 September 2024\"\n    },\n    {\n      \"name\": \"Term or Duration\",\n      \"value\": \"Six months\"\n    },\n    {\n      \"name\": \"Payment Terms\",\n      \"value\": \"$9,500 per month\"\n    },\n    {\n      \"name\": \"Key Obligations\",\n      \"value\": \"Redwood Partners will supply consulting services\"\n    },\n    {\n      \"name\": \"Termination Conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is a clear, short letter containing all essential contract terms including parties, effective date, duration, payment, and obligations.\"\n}",
+          "prompt_tokens": 244,
+          "completion_tokens": 303,
+          "latency_s": 12.2556,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is a clear, short letter containing all essential contract terms including parties, effective date, duration, payment, and obligations.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "trace_id": "7d4fcfd484a3c35e7741fad6df771516",
+  "root_span_id": "233ce906702db656",
+  "doc_id": "x01_net_receipt",
+  "started_at": "2026-11-22T14:48:12.075536+00:00",
+  "ended_at": "2026-11-22T14:48:30.339306+00:00",
+  "duration_s": 18.264,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "x01_net_receipt",
+    "entities": [
+      {
+        "text": "7712",
+        "type": "key_term",
+        "context": "INVOICE 7712"
+      },
+      {
+        "text": "Alder Freight Inc.",
+        "type": "organization",
+        "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+      },
+      {
+        "text": "Lakeside Foods Inc.",
+        "type": "organization",
+        "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+      },
+      {
+        "text": "4 May 2024",
+        "type": "date",
+        "context": "Issue date: 4 May 2024"
+      },
+      {
+        "text": "$216.00",
+        "type": "amount",
+        "context": "Pallet storage, 12 pallets x $18.00 = $216.00"
+      },
+      {
+        "text": "$216.00 USD",
+        "type": "amount",
+        "context": "Total payable: $216.00 USD"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 7712 from Alder Freight Inc.",
+      "summary": "Invoice 7712 issued by Alder Freight Inc. to Lakeside Foods Inc. for pallet storage totaling $216.00 USD, due 30 days from receipt.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Alder Freight Inc."
+        },
+        {
+          "name": "customer",
+          "value": "Lakeside Foods Inc."
+        },
+        {
+          "name": "invoice number",
+          "value": "7712"
+        },
+        {
+          "name": "line items",
+          "value": "Pallet storage, 12 pallets x $18.00 = $216.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$216.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "30 days from receipt"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for an invoice are clearly present and explicitly mentioned in the text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "variants",
+    "family": "net_terms_alt",
+    "failure_mode": "net_terms_alt",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 216.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Alder Freight Inc."
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "e7a95947fd8201ee",
+      "trace_id": "7d4fcfd484a3c35e7741fad6df771516",
+      "parent_span_id": "233ce906702db656",
+      "name": "intake",
+      "started_at": "2026-11-22T14:48:12.075585+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "x01_net_receipt",
+        "raw_text": "INVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt."
+      },
+      "output": {
+        "doc_id": "x01_net_receipt",
+        "text": "INVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.",
+        "word_count": 34,
+        "char_count": 195
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "6a1f69e6306fe9de",
+      "trace_id": "7d4fcfd484a3c35e7741fad6df771516",
+      "parent_span_id": "233ce906702db656",
+      "name": "extraction",
+      "started_at": "2026-11-22T14:48:12.075763+00:00",
+      "latency_s": 8.8815,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x01_net_receipt",
+          "text": "INVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.",
+          "word_count": 34,
+          "char_count": 195
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "7712",
+            "type": "key_term",
+            "context": "INVOICE 7712"
+          },
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "4 May 2024",
+            "type": "date",
+            "context": "Issue date: 4 May 2024"
+          },
+          {
+            "text": "$216.00",
+            "type": "amount",
+            "context": "Pallet storage, 12 pallets x $18.00 = $216.00"
+          },
+          {
+            "text": "$216.00 USD",
+            "type": "amount",
+            "context": "Total payable: $216.00 USD"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"7712\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE 7712\"\n    },\n    {\n      \"text\": \"Alder Freight Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"Issued by Alder Freight Inc. for Lakeside Foods Inc.\"\n    },\n    {\n      \"text\": \"Lakeside Foods Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"Issued by Alder Freight Inc. for Lakeside Foods Inc.\"\n    },\n    {\n      \"text\": \"4 May 2024\",\n      \"type\": \"date\",\n      \"context\": \"Issue date: 4 May 2024\"\n    },\n    {\n      \"text\": \"$216.00\",\n      \"type\": \"amount\",\n      \"context\": \"Pallet storage, 12 pallets x $18.00 = $216.00\"\n    },\n    {\n      \"text\": \"$216.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total payable: $216.00 USD\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.\"\n}",
+          "prompt_tokens": 152,
+          "completion_tokens": 324,
+          "latency_s": 8.8813,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a4a534376cc5b5aa",
+      "trace_id": "7d4fcfd484a3c35e7741fad6df771516",
+      "parent_span_id": "233ce906702db656",
+      "name": "classification",
+      "started_at": "2026-11-22T14:48:20.957333+00:00",
+      "latency_s": 5.0999,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x01_net_receipt",
+          "text": "INVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.",
+          "word_count": 34,
+          "char_count": 195
+        },
+        "entities": [
+          {
+            "text": "7712",
+            "type": "key_term",
+            "context": "INVOICE 7712"
+          },
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "4 May 2024",
+            "type": "date",
+            "context": "Issue date: 4 May 2024"
+          },
+          {
+            "text": "$216.00",
+            "type": "amount",
+            "context": "Pallet storage, 12 pallets x $18.00 = $216.00"
+          },
+          {
+            "text": "$216.00 USD",
+            "type": "amount",
+            "context": "Total payable: $216.00 USD"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document is explicitly titled 'INVOICE' and contains line items with amounts, a total payable, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document contains standard invoice identifiers such as invoice number, itemized pricing, total amount, and payment terms."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.\n\nEXTRACTED ENTITIES:\n- [key_term] 7712\n- [organization] Alder Freight Inc.\n- [organization] Lakeside Foods Inc.\n- [date] 4 May 2024\n- [amount] $216.00\n- [amount] $216.00 USD",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document is explicitly titled 'INVOICE' and contains line items with amounts, a total payable, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains standard invoice identifiers such as invoice number, itemized pricing, total amount, and payment terms.\"\n}",
+          "prompt_tokens": 217,
+          "completion_tokens": 95,
+          "latency_s": 5.0998,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains standard invoice identifiers such as invoice number, itemized pricing, total amount, and payment terms.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d1bc6802c6f611d5",
+      "trace_id": "7d4fcfd484a3c35e7741fad6df771516",
+      "parent_span_id": "233ce906702db656",
+      "name": "summarization",
+      "started_at": "2026-11-22T14:48:26.057339+00:00",
+      "latency_s": 4.2819,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x01_net_receipt",
+          "text": "INVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.",
+          "word_count": 34,
+          "char_count": 195
+        },
+        "entities": [
+          {
+            "text": "7712",
+            "type": "key_term",
+            "context": "INVOICE 7712"
+          },
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Issued by Alder Freight Inc. for Lakeside Foods Inc."
+          },
+          {
+            "text": "4 May 2024",
+            "type": "date",
+            "context": "Issue date: 4 May 2024"
+          },
+          {
+            "text": "$216.00",
+            "type": "amount",
+            "context": "Pallet storage, 12 pallets x $18.00 = $216.00"
+          },
+          {
+            "text": "$216.00 USD",
+            "type": "amount",
+            "context": "Total payable: $216.00 USD"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 7712 from Alder Freight Inc.",
+        "summary": "Invoice 7712 issued by Alder Freight Inc. to Lakeside Foods Inc. for pallet storage totaling $216.00 USD, due 30 days from receipt.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Alder Freight Inc."
+          },
+          {
+            "name": "customer",
+            "value": "Lakeside Foods Inc."
+          },
+          {
+            "name": "invoice number",
+            "value": "7712"
+          },
+          {
+            "name": "line items",
+            "value": "Pallet storage, 12 pallets x $18.00 = $216.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$216.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "30 days from receipt"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required key fields for an invoice are clearly present and explicitly mentioned in the text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE 7712\nIssued by Alder Freight Inc. for Lakeside Foods Inc.\nIssue date: 4 May 2024\nPallet storage, 12 pallets x $18.00 = $216.00\nTotal payable: $216.00 USD\nPayment due 30 days from receipt.\n\nEXTRACTED ENTITIES:\n- [key_term] 7712\n- [organization] Alder Freight Inc.\n- [organization] Lakeside Foods Inc.\n- [date] 4 May 2024\n- [amount] $216.00\n- [amount] $216.00 USD",
+          "raw_response": "{\n  \"title\": \"Invoice 7712 from Alder Freight Inc.\",\n  \"summary\": \"Invoice 7712 issued by Alder Freight Inc. to Lakeside Foods Inc. for pallet storage totaling $216.00 USD, due 30 days from receipt.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Alder Freight Inc.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Lakeside Foods Inc.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"7712\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Pallet storage, 12 pallets x $18.00 = $216.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$216.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"30 days from receipt\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required key fields for an invoice are clearly present and explicitly mentioned in the text.\"\n}",
+          "prompt_tokens": 242,
+          "completion_tokens": 287,
+          "latency_s": 3.3816,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for an invoice are clearly present and explicitly mentioned in the text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

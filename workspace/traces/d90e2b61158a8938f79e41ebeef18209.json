@@ -1,0 +1,430 @@
+{
+  "trace_id": "d90e2b61158a8938f79e41ebeef18209",
+  "root_span_id": "d6608b48fe7b407e",
+  "doc_id": "d03_net_terms",
+  "started_at": "2026-11-10T14:05:25.245062+00:00",
+  "ended_at": "2026-11-10T14:05:45.820272+00:00",
+  "duration_s": 20.575,
+  "status": "success",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "d03_net_terms",
+    "entities": [
+      {
+        "text": "Kestrel Logistics GmbH",
+        "type": "organization",
+        "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+      },
+      {
+        "text": "18 March 2024",
+        "type": "date",
+        "context": "Date: 18 March 2024"
+      },
+      {
+        "text": "Whiteboards",
+        "type": "key_term",
+        "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+      },
+      {
+        "text": "$120.00",
+        "type": "amount",
+        "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+      },
+      {
+        "text": "$1,800.00",
+        "type": "amount",
+        "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+      },
+      {
+        "text": "$1,800.00 USD",
+        "type": "amount",
+        "context": "Total: $1,800.00 USD"
+      },
+      {
+        "text": "net 45",
+        "type": "key_term",
+        "context": "Terms: net 45 from date of invoice."
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 6604 from Kestrel Logistics GmbH",
+      "summary": "Invoice #6604 issued by Kestrel Logistics GmbH to Northwind Analytics on 18 March 2024 for 15 whiteboards totaling $1,800.00 USD with net 45 payment terms.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Kestrel Logistics GmbH"
+        },
+        {
+          "name": "customer",
+          "value": "Northwind Analytics"
+        },
+        {
+          "name": "invoice number",
+          "value": "6604"
+        },
+        {
+          "name": "invoice date",
+          "value": "18 March 2024"
+        },
+        {
+          "name": "line items",
+          "value": "15x Whiteboards @ $120.00 = $1,800.00"
+        },
+        {
+          "name": "total amount",
+          "value": "$1,800.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "2 May 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the source text and extracted entities."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 1800.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Kestrel Logistics GmbH"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-05-02"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "7cd599ae7597621a",
+      "trace_id": "d90e2b61158a8938f79e41ebeef18209",
+      "parent_span_id": "d6608b48fe7b407e",
+      "name": "intake",
+      "started_at": "2026-11-10T14:05:25.245135+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d03_net_terms",
+        "raw_text": "INVOICE #6604\nFrom: Kestrel Logistics GmbH   To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice."
+      },
+      "output": {
+        "doc_id": "d03_net_terms",
+        "text": "INVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.",
+        "word_count": 30,
+        "char_count": 188
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "ba83e02af6317cbb",
+      "trace_id": "d90e2b61158a8938f79e41ebeef18209",
+      "parent_span_id": "d6608b48fe7b407e",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:05:25.245316+00:00",
+      "latency_s": 3.6825,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d03_net_terms",
+          "text": "INVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 188
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "18 March 2024",
+            "type": "date",
+            "context": "Date: 18 March 2024"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00 USD",
+            "type": "amount",
+            "context": "Total: $1,800.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short invoice were successfully and accurately identified and extracted."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.",
+          "raw_response": "{\"entities\":[{\"text\":\"Kestrel Logistics GmbH\",\"type\":\"organization\",\"context\":\"From: Kestrel Logistics GmbH To: Northwind Analytics\"},{\"text\":\"Northwind Analytics\",\"type\":\"organization\",\"context\":\"From: Kestrel Logistics GmbH To: Northwind Analytics\"},{\"text\":\"18 March 2024\",\"type\":\"date\",\"context\":\"Date: 18 March 2024\"},{\"text\":\"Whiteboards\",\"type\":\"key_term\",\"context\":\"Items: 15x Whiteboards @ $120.00 = $1,800.00\"},{\"text\":\"$120.00\",\"type\":\"amount\",\"context\":\"Items: 15x Whiteboards @ $120.00 = $1,800.00\"},{\"text\":\"$1,800.00\",\"type\":\"amount\",\"context\":\"Items: 15x Whiteboards @ $120.00 = $1,800.00\"},{\"text\":\"$1,800.00 USD\",\"type\":\"amount\",\"context\":\"Total: $1,800.00 USD\"},{\"text\":\"net 45\",\"type\":\"key_term\",\"context\":\"Terms: net 45 from date of invoice.\"}],\"confidence\":5,\"confidence_reason\":\"All entities in the short invoice were successfully and accurately identified and extracted.\"}",
+          "prompt_tokens": 158,
+          "completion_tokens": 292,
+          "latency_s": 3.6822,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short invoice were successfully and accurately identified and extracted.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0e057cf5c493dfaf",
+      "trace_id": "d90e2b61158a8938f79e41ebeef18209",
+      "parent_span_id": "d6608b48fe7b407e",
+      "name": "classification",
+      "started_at": "2026-11-10T14:05:28.927933+00:00",
+      "latency_s": 8.9162,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d03_net_terms",
+          "text": "INVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 188
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "18 March 2024",
+            "type": "date",
+            "context": "Date: 18 March 2024"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00 USD",
+            "type": "amount",
+            "context": "Total: $1,800.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document explicitly states 'INVOICE #6604', lists items with unit prices and quantities, provides a total amount, and specifies payment terms, which are standard attributes of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document contains unambiguous invoice headers, itemized billing, and a total sum."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Northwind Analytics\n- [date] 18 March 2024\n- [key_term] Whiteboards\n- [amount] $120.00\n- [amount] $1,800.00\n- [amount] $1,800.00 USD\n- [key_term] net 45",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document explicitly states 'INVOICE #6604', lists items with unit prices and quantities, provides a total amount, and specifies payment terms, which are standard attributes of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains unambiguous invoice headers, itemized billing, and a total sum.\"\n}",
+          "prompt_tokens": 247,
+          "completion_tokens": 104,
+          "latency_s": 6.5984,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains unambiguous invoice headers, itemized billing, and a total sum.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "20ee1cc15fde1a76",
+      "trace_id": "d90e2b61158a8938f79e41ebeef18209",
+      "parent_span_id": "d6608b48fe7b407e",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:05:37.844216+00:00",
+      "latency_s": 7.976,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d03_net_terms",
+          "text": "INVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 188
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Northwind Analytics"
+          },
+          {
+            "text": "18 March 2024",
+            "type": "date",
+            "context": "Date: 18 March 2024"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00",
+            "type": "amount",
+            "context": "Items: 15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "text": "$1,800.00 USD",
+            "type": "amount",
+            "context": "Total: $1,800.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 6604 from Kestrel Logistics GmbH",
+        "summary": "Invoice #6604 issued by Kestrel Logistics GmbH to Northwind Analytics on 18 March 2024 for 15 whiteboards totaling $1,800.00 USD with net 45 payment terms.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Kestrel Logistics GmbH"
+          },
+          {
+            "name": "customer",
+            "value": "Northwind Analytics"
+          },
+          {
+            "name": "invoice number",
+            "value": "6604"
+          },
+          {
+            "name": "invoice date",
+            "value": "18 March 2024"
+          },
+          {
+            "name": "line items",
+            "value": "15x Whiteboards @ $120.00 = $1,800.00"
+          },
+          {
+            "name": "total amount",
+            "value": "$1,800.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "2 May 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice fields are clearly stated in the source text and extracted entities."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6604\nFrom: Kestrel Logistics GmbH To: Northwind Analytics\nDate: 18 March 2024\nItems: 15x Whiteboards @ $120.00 = $1,800.00\nTotal: $1,800.00 USD\nTerms: net 45 from date of invoice.\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Northwind Analytics\n- [date] 18 March 2024\n- [key_term] Whiteboards\n- [amount] $120.00\n- [amount] $1,800.00\n- [amount] $1,800.00 USD\n- [key_term] net 45",
+          "raw_response": "{\n  \"title\": \"Invoice 6604 from Kestrel Logistics GmbH\",\n  \"summary\": \"Invoice #6604 issued by Kestrel Logistics GmbH to Northwind Analytics on 18 March 2024 for 15 whiteboards totaling $1,800.00 USD with net 45 payment terms.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Kestrel Logistics GmbH\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Northwind Analytics\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"6604\"\n    },\n    {\n      \"name\": \"invoice date\",\n      \"value\": \"18 March 2024\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"15x Whiteboards @ $120.00 = $1,800.00\"\n    },\n    {\n      \"name\": \"total amount\",\n      \"value\": \"$1,800.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2 May 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice fields are clearly stated in the source text and extracted entities.\"\n}",
+          "prompt_tokens": 272,
+          "completion_tokens": 330,
+          "latency_s": 7.9758,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the source text and extracted entities.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

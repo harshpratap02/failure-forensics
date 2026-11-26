@@ -1,0 +1,246 @@
+{
+  "run_id": "run_20261122_105349",
+  "label": "v1 baseline",
+  "started_at": "2026-11-22T10:53:49.395779+00:00",
+  "pipeline_version": "v1",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 1,
+  "complete": true,
+  "stopped_reason": null,
+  "cases_planned": 16,
+  "summary": {
+    "cases": 16,
+    "resolved": 1,
+    "still_failing": 15,
+    "flaky": 0,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 0.06
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "'due date' is '12 July 2024', expected 'within 30 days'",
+      "trace_ids": [
+        "c073ddb0346004f8a4902250d841f318"
+      ]
+    },
+    {
+      "case_id": "case_b2771413",
+      "doc_id": "doc_004_ambiguous_letter_contract",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "71a97547faeb390b8f34228965a533a6"
+      ]
+    },
+    {
+      "case_id": "oracle_1aeb9663",
+      "doc_id": "d06_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-09",
+      "trace_ids": [
+        "8f7c55d74037229d3a5fab0b7022a8a5"
+      ]
+    },
+    {
+      "case_id": "oracle_2a6e9eb5",
+      "doc_id": "d23_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-12-12",
+      "trace_ids": [
+        "56cff8df85b4127e31e364a34a59da18"
+      ]
+    },
+    {
+      "case_id": "oracle_321b5cf7",
+      "doc_id": "d18_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "557b00a8b6088831b43c43a625ae6694"
+      ]
+    },
+    {
+      "case_id": "oracle_53bf1902",
+      "doc_id": "d15_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "01ee83779c45a59837e8c88dc2d9ae61"
+      ]
+    },
+    {
+      "case_id": "oracle_574babd5",
+      "doc_id": "d12_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "e6befa64b5b379d764bec1bc6d83160a"
+      ]
+    },
+    {
+      "case_id": "oracle_7b08fad3",
+      "doc_id": "d29_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "03152eb009c0e2a299865200cb907e99"
+      ]
+    },
+    {
+      "case_id": "oracle_9a16d982",
+      "doc_id": "d27_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-02-25",
+      "trace_ids": [
+        "daf05a35bad8db47e595503e4ff42237"
+      ]
+    },
+    {
+      "case_id": "oracle_b165be86",
+      "doc_id": "d20_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-10",
+      "trace_ids": [
+        "94481d12c57cec2c7e5d2722776a5098"
+      ]
+    },
+    {
+      "case_id": "oracle_b699999b",
+      "doc_id": "d02_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "50d938b9e3630c35e4870b6db9833620"
+      ]
+    },
+    {
+      "case_id": "oracle_d30afc55",
+      "doc_id": "d49_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-06-24",
+      "trace_ids": [
+        "a3479012bf5c1e0485c01df13010c23c"
+      ]
+    },
+    {
+      "case_id": "oracle_d90e2b61",
+      "doc_id": "d03_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-05-02",
+      "trace_ids": [
+        "df8c7074d26f357ced59a76c91fa94cf"
+      ]
+    },
+    {
+      "case_id": "oracle_dff339d5",
+      "doc_id": "d45_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "fda549816016b29d85dcbb7a0ee26302"
+      ]
+    },
+    {
+      "case_id": "oracle_e7776389",
+      "doc_id": "d48_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-12-07",
+      "trace_ids": [
+        "a3a1ecaba4fb180299e50db89c1146e0"
+      ]
+    },
+    {
+      "case_id": "oracle_f34234d2",
+      "doc_id": "d13_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-03-24",
+      "trace_ids": [
+        "c9e7f655712eaf30cedb40a8bcc4c437"
+      ]
+    }
+  ]
+}

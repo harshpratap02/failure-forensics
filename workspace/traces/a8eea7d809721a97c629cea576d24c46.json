@@ -1,0 +1,401 @@
+{
+  "trace_id": "a8eea7d809721a97c629cea576d24c46",
+  "root_span_id": "37a990110f655261",
+  "doc_id": "d40_clean_contract",
+  "started_at": "2026-11-10T14:21:41.147403+00:00",
+  "ended_at": "2026-11-10T14:22:07.033170+00:00",
+  "duration_s": 25.886,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d40_clean_contract",
+    "entities": [
+      {
+        "text": "2024-05-24",
+        "type": "date",
+        "context": "This Agreement is made on 2024-05-24 between"
+      },
+      {
+        "text": "Maplewood Printing",
+        "type": "organization",
+        "context": "made on 2024-05-24 between Maplewood Printing (\"Provider\")"
+      },
+      {
+        "text": "Zenith Office Co.",
+        "type": "organization",
+        "context": "and Zenith Office Co. (\"Client\")."
+      },
+      {
+        "text": "6 months",
+        "type": "key_term",
+        "context": "Term: 6 months from the effective date."
+      },
+      {
+        "text": "managed IT support",
+        "type": "key_term",
+        "context": "Provider will deliver managed IT support."
+      },
+      {
+        "text": "$8,000",
+        "type": "amount",
+        "context": "Client shall pay $8,000 per month, invoiced monthly."
+      },
+      {
+        "text": "30 days",
+        "type": "key_term",
+        "context": "Either party may terminate with 30 days written notice."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Master Services Agreement",
+      "summary": "A six-month master services agreement between Maplewood Printing and Zenith Office Co. where the provider delivers managed IT support for $8,000 per month, with a thirty-day written notice termination clause.",
+      "key_fields": [
+        {
+          "name": "Parties",
+          "value": "Maplewood Printing and Zenith Office Co."
+        },
+        {
+          "name": "Effective Date",
+          "value": "2024-05-24"
+        },
+        {
+          "name": "Term",
+          "value": "6 months from the effective date"
+        },
+        {
+          "name": "Payment Terms",
+          "value": "$8,000 per month, invoiced monthly"
+        },
+        {
+          "name": "Key Obligations",
+          "value": "Provider will deliver managed IT support"
+        },
+        {
+          "name": "Termination Conditions",
+          "value": "Either party may terminate with 30 days written notice"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all necessary contract details matching the required fields."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_contract",
+    "failure_mode": "none",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "effective date",
+        "date": "2024-05-24"
+      },
+      {
+        "kind": "field_number",
+        "field": "term or duration",
+        "number": 6.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Maplewood Printing"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "b4f9bbcc72a5065d",
+      "trace_id": "a8eea7d809721a97c629cea576d24c46",
+      "parent_span_id": "37a990110f655261",
+      "name": "intake",
+      "started_at": "2026-11-10T14:21:41.147475+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d40_clean_contract",
+        "raw_text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d40_clean_contract",
+        "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+        "word_count": 52,
+        "char_count": 376
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "9b03f7b347fa6979",
+      "trace_id": "a8eea7d809721a97c629cea576d24c46",
+      "parent_span_id": "37a990110f655261",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:21:41.147649+00:00",
+      "latency_s": 6.9278,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d40_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 52,
+          "char_count": 376
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "This Agreement is made on 2024-05-24 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "made on 2024-05-24 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "and Zenith Office Co. (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "$8,000",
+            "type": "amount",
+            "context": "Client shall pay $8,000 per month, invoiced monthly."
+          },
+          {
+            "text": "30 days",
+            "type": "key_term",
+            "context": "Either party may terminate with 30 days written notice."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted directly from the short document."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"2024-05-24\",\n      \"type\": \"date\",\n      \"context\": \"This Agreement is made on 2024-05-24 between\"\n    },\n    {\n      \"text\": \"Maplewood Printing\",\n      \"type\": \"organization\",\n      \"context\": \"made on 2024-05-24 between Maplewood Printing (\\\"Provider\\\")\"\n    },\n    {\n      \"text\": \"Zenith Office Co.\",\n      \"type\": \"organization\",\n      \"context\": \"and Zenith Office Co. (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"6 months\",\n      \"type\": \"key_term\",\n      \"context\": \"Term: 6 months from the effective date.\"\n    },\n    {\n      \"text\": \"managed IT support\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver managed IT support.\"\n    },\n    {\n      \"text\": \"$8,000\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay $8,000 per month, invoiced monthly.\"\n    },\n    {\n      \"text\": \"30 days\",\n      \"type\": \"key_term\",\n      \"context\": \"Either party may terminate with 30 days written notice.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted directly from the short document.\"\n}",
+          "prompt_tokens": 164,
+          "completion_tokens": 371,
+          "latency_s": 6.9274,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted directly from the short document.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "2230aaa3e54b69d4",
+      "trace_id": "a8eea7d809721a97c629cea576d24c46",
+      "parent_span_id": "37a990110f655261",
+      "name": "classification",
+      "started_at": "2026-11-10T14:21:48.075493+00:00",
+      "latency_s": 6.6496,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d40_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 52,
+          "char_count": 376
+        },
+        "entities": [
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "This Agreement is made on 2024-05-24 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "made on 2024-05-24 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "and Zenith Office Co. (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "$8,000",
+            "type": "amount",
+            "context": "Client shall pay $8,000 per month, invoiced monthly."
+          },
+          {
+            "text": "30 days",
+            "type": "key_term",
+            "context": "Either party may terminate with 30 days written notice."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "other",
+        "rationale": "The document is titled 'Master Services Agreement' and outlines terms of service, payment obligations, duration, and termination clauses between two parties.",
+        "confidence": 5,
+        "confidence_reason": "It explicitly states it is an agreement with clear legal terms, parties, and obligations typical of a binding contract."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [date] 2024-05-24\n- [organization] Maplewood Printing\n- [organization] Zenith Office Co.\n- [key_term] 6 months\n- [key_term] managed IT support\n- [amount] $8,000\n- [key_term] 30 days",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is titled 'Master Services Agreement' and outlines terms of service, payment obligations, duration, and termination clauses between two parties.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"It explicitly states it is an agreement with clear legal terms, parties, and obligations typical of a binding contract.\"\n}",
+          "prompt_tokens": 236,
+          "completion_tokens": 97,
+          "latency_s": 6.6495,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "It explicitly states it is an agreement with clear legal terms, parties, and obligations typical of a binding contract.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "638508a8a7d6afd4",
+      "trace_id": "a8eea7d809721a97c629cea576d24c46",
+      "parent_span_id": "37a990110f655261",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:21:54.725225+00:00",
+      "latency_s": 12.3078,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d40_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 52,
+          "char_count": 376
+        },
+        "entities": [
+          {
+            "text": "2024-05-24",
+            "type": "date",
+            "context": "This Agreement is made on 2024-05-24 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "made on 2024-05-24 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "and Zenith Office Co. (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "$8,000",
+            "type": "amount",
+            "context": "Client shall pay $8,000 per month, invoiced monthly."
+          },
+          {
+            "text": "30 days",
+            "type": "key_term",
+            "context": "Either party may terminate with 30 days written notice."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Master Services Agreement",
+        "summary": "A six-month master services agreement between Maplewood Printing and Zenith Office Co. where the provider delivers managed IT support for $8,000 per month, with a thirty-day written notice termination clause.",
+        "key_fields": [
+          {
+            "name": "Parties",
+            "value": "Maplewood Printing and Zenith Office Co."
+          },
+          {
+            "name": "Effective Date",
+            "value": "2024-05-24"
+          },
+          {
+            "name": "Term",
+            "value": "6 months from the effective date"
+          },
+          {
+            "name": "Payment Terms",
+            "value": "$8,000 per month, invoiced monthly"
+          },
+          {
+            "name": "Key Obligations",
+            "value": "Provider will deliver managed IT support"
+          },
+          {
+            "name": "Termination Conditions",
+            "value": "Either party may terminate with 30 days written notice"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and provides all necessary contract details matching the required fields."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-05-24 between Maplewood Printing (\"Provider\") and Zenith Office Co. (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver managed IT support. Client shall pay $8,000 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [date] 2024-05-24\n- [organization] Maplewood Printing\n- [organization] Zenith Office Co.\n- [key_term] 6 months\n- [key_term] managed IT support\n- [amount] $8,000\n- [key_term] 30 days",
+          "raw_response": "{\n  \"title\": \"Master Services Agreement\",\n  \"summary\": \"A six-month master services agreement between Maplewood Printing and Zenith Office Co. where the provider delivers managed IT support for $8,000 per month, with a thirty-day written notice termination clause.\",\n  \"key_fields\": [\n    {\n      \"name\": \"Parties\",\n      \"value\": \"Maplewood Printing and Zenith Office Co.\"\n    },\n    {\n      \"name\": \"Effective Date\",\n      \"value\": \"2024-05-24\"\n    },\n    {\n      \"name\": \"Term\",\n      \"value\": \"6 months from the effective date\"\n    },\n    {\n      \"name\": \"Payment Terms\",\n      \"value\": \"$8,000 per month, invoiced monthly\"\n    },\n    {\n      \"name\": \"Key Obligations\",\n      \"value\": \"Provider will deliver managed IT support\"\n    },\n    {\n      \"name\": \"Termination Conditions\",\n      \"value\": \"Either party may terminate with 30 days written notice\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and provides all necessary contract details matching the required fields.\"\n}",
+          "prompt_tokens": 261,
+          "completion_tokens": 289,
+          "latency_s": 12.3075,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all necessary contract details matching the required fields.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

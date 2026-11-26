@@ -1,0 +1,17 @@
+{
+  "trace_id": "d1f84151e38faf1bab15fc807f349022",
+  "doc_id": "doc_005_clean_report",
+  "root_cause_step": null,
+  "category": null,
+  "certainty": "low",
+  "explanation": "The judge found no defect in any step. The flag may be a subjective call, or the problem is outside what the judge can see.",
+  "evidence": [],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 5,
+    "classification": 5,
+    "summarization": 5
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-05T15:52:01.958713+00:00"
+}

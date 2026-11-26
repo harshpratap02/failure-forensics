@@ -1,0 +1,461 @@
+{
+  "trace_id": "1aeb9663799f4e972e80748a91669332",
+  "root_span_id": "453422d3461e3ede",
+  "doc_id": "d06_mixed_currency",
+  "started_at": "2026-11-10T14:09:40.900935+00:00",
+  "ended_at": "2026-11-10T14:09:59.846538+00:00",
+  "duration_s": 18.946,
+  "status": "success",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "d06_mixed_currency",
+    "entities": [
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "From: Brightline Supplies Ltd."
+      },
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "To: Copperfield Ltd."
+      },
+      {
+        "text": "9 September 2024",
+        "type": "date",
+        "context": "Date: 9 September 2024"
+      },
+      {
+        "text": "€1,241.00",
+        "type": "amount",
+        "context": "Freight: €1,241.00"
+      },
+      {
+        "text": "$211.00",
+        "type": "amount",
+        "context": "Customs handling: $211.00"
+      },
+      {
+        "text": "£123.00",
+        "type": "amount",
+        "context": "Local courier: £123.00"
+      },
+      {
+        "text": "INVOICE #2918",
+        "type": "key_term",
+        "context": "INVOICE #2918"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €1,241.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $211.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £123.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 2918 from Brightline Supplies Ltd.",
+      "summary": "Invoice #2918 issued by Brightline Supplies Ltd. to Copperfield Ltd. on 9 September 2024, detailing multiple line items in different currencies (Freight €1,241.00, Customs handling $211.00, Local courier £123.00) due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Copperfield Ltd."
+        },
+        {
+          "name": "invoice number",
+          "value": "#2918"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €1,241.00, Customs handling: $211.00, Local courier: £123.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified"
+        },
+        {
+          "name": "due date",
+          "value": "9 October 2024"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains all necessary invoice details except for a single combined total amount and currency, as multiple currencies are listed."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "mixed_currency",
+    "failure_mode": "mixed_currency",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "€1,241.00"
+      },
+      {
+        "kind": "entity_present",
+        "text": "£123.00"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-10-09"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "531177fad3d1c2a7",
+      "trace_id": "1aeb9663799f4e972e80748a91669332",
+      "parent_span_id": "453422d3461e3ede",
+      "name": "intake",
+      "started_at": "2026-11-10T14:09:40.900991+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d06_mixed_currency",
+        "raw_text": "INVOICE #2918\nFrom: Brightline Supplies Ltd.   To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d06_mixed_currency",
+        "text": "INVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.",
+        "word_count": 27,
+        "char_count": 191
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "c8dcc2d90ee94446",
+      "trace_id": "1aeb9663799f4e972e80748a91669332",
+      "parent_span_id": "453422d3461e3ede",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:09:40.901128+00:00",
+      "latency_s": 4.4937,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d06_mixed_currency",
+          "text": "INVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 191
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "To: Copperfield Ltd."
+          },
+          {
+            "text": "9 September 2024",
+            "type": "date",
+            "context": "Date: 9 September 2024"
+          },
+          {
+            "text": "€1,241.00",
+            "type": "amount",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "$211.00",
+            "type": "amount",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "£123.00",
+            "type": "amount",
+            "context": "Local courier: £123.00"
+          },
+          {
+            "text": "INVOICE #2918",
+            "type": "key_term",
+            "context": "INVOICE #2918"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £123.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Brightline Supplies Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"To: Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"9 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 9 September 2024\"\n    },\n    {\n      \"text\": \"€1,241.00\",\n      \"type\": \"amount\",\n      \"context\": \"Freight: €1,241.00\"\n    },\n    {\n      \"text\": \"$211.00\",\n      \"type\": \"amount\",\n      \"context\": \"Customs handling: $211.00\"\n    },\n    {\n      \"text\": \"£123.00\",\n      \"type\": \"amount\",\n      \"context\": \"Local courier: £123.00\"\n    },\n    {\n      \"text\": \"INVOICE #2918\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #2918\"\n    },\n    {\n      \"text\": \"Freight\",\n      \"type\": \"key_term\",\n      \"context\": \"Freight: €1,241.00\"\n    },\n    {\n      \"text\": \"Customs handling\",\n      \"type\": \"key_term\",\n      \"context\": \"Customs handling: $211.00\"\n    },\n    {\n      \"text\": \"Local courier\",\n      \"type\": \"key_term\",\n      \"context\": \"Local courier: £123.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact context.\"\n}",
+          "prompt_tokens": 152,
+          "completion_tokens": 480,
+          "latency_s": 4.4934,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "12ee44cba993e6ec",
+      "trace_id": "1aeb9663799f4e972e80748a91669332",
+      "parent_span_id": "453422d3461e3ede",
+      "name": "classification",
+      "started_at": "2026-11-10T14:09:45.394865+00:00",
+      "latency_s": 8.8075,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d06_mixed_currency",
+          "text": "INVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 191
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "To: Copperfield Ltd."
+          },
+          {
+            "text": "9 September 2024",
+            "type": "date",
+            "context": "Date: 9 September 2024"
+          },
+          {
+            "text": "€1,241.00",
+            "type": "amount",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "$211.00",
+            "type": "amount",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "£123.00",
+            "type": "amount",
+            "context": "Local courier: £123.00"
+          },
+          {
+            "text": "INVOICE #2918",
+            "type": "key_term",
+            "context": "INVOICE #2918"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £123.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document is clearly an invoice containing an invoice number, sender and receiver details, itemized charges, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE #2918' at the top and requests payment remittance within 30 days, leaving no ambiguity about its type."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Copperfield Ltd.\n- [date] 9 September 2024\n- [amount] €1,241.00\n- [amount] $211.00\n- [amount] £123.00\n- [key_term] INVOICE #2918\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is clearly an invoice containing an invoice number, sender and receiver details, itemized charges, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE #2918' at the top and requests payment remittance within 30 days, leaving no ambiguity about its type.\"\n}",
+          "prompt_tokens": 260,
+          "completion_tokens": 106,
+          "latency_s": 7.3009,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE #2918' at the top and requests payment remittance within 30 days, leaving no ambiguity about its type.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "da709d882f72fdab",
+      "trace_id": "1aeb9663799f4e972e80748a91669332",
+      "parent_span_id": "453422d3461e3ede",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:09:54.202442+00:00",
+      "latency_s": 5.644,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d06_mixed_currency",
+          "text": "INVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 191
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "To: Copperfield Ltd."
+          },
+          {
+            "text": "9 September 2024",
+            "type": "date",
+            "context": "Date: 9 September 2024"
+          },
+          {
+            "text": "€1,241.00",
+            "type": "amount",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "$211.00",
+            "type": "amount",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "£123.00",
+            "type": "amount",
+            "context": "Local courier: £123.00"
+          },
+          {
+            "text": "INVOICE #2918",
+            "type": "key_term",
+            "context": "INVOICE #2918"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €1,241.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $211.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £123.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 2918 from Brightline Supplies Ltd.",
+        "summary": "Invoice #2918 issued by Brightline Supplies Ltd. to Copperfield Ltd. on 9 September 2024, detailing multiple line items in different currencies (Freight €1,241.00, Customs handling $211.00, Local courier £123.00) due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Copperfield Ltd."
+          },
+          {
+            "name": "invoice number",
+            "value": "#2918"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €1,241.00, Customs handling: $211.00, Local courier: £123.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified"
+          },
+          {
+            "name": "due date",
+            "value": "9 October 2024"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document contains all necessary invoice details except for a single combined total amount and currency, as multiple currencies are listed."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2918\nFrom: Brightline Supplies Ltd. To: Copperfield Ltd.\nDate: 9 September 2024\nFreight: €1,241.00\nCustoms handling: $211.00\nLocal courier: £123.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Copperfield Ltd.\n- [date] 9 September 2024\n- [amount] €1,241.00\n- [amount] $211.00\n- [amount] £123.00\n- [key_term] INVOICE #2918\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice 2918 from Brightline Supplies Ltd.\",\n  \"summary\": \"Invoice #2918 issued by Brightline Supplies Ltd. to Copperfield Ltd. on 9 September 2024, detailing multiple line items in different currencies (Freight €1,241.00, Customs handling $211.00, Local courier £123.00) due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Copperfield Ltd.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"#2918\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €1,241.00, Customs handling: $211.00, Local courier: £123.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"9 October 2024\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document contains all necessary invoice details except for a single combined total amount and currency, as multiple currencies are listed.\"\n}",
+          "prompt_tokens": 285,
+          "completion_tokens": 336,
+          "latency_s": 5.6438,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains all necessary invoice details except for a single combined total amount and currency, as multiple currencies are listed.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

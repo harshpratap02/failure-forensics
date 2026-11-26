@@ -1,0 +1,362 @@
+{
+  "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+  "root_span_id": "e38614a820dad11c",
+  "doc_id": "d20_net_terms",
+  "started_at": "2026-11-10T14:14:43.311129+00:00",
+  "ended_at": "2026-11-10T14:14:58.461954+00:00",
+  "duration_s": 15.151,
+  "status": "success",
+  "final_score": 0.6,
+  "final_output": {
+    "doc_id": "d20_net_terms",
+    "entities": [
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "From: Copperfield Ltd."
+      },
+      {
+        "text": "Redwood Partners",
+        "type": "organization",
+        "context": "To: Redwood Partners"
+      },
+      {
+        "text": "26 August 2024",
+        "type": "date",
+        "context": "Date: 26 August 2024"
+      },
+      {
+        "text": "$1,760.00",
+        "type": "amount",
+        "context": "Total: $1,760.00 USD"
+      },
+      {
+        "text": "net 45",
+        "type": "key_term",
+        "context": "Terms: net 45 from date of invoice."
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 6146 from Copperfield Ltd. to Redwood Partners",
+      "summary": "Invoice #6146 issued by Copperfield Ltd. to Redwood Partners for 32 laptop stands totaling $1,760.00 USD with net 45 payment terms.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Copperfield Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Redwood Partners"
+        },
+        {
+          "name": "invoice number",
+          "value": "6146"
+        },
+        {
+          "name": "line items",
+          "value": "32x Laptop stands @ $55.00 = $1,760.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$1,760.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "10 October 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, total amount, and terms are clearly provided in the document text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 1760.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Copperfield Ltd."
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-10-10"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "805fd392e4a9effc",
+      "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+      "parent_span_id": "e38614a820dad11c",
+      "name": "intake",
+      "started_at": "2026-11-10T14:14:43.311200+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d20_net_terms",
+        "raw_text": "INVOICE #6146\nFrom: Copperfield Ltd.   To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice."
+      },
+      "output": {
+        "doc_id": "d20_net_terms",
+        "text": "INVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.",
+        "word_count": 30,
+        "char_count": 181
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "6d7511d67298c194",
+      "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+      "parent_span_id": "e38614a820dad11c",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:14:43.311424+00:00",
+      "latency_s": 2.4428,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d20_net_terms",
+          "text": "INVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 181
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "26 August 2024",
+            "type": "date",
+            "context": "Date: 26 August 2024"
+          },
+          {
+            "text": "$1,760.00",
+            "type": "amount",
+            "context": "Total: $1,760.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and all requested entities are clearly visible and unambiguous."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"Redwood Partners\",\n      \"type\": \"organization\",\n      \"context\": \"To: Redwood Partners\"\n    },\n    {\n      \"text\": \"26 August 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 26 August 2024\"\n    },\n    {\n      \"text\": \"$1,760.00\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $1,760.00 USD\"\n    },\n    {\n      \"text\": \"net 45\",\n      \"type\": \"key_term\",\n      \"context\": \"Terms: net 45 from date of invoice.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and all requested entities are clearly visible and unambiguous.\"\n}",
+          "prompt_tokens": 156,
+          "completion_tokens": 253,
+          "latency_s": 2.4425,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and all requested entities are clearly visible and unambiguous.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "dc4e0c9078a1000a",
+      "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+      "parent_span_id": "e38614a820dad11c",
+      "name": "classification",
+      "started_at": "2026-11-10T14:14:45.754273+00:00",
+      "latency_s": 10.5831,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d20_net_terms",
+          "text": "INVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "26 August 2024",
+            "type": "date",
+            "context": "Date: 26 August 2024"
+          },
+          {
+            "text": "$1,760.00",
+            "type": "amount",
+            "context": "Total: $1,760.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document clearly functions as an invoice, detailing items, quantities, prices, total amount due, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE' at the top and contains all standard billing components like line items and payment terms."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfield Ltd.\n- [organization] Redwood Partners\n- [date] 26 August 2024\n- [amount] $1,760.00\n- [key_term] net 45",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document clearly functions as an invoice, detailing items, quantities, prices, total amount due, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE' at the top and contains all standard billing components like line items and payment terms.\"\n}",
+          "prompt_tokens": 208,
+          "completion_tokens": 97,
+          "latency_s": 7.0257,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE' at the top and contains all standard billing components like line items and payment terms.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "90c2a53994667a86",
+      "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+      "parent_span_id": "e38614a820dad11c",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:14:56.337520+00:00",
+      "latency_s": 2.1244,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d20_net_terms",
+          "text": "INVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.",
+          "word_count": 30,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "26 August 2024",
+            "type": "date",
+            "context": "Date: 26 August 2024"
+          },
+          {
+            "text": "$1,760.00",
+            "type": "amount",
+            "context": "Total: $1,760.00 USD"
+          },
+          {
+            "text": "net 45",
+            "type": "key_term",
+            "context": "Terms: net 45 from date of invoice."
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 6146 from Copperfield Ltd. to Redwood Partners",
+        "summary": "Invoice #6146 issued by Copperfield Ltd. to Redwood Partners for 32 laptop stands totaling $1,760.00 USD with net 45 payment terms.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Copperfield Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Redwood Partners"
+          },
+          {
+            "name": "invoice number",
+            "value": "6146"
+          },
+          {
+            "name": "line items",
+            "value": "32x Laptop stands @ $55.00 = $1,760.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$1,760.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "10 October 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice details including vendor, customer, line items, total amount, and terms are clearly provided in the document text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6146\nFrom: Copperfield Ltd. To: Redwood Partners\nDate: 26 August 2024\nItems: 32x Laptop stands @ $55.00 = $1,760.00\nTotal: $1,760.00 USD\nTerms: net 45 from date of invoice.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfield Ltd.\n- [organization] Redwood Partners\n- [date] 26 August 2024\n- [amount] $1,760.00\n- [key_term] net 45",
+          "raw_response": "{\n  \"title\": \"Invoice 6146 from Copperfield Ltd. to Redwood Partners\",\n  \"summary\": \"Invoice #6146 issued by Copperfield Ltd. to Redwood Partners for 32 laptop stands totaling $1,760.00 USD with net 45 payment terms.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Copperfield Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Redwood Partners\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"6146\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"32x Laptop stands @ $55.00 = $1,760.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$1,760.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"10 October 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice details including vendor, customer, line items, total amount, and terms are clearly provided in the document text.\"\n}",
+          "prompt_tokens": 233,
+          "completion_tokens": 303,
+          "latency_s": 2.1242,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, total amount, and terms are clearly provided in the document text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

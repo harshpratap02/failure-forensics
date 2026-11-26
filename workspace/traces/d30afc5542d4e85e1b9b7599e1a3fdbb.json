@@ -1,0 +1,441 @@
+{
+  "trace_id": "d30afc5542d4e85e1b9b7599e1a3fdbb",
+  "root_span_id": "fbe53ff98b84a776",
+  "doc_id": "d49_mixed_currency",
+  "started_at": "2026-11-10T14:25:10.937664+00:00",
+  "ended_at": "2026-11-10T14:25:28.147139+00:00",
+  "duration_s": 17.209,
+  "status": "success",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "d49_mixed_currency",
+    "entities": [
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "From: Brightline Supplies Ltd."
+      },
+      {
+        "text": "Veridian Labs",
+        "type": "organization",
+        "context": "To: Veridian Labs"
+      },
+      {
+        "text": "25 May 2024",
+        "type": "date",
+        "context": "Date: 25 May 2024"
+      },
+      {
+        "text": "€3,935.00",
+        "type": "amount",
+        "context": "Freight: €3,935.00"
+      },
+      {
+        "text": "$297.00",
+        "type": "amount",
+        "context": "Customs handling: $297.00"
+      },
+      {
+        "text": "£138.00",
+        "type": "amount",
+        "context": "Local courier: £138.00"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €3,935.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $297.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £138.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 8301 from Brightline Supplies Ltd. to Veridian Labs",
+      "summary": "This is an invoice issued by Brightline Supplies Ltd. to Veridian Labs on 25 May 2024, detailing multiple charges in different currencies including freight, customs handling, and local courier, with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Veridian Labs"
+        },
+        {
+          "name": "invoice number",
+          "value": "8301"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €3,935.00, Customs handling: $297.00, Local courier: £138.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified"
+        },
+        {
+          "name": "due date",
+          "value": "25 June 2024"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on parties, invoice number, and line items with amounts, but lacks a single summed total amount due to multi-currency entries."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "mixed_currency",
+    "failure_mode": "mixed_currency",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "€3,935.00"
+      },
+      {
+        "kind": "entity_present",
+        "text": "£138.00"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-06-25"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "b5e6f61c8e58a72d",
+      "trace_id": "d30afc5542d4e85e1b9b7599e1a3fdbb",
+      "parent_span_id": "fbe53ff98b84a776",
+      "name": "intake",
+      "started_at": "2026-11-10T14:25:10.937780+00:00",
+      "latency_s": 0.0003,
+      "status": "ok",
+      "input": {
+        "doc_id": "d49_mixed_currency",
+        "raw_text": "INVOICE #8301\nFrom: Brightline Supplies Ltd.   To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d49_mixed_currency",
+        "text": "INVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.",
+        "word_count": 27,
+        "char_count": 183
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "552273eec5c94b65",
+      "trace_id": "d30afc5542d4e85e1b9b7599e1a3fdbb",
+      "parent_span_id": "fbe53ff98b84a776",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:25:10.938253+00:00",
+      "latency_s": 6.1641,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d49_mixed_currency",
+          "text": "INVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 183
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "To: Veridian Labs"
+          },
+          {
+            "text": "25 May 2024",
+            "type": "date",
+            "context": "Date: 25 May 2024"
+          },
+          {
+            "text": "€3,935.00",
+            "type": "amount",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "$297.00",
+            "type": "amount",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "£138.00",
+            "type": "amount",
+            "context": "Local courier: £138.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £138.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short document were successfully and accurately identified and extracted with correct contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Brightline Supplies Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"Veridian Labs\",\n      \"type\": \"organization\",\n      \"context\": \"To: Veridian Labs\"\n    },\n    {\n      \"text\": \"25 May 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 25 May 2024\"\n    },\n    {\n      \"text\": \"€3,935.00\",\n      \"type\": \"amount\",\n      \"context\": \"Freight: €3,935.00\"\n    },\n    {\n      \"text\": \"$297.00\",\n      \"type\": \"amount\",\n      \"context\": \"Customs handling: $297.00\"\n    },\n    {\n      \"text\": \"£138.00\",\n      \"type\": \"amount\",\n      \"context\": \"Local courier: £138.00\"\n    },\n    {\n      \"text\": \"Freight\",\n      \"type\": \"key_term\",\n      \"context\": \"Freight: €3,935.00\"\n    },\n    {\n      \"text\": \"Customs handling\",\n      \"type\": \"key_term\",\n      \"context\": \"Customs handling: $297.00\"\n    },\n    {\n      \"text\": \"Local courier\",\n      \"type\": \"key_term\",\n      \"context\": \"Local courier: £138.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities in the short document were successfully and accurately identified and extracted with correct contexts.\"\n}",
+          "prompt_tokens": 152,
+          "completion_tokens": 432,
+          "latency_s": 6.1636,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short document were successfully and accurately identified and extracted with correct contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "91233ec9105c735f",
+      "trace_id": "d30afc5542d4e85e1b9b7599e1a3fdbb",
+      "parent_span_id": "fbe53ff98b84a776",
+      "name": "classification",
+      "started_at": "2026-11-10T14:25:17.102523+00:00",
+      "latency_s": 0.9051,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d49_mixed_currency",
+          "text": "INVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "To: Veridian Labs"
+          },
+          {
+            "text": "25 May 2024",
+            "type": "date",
+            "context": "Date: 25 May 2024"
+          },
+          {
+            "text": "€3,935.00",
+            "type": "amount",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "$297.00",
+            "type": "amount",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "£138.00",
+            "type": "amount",
+            "context": "Local courier: £138.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £138.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document contains an invoice number, line items for freight and handling fees, and payment terms, which are definitive characteristics of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states an invoice number, charges, and payment remittance instructions."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Veridian Labs\n- [date] 25 May 2024\n- [amount] €3,935.00\n- [amount] $297.00\n- [amount] £138.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document contains an invoice number, line items for freight and handling fees, and payment terms, which are definitive characteristics of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states an invoice number, charges, and payment remittance instructions.\"\n}",
+          "prompt_tokens": 245,
+          "completion_tokens": 91,
+          "latency_s": 0.905,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states an invoice number, charges, and payment remittance instructions.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a731a060eb2ff9c9",
+      "trace_id": "d30afc5542d4e85e1b9b7599e1a3fdbb",
+      "parent_span_id": "fbe53ff98b84a776",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:25:18.007779+00:00",
+      "latency_s": 10.1392,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d49_mixed_currency",
+          "text": "INVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "To: Veridian Labs"
+          },
+          {
+            "text": "25 May 2024",
+            "type": "date",
+            "context": "Date: 25 May 2024"
+          },
+          {
+            "text": "€3,935.00",
+            "type": "amount",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "$297.00",
+            "type": "amount",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "£138.00",
+            "type": "amount",
+            "context": "Local courier: £138.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,935.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $297.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £138.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 8301 from Brightline Supplies Ltd. to Veridian Labs",
+        "summary": "This is an invoice issued by Brightline Supplies Ltd. to Veridian Labs on 25 May 2024, detailing multiple charges in different currencies including freight, customs handling, and local courier, with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Veridian Labs"
+          },
+          {
+            "name": "invoice number",
+            "value": "8301"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €3,935.00, Customs handling: $297.00, Local courier: £138.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified"
+          },
+          {
+            "name": "due date",
+            "value": "25 June 2024"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document provides clear details on parties, invoice number, and line items with amounts, but lacks a single summed total amount due to multi-currency entries."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #8301\nFrom: Brightline Supplies Ltd. To: Veridian Labs\nDate: 25 May 2024\nFreight: €3,935.00\nCustoms handling: $297.00\nLocal courier: £138.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Veridian Labs\n- [date] 25 May 2024\n- [amount] €3,935.00\n- [amount] $297.00\n- [amount] £138.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice 8301 from Brightline Supplies Ltd. to Veridian Labs\",\n  \"summary\": \"This is an invoice issued by Brightline Supplies Ltd. to Veridian Labs on 25 May 2024, detailing multiple charges in different currencies including freight, customs handling, and local courier, with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Veridian Labs\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"8301\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €3,935.00, Customs handling: $297.00, Local courier: £138.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"25 June 2024\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document provides clear details on parties, invoice number, and line items with amounts, but lacks a single summed total amount due to multi-currency entries.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 327,
+          "latency_s": 5.0441,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on parties, invoice number, and line items with amounts, but lacks a single summed total amount due to multi-currency entries.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

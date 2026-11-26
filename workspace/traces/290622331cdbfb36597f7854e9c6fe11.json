@@ -1,0 +1,401 @@
+{
+  "trace_id": "290622331cdbfb36597f7854e9c6fe11",
+  "root_span_id": "90b3643b513fe0bc",
+  "doc_id": "d43_clean_contract",
+  "started_at": "2026-11-10T14:22:43.008584+00:00",
+  "ended_at": "2026-11-10T14:23:01.617688+00:00",
+  "duration_s": 18.609,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d43_clean_contract",
+    "entities": [
+      {
+        "text": "2024-04-29",
+        "type": "date",
+        "context": "This Agreement is made on 2024-04-29 between"
+      },
+      {
+        "text": "Maplewood Printing",
+        "type": "organization",
+        "context": "This Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\")"
+      },
+      {
+        "text": "Harbor & Finch LLC",
+        "type": "organization",
+        "context": "and Harbor & Finch LLC (\"Client\")."
+      },
+      {
+        "text": "6 months",
+        "type": "key_term",
+        "context": "Term: 6 months from the effective date."
+      },
+      {
+        "text": "warehouse inventory counts",
+        "type": "key_term",
+        "context": "Provider will deliver warehouse inventory counts."
+      },
+      {
+        "text": "$15,500",
+        "type": "amount",
+        "context": "Client shall pay $15,500 per month, invoiced monthly."
+      },
+      {
+        "text": "Confidentiality",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Master Services Agreement between Maplewood Printing and Harbor & Finch LLC",
+      "summary": "This Master Services Agreement outlines the terms under which Maplewood Printing will provide warehouse inventory counts to Harbor & Finch LLC for a fee of $15,500 per month. The agreement lasts for 6 months and includes provisions for termination with 30 days written notice.",
+      "key_fields": [
+        {
+          "name": "Parties",
+          "value": "Maplewood Printing and Harbor & Finch LLC"
+        },
+        {
+          "name": "Effective Date",
+          "value": "2024-04-29"
+        },
+        {
+          "name": "Term",
+          "value": "6 months from the effective date"
+        },
+        {
+          "name": "Payment Terms",
+          "value": "$15,500 per month, invoiced monthly"
+        },
+        {
+          "name": "Key Obligations",
+          "value": "Provider will deliver warehouse inventory counts"
+        },
+        {
+          "name": "Termination Conditions",
+          "value": "Either party may terminate with 30 days written notice"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The source document is clear, concise, and contains all necessary contractual details required by the schema."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_contract",
+    "failure_mode": "none",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "effective date",
+        "date": "2024-04-29"
+      },
+      {
+        "kind": "field_number",
+        "field": "term or duration",
+        "number": 6.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Maplewood Printing"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "02867024c1627eeb",
+      "trace_id": "290622331cdbfb36597f7854e9c6fe11",
+      "parent_span_id": "90b3643b513fe0bc",
+      "name": "intake",
+      "started_at": "2026-11-10T14:22:43.008676+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d43_clean_contract",
+        "raw_text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d43_clean_contract",
+        "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+        "word_count": 53,
+        "char_count": 386
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "07dc9dc5b83344a8",
+      "trace_id": "290622331cdbfb36597f7854e9c6fe11",
+      "parent_span_id": "90b3643b513fe0bc",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:22:43.008855+00:00",
+      "latency_s": 10.5976,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d43_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 53,
+          "char_count": 386
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "2024-04-29",
+            "type": "date",
+            "context": "This Agreement is made on 2024-04-29 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "This Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "and Harbor & Finch LLC (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "warehouse inventory counts",
+            "type": "key_term",
+            "context": "Provider will deliver warehouse inventory counts."
+          },
+          {
+            "text": "$15,500",
+            "type": "amount",
+            "context": "Client shall pay $15,500 per month, invoiced monthly."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted with exact verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"2024-04-29\",\n      \"type\": \"date\",\n      \"context\": \"This Agreement is made on 2024-04-29 between\"\n    },\n    {\n      \"text\": \"Maplewood Printing\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made on 2024-04-29 between Maplewood Printing (\\\"Provider\\\")\"\n    },\n    {\n      \"text\": \"Harbor & Finch LLC\",\n      \"type\": \"organization\",\n      \"context\": \"and Harbor & Finch LLC (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"6 months\",\n      \"type\": \"key_term\",\n      \"context\": \"Term: 6 months from the effective date.\"\n    },\n    {\n      \"text\": \"warehouse inventory counts\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver warehouse inventory counts.\"\n    },\n    {\n      \"text\": \"$15,500\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay $15,500 per month, invoiced monthly.\"\n    },\n    {\n      \"text\": \"Confidentiality\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.\"\n}",
+          "prompt_tokens": 165,
+          "completion_tokens": 371,
+          "latency_s": 6.1755,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including dates, organizations, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a3c1b7388fb14cfa",
+      "trace_id": "290622331cdbfb36597f7854e9c6fe11",
+      "parent_span_id": "90b3643b513fe0bc",
+      "name": "classification",
+      "started_at": "2026-11-10T14:22:53.606572+00:00",
+      "latency_s": 1.7811,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d43_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 53,
+          "char_count": 386
+        },
+        "entities": [
+          {
+            "text": "2024-04-29",
+            "type": "date",
+            "context": "This Agreement is made on 2024-04-29 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "This Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "and Harbor & Finch LLC (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "warehouse inventory counts",
+            "type": "key_term",
+            "context": "Provider will deliver warehouse inventory counts."
+          },
+          {
+            "text": "$15,500",
+            "type": "amount",
+            "context": "Client shall pay $15,500 per month, invoiced monthly."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is titled 'MASTER SERVICES AGREEMENT', outlines terms, deliverables, payment obligations, and termination clauses between two parties.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an agreement and contains standard legal clauses such as term length, deliverables, and termination conditions."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [date] 2024-04-29\n- [organization] Maplewood Printing\n- [organization] Harbor & Finch LLC\n- [key_term] 6 months\n- [key_term] warehouse inventory counts\n- [amount] $15,500\n- [key_term] Confidentiality",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is titled 'MASTER SERVICES AGREEMENT', outlines terms, deliverables, payment obligations, and termination clauses between two parties.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an agreement and contains standard legal clauses such as term length, deliverables, and termination conditions.\"\n}",
+          "prompt_tokens": 236,
+          "completion_tokens": 98,
+          "latency_s": 1.7809,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an agreement and contains standard legal clauses such as term length, deliverables, and termination conditions.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fc1cdc8ab29bd7f1",
+      "trace_id": "290622331cdbfb36597f7854e9c6fe11",
+      "parent_span_id": "90b3643b513fe0bc",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:22:55.387744+00:00",
+      "latency_s": 6.2298,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d43_clean_contract",
+          "text": "MASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.",
+          "word_count": 53,
+          "char_count": 386
+        },
+        "entities": [
+          {
+            "text": "2024-04-29",
+            "type": "date",
+            "context": "This Agreement is made on 2024-04-29 between"
+          },
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "This Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\")"
+          },
+          {
+            "text": "Harbor & Finch LLC",
+            "type": "organization",
+            "context": "and Harbor & Finch LLC (\"Client\")."
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "Term: 6 months from the effective date."
+          },
+          {
+            "text": "warehouse inventory counts",
+            "type": "key_term",
+            "context": "Provider will deliver warehouse inventory counts."
+          },
+          {
+            "text": "$15,500",
+            "type": "amount",
+            "context": "Client shall pay $15,500 per month, invoiced monthly."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Master Services Agreement between Maplewood Printing and Harbor & Finch LLC",
+        "summary": "This Master Services Agreement outlines the terms under which Maplewood Printing will provide warehouse inventory counts to Harbor & Finch LLC for a fee of $15,500 per month. The agreement lasts for 6 months and includes provisions for termination with 30 days written notice.",
+        "key_fields": [
+          {
+            "name": "Parties",
+            "value": "Maplewood Printing and Harbor & Finch LLC"
+          },
+          {
+            "name": "Effective Date",
+            "value": "2024-04-29"
+          },
+          {
+            "name": "Term",
+            "value": "6 months from the effective date"
+          },
+          {
+            "name": "Payment Terms",
+            "value": "$15,500 per month, invoiced monthly"
+          },
+          {
+            "name": "Key Obligations",
+            "value": "Provider will deliver warehouse inventory counts"
+          },
+          {
+            "name": "Termination Conditions",
+            "value": "Either party may terminate with 30 days written notice"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The source document is clear, concise, and contains all necessary contractual details required by the schema."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nMASTER SERVICES AGREEMENT\nThis Agreement is made on 2024-04-29 between Maplewood Printing (\"Provider\") and Harbor & Finch LLC (\"Client\").\nTerm: 6 months from the effective date.\nProvider will deliver warehouse inventory counts. Client shall pay $15,500 per month, invoiced monthly.\nEither party may terminate with 30 days written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [date] 2024-04-29\n- [organization] Maplewood Printing\n- [organization] Harbor & Finch LLC\n- [key_term] 6 months\n- [key_term] warehouse inventory counts\n- [amount] $15,500\n- [key_term] Confidentiality",
+          "raw_response": "{\n  \"title\": \"Master Services Agreement between Maplewood Printing and Harbor & Finch LLC\",\n  \"summary\": \"This Master Services Agreement outlines the terms under which Maplewood Printing will provide warehouse inventory counts to Harbor & Finch LLC for a fee of $15,500 per month. The agreement lasts for 6 months and includes provisions for termination with 30 days written notice.\",\n  \"key_fields\": [\n    {\n      \"name\": \"Parties\",\n      \"value\": \"Maplewood Printing and Harbor & Finch LLC\"\n    },\n    {\n      \"name\": \"Effective Date\",\n      \"value\": \"2024-04-29\"\n    },\n    {\n      \"name\": \"Term\",\n      \"value\": \"6 months from the effective date\"\n    },\n    {\n      \"name\": \"Payment Terms\",\n      \"value\": \"$15,500 per month, invoiced monthly\"\n    },\n    {\n      \"name\": \"Key Obligations\",\n      \"value\": \"Provider will deliver warehouse inventory counts\"\n    },\n    {\n      \"name\": \"Termination Conditions\",\n      \"value\": \"Either party may terminate with 30 days written notice\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The source document is clear, concise, and contains all necessary contractual details required by the schema.\"\n}",
+          "prompt_tokens": 261,
+          "completion_tokens": 314,
+          "latency_s": 2.0106,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The source document is clear, concise, and contains all necessary contractual details required by the schema.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

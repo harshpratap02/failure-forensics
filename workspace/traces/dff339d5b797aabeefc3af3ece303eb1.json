@@ -1,0 +1,381 @@
+{
+  "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+  "root_span_id": "6a3d7aca4dedab46",
+  "doc_id": "d45_letter_binding",
+  "started_at": "2026-11-10T14:23:25.957283+00:00",
+  "ended_at": "2026-11-10T14:23:52.178945+00:00",
+  "duration_s": 26.222,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d45_letter_binding",
+    "entities": [
+      {
+        "text": "Lena",
+        "type": "person",
+        "context": "Dear Lena,"
+      },
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "Copperfield Ltd. will supply"
+      },
+      {
+        "text": "12 January 2024",
+        "type": "date",
+        "context": "starting 12 January 2024 at"
+      },
+      {
+        "text": "$9,500",
+        "type": "amount",
+        "context": "at a rate of $9,500 per month."
+      },
+      {
+        "text": "Victor Alvarez",
+        "type": "person",
+        "context": "Victor Alvarez, Copperfield Ltd."
+      },
+      {
+        "text": "software maintenance",
+        "type": "key_term",
+        "context": "will supply software maintenance for"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Software Maintenance Agreement",
+      "summary": "This agreement confirms that Copperfield Ltd. will provide software maintenance services to Lena for a duration of 3 months starting 12 January 2024, at a monthly rate of $9,500.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Copperfield Ltd. (represented by Victor Alvarez) and Lena"
+        },
+        {
+          "name": "effective date",
+          "value": "12 January 2024"
+        },
+        {
+          "name": "term or duration",
+          "value": "3 months"
+        },
+        {
+          "name": "payment terms",
+          "value": "$9,500 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Supply software maintenance"
+        },
+        {
+          "name": "termination conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all necessary contractual terms needed for extraction."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "letter_binding",
+    "failure_mode": "letter_binding",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Copperfield Ltd."
+      },
+      {
+        "kind": "entity_present",
+        "text": "Victor Alvarez"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "classification",
+      "failures": [
+        {
+          "step": "classification",
+          "check": "type",
+          "message": "classified as contract, accepted ['correspondence']"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "7fb72d6d3f7b4053",
+      "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+      "parent_span_id": "6a3d7aca4dedab46",
+      "name": "intake",
+      "started_at": "2026-11-10T14:23:25.957388+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d45_letter_binding",
+        "raw_text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd."
+      },
+      "output": {
+        "doc_id": "d45_letter_binding",
+        "text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+        "word_count": 58,
+        "char_count": 347
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "83bca7f2bae573cc",
+      "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+      "parent_span_id": "6a3d7aca4dedab46",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:23:25.957569+00:00",
+      "latency_s": 10.4452,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d45_letter_binding",
+          "text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 347
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Dear Lena,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "12 January 2024",
+            "type": "date",
+            "context": "starting 12 January 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Victor Alvarez, Copperfield Ltd."
+          },
+          {
+            "text": "software maintenance",
+            "type": "key_term",
+            "context": "will supply software maintenance for"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All requested entity types are clearly visible in the short document and have been extracted accurately with exact contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Lena\",\n      \"type\": \"person\",\n      \"context\": \"Dear Lena,\"\n    },\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Copperfield Ltd. will supply\"\n    },\n    {\n      \"text\": \"12 January 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 12 January 2024 at\"\n    },\n    {\n      \"text\": \"$9,500\",\n      \"type\": \"amount\",\n      \"context\": \"at a rate of $9,500 per month.\"\n    },\n    {\n      \"text\": \"Victor Alvarez\",\n      \"type\": \"person\",\n      \"context\": \"Victor Alvarez, Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"software maintenance\",\n      \"type\": \"key_term\",\n      \"context\": \"will supply software maintenance for\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All requested entity types are clearly visible in the short document and have been extracted accurately with exact contexts.\"\n}",
+          "prompt_tokens": 161,
+          "completion_tokens": 281,
+          "latency_s": 5.6848,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All requested entity types are clearly visible in the short document and have been extracted accurately with exact contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a289294c78fc68b8",
+      "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+      "parent_span_id": "6a3d7aca4dedab46",
+      "name": "classification",
+      "started_at": "2026-11-10T14:23:36.402839+00:00",
+      "latency_s": 12.4193,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d45_letter_binding",
+          "text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 347
+        },
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Dear Lena,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "12 January 2024",
+            "type": "date",
+            "context": "starting 12 January 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Victor Alvarez, Copperfield Ltd."
+          },
+          {
+            "text": "software maintenance",
+            "type": "key_term",
+            "context": "will supply software maintenance for"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is written as a letter confirming terms and explicitly states that upon signature it will serve as a binding agreement, making it a contract.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly defines itself as a binding agreement upon signature with clearly outlined commercial terms and parties involved."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.\n\nEXTRACTED ENTITIES:\n- [person] Lena\n- [organization] Copperfield Ltd.\n- [date] 12 January 2024\n- [amount] $9,500\n- [person] Victor Alvarez\n- [key_term] software maintenance",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is written as a letter confirming terms and explicitly states that upon signature it will serve as a binding agreement, making it a contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly defines itself as a binding agreement upon signature with clearly outlined commercial terms and parties involved.\"\n}",
+          "prompt_tokens": 214,
+          "completion_tokens": 97,
+          "latency_s": 12.1041,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly defines itself as a binding agreement upon signature with clearly outlined commercial terms and parties involved.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f937234286474abb",
+      "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+      "parent_span_id": "6a3d7aca4dedab46",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:23:48.822165+00:00",
+      "latency_s": 3.3567,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d45_letter_binding",
+          "text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 347
+        },
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Dear Lena,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "12 January 2024",
+            "type": "date",
+            "context": "starting 12 January 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Victor Alvarez, Copperfield Ltd."
+          },
+          {
+            "text": "software maintenance",
+            "type": "key_term",
+            "context": "will supply software maintenance for"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Software Maintenance Agreement",
+        "summary": "This agreement confirms that Copperfield Ltd. will provide software maintenance services to Lena for a duration of 3 months starting 12 January 2024, at a monthly rate of $9,500.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Copperfield Ltd. (represented by Victor Alvarez) and Lena"
+          },
+          {
+            "name": "effective date",
+            "value": "12 January 2024"
+          },
+          {
+            "name": "term or duration",
+            "value": "3 months"
+          },
+          {
+            "name": "payment terms",
+            "value": "$9,500 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Supply software maintenance"
+          },
+          {
+            "name": "termination conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and contains all necessary contractual terms needed for extraction."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.\n\nEXTRACTED ENTITIES:\n- [person] Lena\n- [organization] Copperfield Ltd.\n- [date] 12 January 2024\n- [amount] $9,500\n- [person] Victor Alvarez\n- [key_term] software maintenance",
+          "raw_response": "{\n  \"title\": \"Software Maintenance Agreement\",\n  \"summary\": \"This agreement confirms that Copperfield Ltd. will provide software maintenance services to Lena for a duration of 3 months starting 12 January 2024, at a monthly rate of $9,500.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Copperfield Ltd. (represented by Victor Alvarez) and Lena\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"12 January 2024\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"3 months\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$9,500 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Supply software maintenance\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and contains all necessary contractual terms needed for extraction.\"\n}",
+          "prompt_tokens": 239,
+          "completion_tokens": 274,
+          "latency_s": 3.3565,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all necessary contractual terms needed for extraction.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

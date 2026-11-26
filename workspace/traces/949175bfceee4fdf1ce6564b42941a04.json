@@ -1,0 +1,425 @@
+{
+  "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+  "root_span_id": "44d4759a6eaffd82",
+  "doc_id": "doc_003_invoice_mixed_currency",
+  "started_at": "2026-11-04T19:43:23.342761+00:00",
+  "ended_at": "2026-11-04T19:43:41.420935+00:00",
+  "duration_s": 18.078,
+  "status": "success",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "doc_003_invoice_mixed_currency",
+    "entities": [
+      {
+        "text": "Kestrel Logistics GmbH",
+        "type": "organization",
+        "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+      },
+      {
+        "text": "Alder Imports Inc.",
+        "type": "organization",
+        "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+      },
+      {
+        "text": "12 June 2024",
+        "type": "date",
+        "context": "Date: 12 June 2024"
+      },
+      {
+        "text": "€2,400.00",
+        "type": "amount",
+        "context": "Freight: €2,400.00"
+      },
+      {
+        "text": "$310.00",
+        "type": "amount",
+        "context": "Customs handling: $310.00"
+      },
+      {
+        "text": "£95.00",
+        "type": "amount",
+        "context": "Local courier: £95.00"
+      },
+      {
+        "text": "INVOICE #8820",
+        "type": "key_term",
+        "context": "INVOICE #8820"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €2,400.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $310.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £95.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 8820 from Kestrel Logistics GmbH to Alder Imports Inc.",
+      "summary": "Invoice #8820 issued by Kestrel Logistics GmbH to Alder Imports Inc. on 12 June 2024, detailing multiple line items across different currencies for freight, customs handling, and local courier services, with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Kestrel Logistics GmbH"
+        },
+        {
+          "name": "customer",
+          "value": "Alder Imports Inc."
+        },
+        {
+          "name": "invoice number",
+          "value": "8820"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €2,400.00, Customs handling: $310.00, Local courier: £95.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified"
+        },
+        {
+          "name": "due date",
+          "value": "12 July 2024 (Within 30 days of 12 June 2024)"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains clear vendor, customer, invoice number, and line items with amounts, but lacks a single summed total amount due to mixed currencies."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "invoice",
+    "failure_mode": "mixed_currency"
+  },
+  "spans": [
+    {
+      "span_id": "d2ff5c0026a4115f",
+      "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+      "parent_span_id": "44d4759a6eaffd82",
+      "name": "intake",
+      "started_at": "2026-11-04T19:43:23.342885+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_003_invoice_mixed_currency",
+        "raw_text": "INVOICE #8820\nFrom: Kestrel Logistics GmbH   To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "doc_003_invoice_mixed_currency",
+        "text": "INVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.",
+        "word_count": 28,
+        "char_count": 186
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "073d84ef03bc649e",
+      "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+      "parent_span_id": "44d4759a6eaffd82",
+      "name": "extraction",
+      "started_at": "2026-11-04T19:43:23.343038+00:00",
+      "latency_s": 10.8434,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_003_invoice_mixed_currency",
+          "text": "INVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 186
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "Alder Imports Inc.",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "12 June 2024",
+            "type": "date",
+            "context": "Date: 12 June 2024"
+          },
+          {
+            "text": "€2,400.00",
+            "type": "amount",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "£95.00",
+            "type": "amount",
+            "context": "Local courier: £95.00"
+          },
+          {
+            "text": "INVOICE #8820",
+            "type": "key_term",
+            "context": "INVOICE #8820"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £95.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Kestrel Logistics GmbH\",\n      \"type\": \"organization\",\n      \"context\": \"From: Kestrel Logistics GmbH To: Alder Imports Inc.\"\n    },\n    {\n      \"text\": \"Alder Imports Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Kestrel Logistics GmbH To: Alder Imports Inc.\"\n    },\n    {\n      \"text\": \"12 June 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 12 June 2024\"\n    },\n    {\n      \"text\": \"€2,400.00\",\n      \"type\": \"amount\",\n      \"context\": \"Freight: €2,400.00\"\n    },\n    {\n      \"text\": \"$310.00\",\n      \"type\": \"amount\",\n      \"context\": \"Customs handling: $310.00\"\n    },\n    {\n      \"text\": \"£95.00\",\n      \"type\": \"amount\",\n      \"context\": \"Local courier: £95.00\"\n    },\n    {\n      \"text\": \"INVOICE #8820\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #8820\"\n    },\n    {\n      \"text\": \"Freight\",\n      \"type\": \"key_term\",\n      \"context\": \"Freight: €2,400.00\"\n    },\n    {\n      \"text\": \"Customs handling\",\n      \"type\": \"key_term\",\n      \"context\": \"Customs handling: $310.00\"\n    },\n    {\n      \"text\": \"Local courier\",\n      \"type\": \"key_term\",\n      \"context\": \"Local courier: £95.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.\"\n}",
+          "prompt_tokens": 151,
+          "completion_tokens": 492,
+          "latency_s": 6.1891,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "681c31df4989dd02",
+      "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+      "parent_span_id": "44d4759a6eaffd82",
+      "name": "classification",
+      "started_at": "2026-11-04T19:43:34.186519+00:00",
+      "latency_s": 4.779,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_003_invoice_mixed_currency",
+          "text": "INVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 186
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "Alder Imports Inc.",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "12 June 2024",
+            "type": "date",
+            "context": "Date: 12 June 2024"
+          },
+          {
+            "text": "€2,400.00",
+            "type": "amount",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "£95.00",
+            "type": "amount",
+            "context": "Local courier: £95.00"
+          },
+          {
+            "text": "INVOICE #8820",
+            "type": "key_term",
+            "context": "INVOICE #8820"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £95.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document explicitly states 'INVOICE #8820', lists itemized charges, and requests payment within 30 days, which are the defining characteristics of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document title and content clearly match standard invoice structure and terminology."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Alder Imports Inc.\n- [date] 12 June 2024\n- [amount] €2,400.00\n- [amount] $310.00\n- [amount] £95.00\n- [key_term] INVOICE #8820\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document explicitly states 'INVOICE #8820', lists itemized charges, and requests payment within 30 days, which are the defining characteristics of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document title and content clearly match standard invoice structure and terminology.\"\n}",
+          "prompt_tokens": 258,
+          "completion_tokens": 99,
+          "latency_s": 4.7788,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document title and content clearly match standard invoice structure and terminology.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d6da126a7bfae05b",
+      "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+      "parent_span_id": "44d4759a6eaffd82",
+      "name": "summarization",
+      "started_at": "2026-11-04T19:43:38.965631+00:00",
+      "latency_s": 2.4552,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_003_invoice_mixed_currency",
+          "text": "INVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 186
+        },
+        "entities": [
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "Alder Imports Inc.",
+            "type": "organization",
+            "context": "From: Kestrel Logistics GmbH To: Alder Imports Inc."
+          },
+          {
+            "text": "12 June 2024",
+            "type": "date",
+            "context": "Date: 12 June 2024"
+          },
+          {
+            "text": "€2,400.00",
+            "type": "amount",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "£95.00",
+            "type": "amount",
+            "context": "Local courier: £95.00"
+          },
+          {
+            "text": "INVOICE #8820",
+            "type": "key_term",
+            "context": "INVOICE #8820"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,400.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $310.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £95.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 8820 from Kestrel Logistics GmbH to Alder Imports Inc.",
+        "summary": "Invoice #8820 issued by Kestrel Logistics GmbH to Alder Imports Inc. on 12 June 2024, detailing multiple line items across different currencies for freight, customs handling, and local courier services, with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Kestrel Logistics GmbH"
+          },
+          {
+            "name": "customer",
+            "value": "Alder Imports Inc."
+          },
+          {
+            "name": "invoice number",
+            "value": "8820"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €2,400.00, Customs handling: $310.00, Local courier: £95.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified"
+          },
+          {
+            "name": "due date",
+            "value": "12 July 2024 (Within 30 days of 12 June 2024)"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document contains clear vendor, customer, invoice number, and line items with amounts, but lacks a single summed total amount due to mixed currencies."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #8820\nFrom: Kestrel Logistics GmbH To: Alder Imports Inc.\nDate: 12 June 2024\nFreight: €2,400.00\nCustoms handling: $310.00\nLocal courier: £95.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Kestrel Logistics GmbH\n- [organization] Alder Imports Inc.\n- [date] 12 June 2024\n- [amount] €2,400.00\n- [amount] $310.00\n- [amount] £95.00\n- [key_term] INVOICE #8820\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice 8820 from Kestrel Logistics GmbH to Alder Imports Inc.\",\n  \"summary\": \"Invoice #8820 issued by Kestrel Logistics GmbH to Alder Imports Inc. on 12 June 2024, detailing multiple line items across different currencies for freight, customs handling, and local courier services, with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Kestrel Logistics GmbH\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Alder Imports Inc.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"8820\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €2,400.00, Customs handling: $310.00, Local courier: £95.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"12 July 2024 (Within 30 days of 12 June 2024)\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document contains clear vendor, customer, invoice number, and line items with amounts, but lacks a single summed total amount due to mixed currencies.\"\n}",
+          "prompt_tokens": 283,
+          "completion_tokens": 343,
+          "latency_s": 1.2339,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains clear vendor, customer, invoice number, and line items with amounts, but lacks a single summed total amount due to mixed currencies.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

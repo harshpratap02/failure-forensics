@@ -1,0 +1,44 @@
+{
+  "case_id": "oracle_b699999b",
+  "trace_id": "b699999b645a00d4293df392b3561abf",
+  "doc_id": "d02_letter_binding",
+  "created_at": "2026-11-10T15:19:30.688904+00:00",
+  "input_text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+  "failing_step": "classification",
+  "category": "misclassification",
+  "bad_output": {
+    "doc_type": "contract",
+    "runner_up_type": "correspondence",
+    "rationale": "The document is written in the form of a letter, but it explicitly states that upon signing, it will serve as a binding agreement containing terms, rates, and duration, which makes it a contract."
+  },
+  "corrected_output": null,
+  "acceptable_types": [
+    "correspondence"
+  ],
+  "diagnosis_agreed": false,
+  "note": "classified as contract, accepted ['correspondence']",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "correspondence"
+      ]
+    },
+    {
+      "kind": "entity_present",
+      "text": "Northwind Analytics"
+    },
+    {
+      "kind": "entity_present",
+      "text": "Lena Fischer"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

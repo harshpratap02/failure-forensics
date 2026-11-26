@@ -1,0 +1,20 @@
+{
+  "trace_id": "41d6005455e981afa9050fae26706d25",
+  "doc_id": "doc_empty",
+  "root_cause_step": "intake",
+  "category": "execution_error",
+  "certainty": "high",
+  "explanation": "Step 1 (intake) raised an error: ValueError: Empty document",
+  "evidence": [
+    {
+      "step": "intake",
+      "kind": "input",
+      "text": "{\"doc_id\": \"doc_empty\", \"raw_text\": \"   \"}",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {},
+  "judge_model": "none",
+  "analyzed_at": "2026-11-05T00:01:36.216548+00:00"
+}

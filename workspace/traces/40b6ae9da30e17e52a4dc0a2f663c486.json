@@ -1,0 +1,468 @@
+{
+  "trace_id": "40b6ae9da30e17e52a4dc0a2f663c486",
+  "root_span_id": "454ca1475d54e1b3",
+  "doc_id": "d19_similar_names",
+  "started_at": "2026-11-10T14:14:17.604358+00:00",
+  "ended_at": "2026-11-10T14:14:43.289599+00:00",
+  "duration_s": 25.685,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "d19_similar_names",
+    "entities": [
+      {
+        "text": "Chris Peterson",
+        "type": "person",
+        "context": "Board Update, prepared by Chris Peterson (CFO)."
+      },
+      {
+        "text": "Kris Petersen",
+        "type": "person",
+        "context": "Reviewed by Kris Petersen (Audit)"
+      },
+      {
+        "text": "Christine Pederson",
+        "type": "person",
+        "context": "Christine Pederson (Legal)."
+      },
+      {
+        "text": "FY2023",
+        "type": "key_term",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "31 Dec 2023",
+        "type": "date",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "2 Feb 2024",
+        "type": "date",
+        "context": "the audit finished 2 Feb 2024"
+      },
+      {
+        "text": "10 Feb 2024",
+        "type": "date",
+        "context": "the board met 10 Feb 2024"
+      },
+      {
+        "text": "$50.1M",
+        "type": "amount",
+        "context": "Revenue was $50.1M, up from $43.4M."
+      },
+      {
+        "text": "$43.4M",
+        "type": "amount",
+        "context": "up from $43.4M."
+      },
+      {
+        "text": "Revenue",
+        "type": "key_term",
+        "context": "Revenue was $50.1M"
+      },
+      {
+        "text": "Audit",
+        "type": "key_term",
+        "context": "Audit found no material issues."
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "FY2023 Board Update and Financial Summary",
+      "summary": "The FY2023 board update report, prepared by CFO Chris Peterson and reviewed by Audit and Legal, details the financial performance for the fiscal year ending December 31, 2023. Revenue increased to $50.1M from the previous $43.4M. The audit concluded on February 2, 2024, with no material issues found, and the board subsequently met on February 10, 2024.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To provide the board with a financial update and audit results for FY2023."
+        },
+        {
+          "name": "main_findings",
+          "value": "Revenue increased year-over-year and the audit completed with no material issues."
+        },
+        {
+          "name": "key_metrics",
+          "value": "FY2023 Revenue: $50.1M (compared to previous $43.4M)."
+        },
+        {
+          "name": "conclusions",
+          "value": "The financial state is sound with a clean audit and revenue growth."
+        },
+        {
+          "name": "recommendations",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, specific financial and timeline details with explicit entities that map directly to the required report fields."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "similar_names",
+    "failure_mode": "similar_names",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Chris Peterson"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Kris Petersen"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Christine Pederson"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "d303860c67ae2e07",
+      "trace_id": "40b6ae9da30e17e52a4dc0a2f663c486",
+      "parent_span_id": "454ca1475d54e1b3",
+      "name": "intake",
+      "started_at": "2026-11-10T14:14:17.604494+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d19_similar_names",
+        "raw_text": "Board Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues."
+      },
+      "output": {
+        "doc_id": "d19_similar_names",
+        "text": "Board Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.",
+        "word_count": 45,
+        "char_count": 269
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "370938f5c55b974e",
+      "trace_id": "40b6ae9da30e17e52a4dc0a2f663c486",
+      "parent_span_id": "454ca1475d54e1b3",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:14:17.604743+00:00",
+      "latency_s": 1.4621,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d19_similar_names",
+          "text": "Board Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 269
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Chris Peterson",
+            "type": "person",
+            "context": "Board Update, prepared by Chris Peterson (CFO)."
+          },
+          {
+            "text": "Kris Petersen",
+            "type": "person",
+            "context": "Reviewed by Kris Petersen (Audit)"
+          },
+          {
+            "text": "Christine Pederson",
+            "type": "person",
+            "context": "Christine Pederson (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "2 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 2 Feb 2024"
+          },
+          {
+            "text": "10 Feb 2024",
+            "type": "date",
+            "context": "the board met 10 Feb 2024"
+          },
+          {
+            "text": "$50.1M",
+            "type": "amount",
+            "context": "Revenue was $50.1M, up from $43.4M."
+          },
+          {
+            "text": "$43.4M",
+            "type": "amount",
+            "context": "up from $43.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $50.1M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities requested were clearly identified and extracted with exact context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.",
+          "raw_response": "{\"entities\":[{\"text\":\"Chris Peterson\",\"type\":\"person\",\"context\":\"Board Update, prepared by Chris Peterson (CFO).\"},{\"text\":\"Kris Petersen\",\"type\":\"person\",\"context\":\"Reviewed by Kris Petersen (Audit)\"},{\"text\":\"Christine Pederson\",\"type\":\"person\",\"context\":\"Christine Pederson (Legal).\"},{\"text\":\"FY2023\",\"type\":\"key_term\",\"context\":\"FY2023 closed on 31 Dec 2023\"},{\"text\":\"31 Dec 2023\",\"type\":\"date\",\"context\":\"FY2023 closed on 31 Dec 2023\"},{\"text\":\"2 Feb 2024\",\"type\":\"date\",\"context\":\"the audit finished 2 Feb 2024\"},{\"text\":\"10 Feb 2024\",\"type\":\"date\",\"context\":\"the board met 10 Feb 2024\"},{\"text\":\"$50.1M\",\"type\":\"amount\",\"context\":\"Revenue was $50.1M, up from $43.4M.\"},{\"text\":\"$43.4M\",\"type\":\"amount\",\"context\":\"up from $43.4M.\"},{\"text\":\"Revenue\",\"type\":\"key_term\",\"context\":\"Revenue was $50.1M\"},{\"text\":\"Audit\",\"type\":\"key_term\",\"context\":\"Audit found no material issues.\"}],\"confidence\":5,\"confidence_reason\":\"All entities requested were clearly identified and extracted with exact context.\"}",
+          "prompt_tokens": 167,
+          "completion_tokens": 310,
+          "latency_s": 1.4614,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities requested were clearly identified and extracted with exact context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7afd6d40e4fc2fec",
+      "trace_id": "40b6ae9da30e17e52a4dc0a2f663c486",
+      "parent_span_id": "454ca1475d54e1b3",
+      "name": "classification",
+      "started_at": "2026-11-10T14:14:19.066929+00:00",
+      "latency_s": 9.1679,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d19_similar_names",
+          "text": "Board Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 269
+        },
+        "entities": [
+          {
+            "text": "Chris Peterson",
+            "type": "person",
+            "context": "Board Update, prepared by Chris Peterson (CFO)."
+          },
+          {
+            "text": "Kris Petersen",
+            "type": "person",
+            "context": "Reviewed by Kris Petersen (Audit)"
+          },
+          {
+            "text": "Christine Pederson",
+            "type": "person",
+            "context": "Christine Pederson (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "2 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 2 Feb 2024"
+          },
+          {
+            "text": "10 Feb 2024",
+            "type": "date",
+            "context": "the board met 10 Feb 2024"
+          },
+          {
+            "text": "$50.1M",
+            "type": "amount",
+            "context": "Revenue was $50.1M, up from $43.4M."
+          },
+          {
+            "text": "$43.4M",
+            "type": "amount",
+            "context": "up from $43.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $50.1M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is a Board Update summarizing financial performance, audit results, and key dates for stakeholders, which fits the definition of a report.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly states it is a Board Update detailing financial results and audit findings, which is a standard format for corporate reports."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Chris Peterson\n- [person] Kris Petersen\n- [person] Christine Pederson\n- [key_term] FY2023\n- [date] 31 Dec 2023\n- [date] 2 Feb 2024\n- [date] 10 Feb 2024\n- [amount] $50.1M\n- [amount] $43.4M\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is a Board Update summarizing financial performance, audit results, and key dates for stakeholders, which fits the definition of a report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly states it is a Board Update detailing financial results and audit findings, which is a standard format for corporate reports.\"\n}",
+          "prompt_tokens": 277,
+          "completion_tokens": 102,
+          "latency_s": 4.6297,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly states it is a Board Update detailing financial results and audit findings, which is a standard format for corporate reports.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "883afaf964142e85",
+      "trace_id": "40b6ae9da30e17e52a4dc0a2f663c486",
+      "parent_span_id": "454ca1475d54e1b3",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:14:28.234915+00:00",
+      "latency_s": 15.0545,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d19_similar_names",
+          "text": "Board Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 269
+        },
+        "entities": [
+          {
+            "text": "Chris Peterson",
+            "type": "person",
+            "context": "Board Update, prepared by Chris Peterson (CFO)."
+          },
+          {
+            "text": "Kris Petersen",
+            "type": "person",
+            "context": "Reviewed by Kris Petersen (Audit)"
+          },
+          {
+            "text": "Christine Pederson",
+            "type": "person",
+            "context": "Christine Pederson (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "2 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 2 Feb 2024"
+          },
+          {
+            "text": "10 Feb 2024",
+            "type": "date",
+            "context": "the board met 10 Feb 2024"
+          },
+          {
+            "text": "$50.1M",
+            "type": "amount",
+            "context": "Revenue was $50.1M, up from $43.4M."
+          },
+          {
+            "text": "$43.4M",
+            "type": "amount",
+            "context": "up from $43.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $50.1M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "FY2023 Board Update and Financial Summary",
+        "summary": "The FY2023 board update report, prepared by CFO Chris Peterson and reviewed by Audit and Legal, details the financial performance for the fiscal year ending December 31, 2023. Revenue increased to $50.1M from the previous $43.4M. The audit concluded on February 2, 2024, with no material issues found, and the board subsequently met on February 10, 2024.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To provide the board with a financial update and audit results for FY2023."
+          },
+          {
+            "name": "main_findings",
+            "value": "Revenue increased year-over-year and the audit completed with no material issues."
+          },
+          {
+            "name": "key_metrics",
+            "value": "FY2023 Revenue: $50.1M (compared to previous $43.4M)."
+          },
+          {
+            "name": "conclusions",
+            "value": "The financial state is sound with a clean audit and revenue growth."
+          },
+          {
+            "name": "recommendations",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document provides clear, specific financial and timeline details with explicit entities that map directly to the required report fields."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Chris Peterson (CFO). Reviewed by Kris Petersen (Audit) and Christine Pederson (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 2 Feb 2024; the board met 10 Feb 2024.\nRevenue was $50.1M, up from $43.4M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Chris Peterson\n- [person] Kris Petersen\n- [person] Christine Pederson\n- [key_term] FY2023\n- [date] 31 Dec 2023\n- [date] 2 Feb 2024\n- [date] 10 Feb 2024\n- [amount] $50.1M\n- [amount] $43.4M\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"title\": \"FY2023 Board Update and Financial Summary\",\n  \"summary\": \"The FY2023 board update report, prepared by CFO Chris Peterson and reviewed by Audit and Legal, details the financial performance for the fiscal year ending December 31, 2023. Revenue increased to $50.1M from the previous $43.4M. The audit concluded on February 2, 2024, with no material issues found, and the board subsequently met on February 10, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To provide the board with a financial update and audit results for FY2023.\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Revenue increased year-over-year and the audit completed with no material issues.\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"FY2023 Revenue: $50.1M (compared to previous $43.4M).\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"The financial state is sound with a clean audit and revenue growth.\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document provides clear, specific financial and timeline details with explicit entities that map directly to the required report fields.\"\n}",
+          "prompt_tokens": 296,
+          "completion_tokens": 353,
+          "latency_s": 13.6842,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, specific financial and timeline details with explicit entities that map directly to the required report fields.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

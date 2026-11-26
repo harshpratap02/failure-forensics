@@ -1,0 +1,363 @@
+{
+  "trace_id": "4af4adbfac088c1855dea694b58a1afb",
+  "root_span_id": "7ff2c03cf7fd42b8",
+  "doc_id": "d16_contract_no_dates",
+  "started_at": "2026-11-10T14:13:16.448211+00:00",
+  "ended_at": "2026-11-10T14:13:39.276711+00:00",
+  "duration_s": 22.828,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d16_contract_no_dates",
+    "entities": [
+      {
+        "text": "Orchard Digital GmbH",
+        "type": "organization",
+        "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+      },
+      {
+        "text": "Sterling Print Works",
+        "type": "organization",
+        "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+      },
+      {
+        "text": "$22,000",
+        "type": "amount",
+        "context": "Client shall pay a fee of $22,000 per month."
+      },
+      {
+        "text": "compliance audits",
+        "type": "key_term",
+        "context": "Provider will deliver quarterly compliance audits."
+      },
+      {
+        "text": "Confidentiality obligations",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Services Agreement between Orchard Digital GmbH and Sterling Print Works",
+      "summary": "This Services Agreement establishes that Orchard Digital GmbH will provide quarterly compliance audits to Sterling Print Works. The client agrees to pay a monthly fee of $22,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Orchard Digital GmbH (Provider) and Sterling Print Works (Client)"
+        },
+        {
+          "name": "effective date",
+          "value": "not specified"
+        },
+        {
+          "name": "term or duration",
+          "value": "not specified"
+        },
+        {
+          "name": "payment terms",
+          "value": "$22,000 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Provider will deliver quarterly compliance audits; Client shall pay the agreed monthly fee."
+        },
+        {
+          "name": "termination conditions",
+          "value": "Either party may terminate with written notice."
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and lacks certain contractual details like effective dates and specific durations, but the core extracted terms are clear."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "contract_no_dates",
+    "failure_mode": "contract_no_dates",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "effective date"
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "term or duration"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Orchard Digital GmbH"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Sterling Print Works"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "ab2a068c48dd923e",
+      "trace_id": "4af4adbfac088c1855dea694b58a1afb",
+      "parent_span_id": "7ff2c03cf7fd42b8",
+      "name": "intake",
+      "started_at": "2026-11-10T14:13:16.448384+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d16_contract_no_dates",
+        "raw_text": "SERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d16_contract_no_dates",
+        "text": "SERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+        "word_count": 42,
+        "char_count": 313
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "8c11c30afc6c7ec2",
+      "trace_id": "4af4adbfac088c1855dea694b58a1afb",
+      "parent_span_id": "7ff2c03cf7fd42b8",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:13:16.448652+00:00",
+      "latency_s": 9.8552,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d16_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 313
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$22,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $22,000 per month."
+          },
+          {
+            "text": "compliance audits",
+            "type": "key_term",
+            "context": "Provider will deliver quarterly compliance audits."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified and extracted with exact context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Orchard Digital GmbH\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Orchard Digital GmbH (\\\"Provider\\\") and Sterling Print Works (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"Sterling Print Works\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Orchard Digital GmbH (\\\"Provider\\\") and Sterling Print Works (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$22,000\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay a fee of $22,000 per month.\"\n    },\n    {\n      \"text\": \"compliance audits\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver quarterly compliance audits.\"\n    },\n    {\n      \"text\": \"Confidentiality obligations\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified and extracted with exact context.\"\n}",
+          "prompt_tokens": 135,
+          "completion_tokens": 283,
+          "latency_s": 9.4664,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified and extracted with exact context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "870b597c2e1ecd22",
+      "trace_id": "4af4adbfac088c1855dea694b58a1afb",
+      "parent_span_id": "7ff2c03cf7fd42b8",
+      "name": "classification",
+      "started_at": "2026-11-10T14:13:26.303935+00:00",
+      "latency_s": 6.2576,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d16_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 313
+        },
+        "entities": [
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$22,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $22,000 per month."
+          },
+          {
+            "text": "compliance audits",
+            "type": "key_term",
+            "context": "Provider will deliver quarterly compliance audits."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is explicitly titled SERVICES AGREEMENT and details the terms, fees, and conditions between two parties, which defines a legal contract.",
+        "confidence": 5,
+        "confidence_reason": "The title and legal terminology such as 'Agreement', 'Client', 'Provider', and termination clauses clearly indicate a binding contract."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Orchard Digital GmbH\n- [organization] Sterling Print Works\n- [amount] $22,000\n- [key_term] compliance audits\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is explicitly titled SERVICES AGREEMENT and details the terms, fees, and conditions between two parties, which defines a legal contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title and legal terminology such as 'Agreement', 'Client', 'Provider', and termination clauses clearly indicate a binding contract.\"\n}",
+          "prompt_tokens": 179,
+          "completion_tokens": 102,
+          "latency_s": 6.2574,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title and legal terminology such as 'Agreement', 'Client', 'Provider', and termination clauses clearly indicate a binding contract.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "c9108b721c41f4fb",
+      "trace_id": "4af4adbfac088c1855dea694b58a1afb",
+      "parent_span_id": "7ff2c03cf7fd42b8",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:13:32.561669+00:00",
+      "latency_s": 6.7149,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d16_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 42,
+          "char_count": 313
+        },
+        "entities": [
+          {
+            "text": "Orchard Digital GmbH",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$22,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $22,000 per month."
+          },
+          {
+            "text": "compliance audits",
+            "type": "key_term",
+            "context": "Provider will deliver quarterly compliance audits."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Services Agreement between Orchard Digital GmbH and Sterling Print Works",
+        "summary": "This Services Agreement establishes that Orchard Digital GmbH will provide quarterly compliance audits to Sterling Print Works. The client agrees to pay a monthly fee of $22,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Orchard Digital GmbH (Provider) and Sterling Print Works (Client)"
+          },
+          {
+            "name": "effective date",
+            "value": "not specified"
+          },
+          {
+            "name": "term or duration",
+            "value": "not specified"
+          },
+          {
+            "name": "payment terms",
+            "value": "$22,000 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Provider will deliver quarterly compliance audits; Client shall pay the agreed monthly fee."
+          },
+          {
+            "name": "termination conditions",
+            "value": "Either party may terminate with written notice."
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document is very short and lacks certain contractual details like effective dates and specific durations, but the core extracted terms are clear."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Orchard Digital GmbH (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver quarterly compliance audits. Client shall pay a fee of $22,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Orchard Digital GmbH\n- [organization] Sterling Print Works\n- [amount] $22,000\n- [key_term] compliance audits\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"title\": \"Services Agreement between Orchard Digital GmbH and Sterling Print Works\",\n  \"summary\": \"This Services Agreement establishes that Orchard Digital GmbH will provide quarterly compliance audits to Sterling Print Works. The client agrees to pay a monthly fee of $22,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Orchard Digital GmbH (Provider) and Sterling Print Works (Client)\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$22,000 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Provider will deliver quarterly compliance audits; Client shall pay the agreed monthly fee.\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Either party may terminate with written notice.\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document is very short and lacks certain contractual details like effective dates and specific durations, but the core extracted terms are clear.\"\n}",
+          "prompt_tokens": 204,
+          "completion_tokens": 308,
+          "latency_s": 6.7147,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and lacks certain contractual details like effective dates and specific durations, but the core extracted terms are clear.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

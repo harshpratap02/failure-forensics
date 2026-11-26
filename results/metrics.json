@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-26T09:32:14.085087+00:00",
+  "inventory": {
+    "kept_cells": 45,
+    "traces": 130,
+    "diagnoses": 27,
+    "eval_cases": 19,
+    "regression_runs": 11
+  },
+  "benchmarks": {
+    "demo50_v1": {
+      "documents": 50,
+      "oracle_failures": 17,
+      "pipeline_errors": 0,
+      "doc_type_accuracy": "45/50"
+    },
+    "demo50_v2": {
+      "documents": 50,
+      "oracle_failures": 0,
+      "pipeline_errors": 0,
+      "doc_type_accuracy": "50/50"
+    },
+    "variants_v1": {
+      "documents": 10,
+      "oracle_failures": 2,
+      "pipeline_errors": 0,
+      "doc_type_accuracy": "9/10"
+    },
+    "variants_v2": {
+      "documents": 10,
+      "oracle_failures": 0,
+      "pipeline_errors": 0,
+      "doc_type_accuracy": "10/10"
+    }
+  },
+  "monitoring_v1_demo50": [
+    {
+      "monitor": "trace status not success",
+      "alerts": 1,
+      "failures caught": 1,
+      "failures": 17
+    },
+    {
+      "monitor": "any step confidence <= 4",
+      "alerts": 9,
+      "failures caught": 3,
+      "failures": 17
+    },
+    {
+      "monitor": "deterministic rule layer",
+      "alerts": 12,
+      "failures caught": 12,
+      "failures": 17
+    }
+  ],
+  "regression_since_nov24": [
+    {
+      "version": "v1",
+      "cases": 19,
+      "case runs": 57,
+      "mean pass rate per case": 0.04,
+      "cases with mixed outcomes": 1
+    },
+    {
+      "version": "v2",
+      "cases": 19,
+      "case runs": 57,
+      "mean pass rate per case": 1.0,
+      "cases with mixed outcomes": 0
+    }
+  ],
+  "judge_only_cached": {
+    "failures_total": 9,
+    "located_right_step": 5,
+    "missed": 3,
+    "clean_total": 3,
+    "clean_flagged": 0,
+    "note": "small hand-picked samples, some diagnoses cached under an older judge prompt"
+  },
+  "secret_scan_hits": [],
+  "audit_cases_ok": true,
+  "judge_only_cached_v2_sample": {
+    "traces_judged": 8,
+    "flagged": 1,
+    "note": "traces that pass the oracle, judged without reference labels, small hand picked sample"
+  }
+}

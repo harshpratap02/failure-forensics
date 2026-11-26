@@ -1,0 +1,324 @@
+{
+  "trace_id": "4826c120640862044bdf3f75ae6049c7",
+  "root_span_id": "be0ba6b15c33be75",
+  "doc_id": "d42_clean_report",
+  "started_at": "2026-11-10T14:22:22.640697+00:00",
+  "ended_at": "2026-11-10T14:22:42.984005+00:00",
+  "duration_s": 20.343,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d42_clean_report",
+    "entities": [
+      {
+        "text": "Tomas Brandt",
+        "type": "person",
+        "context": "Prepared by: Tomas Brandt, Support Operations"
+      },
+      {
+        "text": "Q1 2024",
+        "type": "date",
+        "context": "Q1 2024 Customer Support Report"
+      },
+      {
+        "text": "15,840",
+        "type": "key_term",
+        "context": "Ticket volume rose 19% to 15,840."
+      },
+      {
+        "text": "Support Operations",
+        "type": "organization",
+        "context": "Prepared by: Tomas Brandt, Support Operations"
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "Q1 2024 Customer Support Report Summary",
+      "summary": "The Q1 2024 Customer Support Report prepared by Tomas Brandt details a 19% increase in ticket volume to 15,840, an improvement in the median first response time down to 3.5 hours, and a steady CSAT of 85%. It recommends hiring two additional agents prior to the Q4 peak.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To review customer support performance and metrics for Q1 2024"
+        },
+        {
+          "name": "main_findings",
+          "value": "Ticket volume rose 19% and median first response time improved to 3.5 hours while CSAT remained steady at 85%"
+        },
+        {
+          "name": "key_metrics",
+          "value": "Ticket volume: 15,840; Median first response time: 3.5h; CSAT: 85%"
+        },
+        {
+          "name": "conclusions",
+          "value": "Support demand is growing significantly requiring proactive staffing adjustments"
+        },
+        {
+          "name": "recommendations",
+          "value": "Hire 2 additional agents before the Q4 peak"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all necessary data points explicitly matching the required schema fields."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_report",
+    "failure_mode": "none",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Tomas Brandt"
+      },
+      {
+        "kind": "entity_present",
+        "text": "15,840"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "340a34bf05dee10e",
+      "trace_id": "4826c120640862044bdf3f75ae6049c7",
+      "parent_span_id": "be0ba6b15c33be75",
+      "name": "intake",
+      "started_at": "2026-11-10T14:22:22.640817+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d42_clean_report",
+        "raw_text": "Q1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak."
+      },
+      "output": {
+        "doc_id": "d42_clean_report",
+        "text": "Q1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.",
+        "word_count": 40,
+        "char_count": 248
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "066f40f004bbd3ca",
+      "trace_id": "4826c120640862044bdf3f75ae6049c7",
+      "parent_span_id": "be0ba6b15c33be75",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:22:22.641049+00:00",
+      "latency_s": 5.9139,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d42_clean_report",
+          "text": "Q1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 248
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          },
+          {
+            "text": "Q1 2024",
+            "type": "date",
+            "context": "Q1 2024 Customer Support Report"
+          },
+          {
+            "text": "15,840",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 15,840."
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including the author, date, organization, and key metrics were clearly identified and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nQ1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Tomas Brandt\",\n      \"type\": \"person\",\n      \"context\": \"Prepared by: Tomas Brandt, Support Operations\"\n    },\n    {\n      \"text\": \"Q1 2024\",\n      \"type\": \"date\",\n      \"context\": \"Q1 2024 Customer Support Report\"\n    },\n    {\n      \"text\": \"15,840\",\n      \"type\": \"key_term\",\n      \"context\": \"Ticket volume rose 19% to 15,840.\"\n    },\n    {\n      \"text\": \"Support Operations\",\n      \"type\": \"organization\",\n      \"context\": \"Prepared by: Tomas Brandt, Support Operations\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including the author, date, organization, and key metrics were clearly identified and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 151,
+          "completion_tokens": 223,
+          "latency_s": 1.227,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including the author, date, organization, and key metrics were clearly identified and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fbbd60226314f45b",
+      "trace_id": "4826c120640862044bdf3f75ae6049c7",
+      "parent_span_id": "be0ba6b15c33be75",
+      "name": "classification",
+      "started_at": "2026-11-10T14:22:28.555207+00:00",
+      "latency_s": 12.8751,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d42_clean_report",
+          "text": "Q1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 248
+        },
+        "entities": [
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          },
+          {
+            "text": "Q1 2024",
+            "type": "date",
+            "context": "Q1 2024 Customer Support Report"
+          },
+          {
+            "text": "15,840",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 15,840."
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document summarizes metrics, performance data, and recommendations for a specific quarter, which is characteristic of a business report.",
+        "confidence": 5,
+        "confidence_reason": "The document title explicitly states it is a report and contains structured metric summaries and recommendations."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Tomas Brandt\n- [date] Q1 2024\n- [key_term] 15,840\n- [organization] Support Operations",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document summarizes metrics, performance data, and recommendations for a specific quarter, which is characteristic of a business report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document title explicitly states it is a report and contains structured metric summaries and recommendations.\"\n}",
+          "prompt_tokens": 188,
+          "completion_tokens": 89,
+          "latency_s": 8.1022,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document title explicitly states it is a report and contains structured metric summaries and recommendations.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5452f32699e11dc9",
+      "trace_id": "4826c120640862044bdf3f75ae6049c7",
+      "parent_span_id": "be0ba6b15c33be75",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:22:41.430413+00:00",
+      "latency_s": 1.5535,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d42_clean_report",
+          "text": "Q1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 248
+        },
+        "entities": [
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          },
+          {
+            "text": "Q1 2024",
+            "type": "date",
+            "context": "Q1 2024 Customer Support Report"
+          },
+          {
+            "text": "15,840",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 15,840."
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Tomas Brandt, Support Operations"
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "Q1 2024 Customer Support Report Summary",
+        "summary": "The Q1 2024 Customer Support Report prepared by Tomas Brandt details a 19% increase in ticket volume to 15,840, an improvement in the median first response time down to 3.5 hours, and a steady CSAT of 85%. It recommends hiring two additional agents prior to the Q4 peak.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To review customer support performance and metrics for Q1 2024"
+          },
+          {
+            "name": "main_findings",
+            "value": "Ticket volume rose 19% and median first response time improved to 3.5 hours while CSAT remained steady at 85%"
+          },
+          {
+            "name": "key_metrics",
+            "value": "Ticket volume: 15,840; Median first response time: 3.5h; CSAT: 85%"
+          },
+          {
+            "name": "conclusions",
+            "value": "Support demand is growing significantly requiring proactive staffing adjustments"
+          },
+          {
+            "name": "recommendations",
+            "value": "Hire 2 additional agents before the Q4 peak"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and provides all necessary data points explicitly matching the required schema fields."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ1 2024 Customer Support Report\nPrepared by: Tomas Brandt, Support Operations\nTicket volume rose 19% to 15,840. Median first response time fell from 4.5h to 3.5h.\nCSAT held steady at 85%. Recommendation: hire 2 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Tomas Brandt\n- [date] Q1 2024\n- [key_term] 15,840\n- [organization] Support Operations",
+          "raw_response": "{\n  \"title\": \"Q1 2024 Customer Support Report Summary\",\n  \"summary\": \"The Q1 2024 Customer Support Report prepared by Tomas Brandt details a 19% increase in ticket volume to 15,840, an improvement in the median first response time down to 3.5 hours, and a steady CSAT of 85%. It recommends hiring two additional agents prior to the Q4 peak.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To review customer support performance and metrics for Q1 2024\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Ticket volume rose 19% and median first response time improved to 3.5 hours while CSAT remained steady at 85%\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"Ticket volume: 15,840; Median first response time: 3.5h; CSAT: 85%\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"Support demand is growing significantly requiring proactive staffing adjustments\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"Hire 2 additional agents before the Q4 peak\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and provides all necessary data points explicitly matching the required schema fields.\"\n}",
+          "prompt_tokens": 207,
+          "completion_tokens": 348,
+          "latency_s": 1.5534,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all necessary data points explicitly matching the required schema fields.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

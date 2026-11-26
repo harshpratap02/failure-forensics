@@ -1,0 +1,508 @@
+{
+  "trace_id": "3a59e82465b5bde58588916e54ea4bda",
+  "root_span_id": "b3e914ea17ef89da",
+  "doc_id": "d26_similar_names",
+  "started_at": "2026-11-10T14:16:46.901574+00:00",
+  "ended_at": "2026-11-10T14:17:09.929949+00:00",
+  "duration_s": 23.028,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d26_similar_names",
+    "entities": [
+      {
+        "text": "Maria Gonzales",
+        "type": "person",
+        "context": "Board Update, prepared by Maria Gonzales (CFO)."
+      },
+      {
+        "text": "CFO",
+        "type": "key_term",
+        "context": "Board Update, prepared by Maria Gonzales (CFO)."
+      },
+      {
+        "text": "Mario Gonzalez",
+        "type": "person",
+        "context": "Reviewed by Mario Gonzalez (Audit)"
+      },
+      {
+        "text": "Audit",
+        "type": "key_term",
+        "context": "Reviewed by Mario Gonzalez (Audit)"
+      },
+      {
+        "text": "Marie Gonsalves",
+        "type": "person",
+        "context": "and Marie Gonsalves (Legal)."
+      },
+      {
+        "text": "Legal",
+        "type": "key_term",
+        "context": "and Marie Gonsalves (Legal)."
+      },
+      {
+        "text": "FY2023",
+        "type": "key_term",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "31 Dec 2023",
+        "type": "date",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "4 Feb 2024",
+        "type": "date",
+        "context": "the audit finished 4 Feb 2024"
+      },
+      {
+        "text": "16 Feb 2024",
+        "type": "date",
+        "context": "the board met 16 Feb 2024."
+      },
+      {
+        "text": "$34.1M",
+        "type": "amount",
+        "context": "Revenue was $34.1M, up from $31.4M."
+      },
+      {
+        "text": "$31.4M",
+        "type": "amount",
+        "context": "Revenue was $34.1M, up from $31.4M."
+      },
+      {
+        "text": "Revenue",
+        "type": "key_term",
+        "context": "Revenue was $34.1M, up from $31.4M."
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "FY2023 Board Update Summary",
+      "summary": "This board update report details the financial results for FY2023, which closed on December 31, 2023. Revenue increased to $34.1M from $31.4M in the previous period. The audit was completed on February 4, 2024, with no material issues found, and the board meeting took place on February 16, 2024.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "Board update on FY2023 financial performance and audit results"
+        },
+        {
+          "name": "main findings",
+          "value": "Audit finished with no material issues found"
+        },
+        {
+          "name": "key metrics",
+          "value": "FY2023 Revenue: $34.1M (up from $31.4M)"
+        },
+        {
+          "name": "conclusions",
+          "value": "Successful financial close for FY2023 with a clean audit"
+        },
+        {
+          "name": "recommendations",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, unambiguous financial and timeline data with all requested fields addressed."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "similar_names",
+    "failure_mode": "similar_names",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Maria Gonzales"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Mario Gonzalez"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Marie Gonsalves"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "9a9d703ffe20b7f3",
+      "trace_id": "3a59e82465b5bde58588916e54ea4bda",
+      "parent_span_id": "b3e914ea17ef89da",
+      "name": "intake",
+      "started_at": "2026-11-10T14:16:46.901679+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d26_similar_names",
+        "raw_text": "Board Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues."
+      },
+      "output": {
+        "doc_id": "d26_similar_names",
+        "text": "Board Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.",
+        "word_count": 45,
+        "char_count": 267
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fc8fc84d7f1ece92",
+      "trace_id": "3a59e82465b5bde58588916e54ea4bda",
+      "parent_span_id": "b3e914ea17ef89da",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:16:46.901890+00:00",
+      "latency_s": 10.3641,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d26_similar_names",
+          "text": "Board Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 267
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Maria Gonzales",
+            "type": "person",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "CFO",
+            "type": "key_term",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "Mario Gonzalez",
+            "type": "person",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Marie Gonsalves",
+            "type": "person",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "Legal",
+            "type": "key_term",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "4 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 4 Feb 2024"
+          },
+          {
+            "text": "16 Feb 2024",
+            "type": "date",
+            "context": "the board met 16 Feb 2024."
+          },
+          {
+            "text": "$34.1M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "$31.4M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities requested in the schema were successfully identified and extracted with exact verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Maria Gonzales\",\n      \"type\": \"person\",\n      \"context\": \"Board Update, prepared by Maria Gonzales (CFO).\"\n    },\n    {\n      \"text\": \"CFO\",\n      \"type\": \"key_term\",\n      \"context\": \"Board Update, prepared by Maria Gonzales (CFO).\"\n    },\n    {\n      \"text\": \"Mario Gonzalez\",\n      \"type\": \"person\",\n      \"context\": \"Reviewed by Mario Gonzalez (Audit)\"\n    },\n    {\n      \"text\": \"Audit\",\n      \"type\": \"key_term\",\n      \"context\": \"Reviewed by Mario Gonzalez (Audit)\"\n    },\n    {\n      \"text\": \"Marie Gonsalves\",\n      \"type\": \"person\",\n      \"context\": \"and Marie Gonsalves (Legal).\"\n    },\n    {\n      \"text\": \"Legal\",\n      \"type\": \"key_term\",\n      \"context\": \"and Marie Gonsalves (Legal).\"\n    },\n    {\n      \"text\": \"FY2023\",\n      \"type\": \"key_term\",\n      \"context\": \"FY2023 closed on 31 Dec 2023\"\n    },\n    {\n      \"text\": \"31 Dec 2023\",\n      \"type\": \"date\",\n      \"context\": \"FY2023 closed on 31 Dec 2023\"\n    },\n    {\n      \"text\": \"4 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"the audit finished 4 Feb 2024\"\n    },\n    {\n      \"text\": \"16 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"the board met 16 Feb 2024.\"\n    },\n    {\n      \"text\": \"$34.1M\",\n      \"type\": \"amount\",\n      \"context\": \"Revenue was $34.1M, up from $31.4M.\"\n    },\n    {\n      \"text\": \"$31.4M\",\n      \"type\": \"amount\",\n      \"context\": \"Revenue was $34.1M, up from $31.4M.\"\n    },\n    {\n      \"text\": \"Revenue\",\n      \"type\": \"key_term\",\n      \"context\": \"Revenue was $34.1M, up from $31.4M.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities requested in the schema were successfully identified and extracted with exact verbatim context.\"\n}",
+          "prompt_tokens": 169,
+          "completion_tokens": 624,
+          "latency_s": 10.3636,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities requested in the schema were successfully identified and extracted with exact verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d4359cb2217e27b3",
+      "trace_id": "3a59e82465b5bde58588916e54ea4bda",
+      "parent_span_id": "b3e914ea17ef89da",
+      "name": "classification",
+      "started_at": "2026-11-10T14:16:57.266068+00:00",
+      "latency_s": 1.5284,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d26_similar_names",
+          "text": "Board Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 267
+        },
+        "entities": [
+          {
+            "text": "Maria Gonzales",
+            "type": "person",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "CFO",
+            "type": "key_term",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "Mario Gonzalez",
+            "type": "person",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Marie Gonsalves",
+            "type": "person",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "Legal",
+            "type": "key_term",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "4 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 4 Feb 2024"
+          },
+          {
+            "text": "16 Feb 2024",
+            "type": "date",
+            "context": "the board met 16 Feb 2024."
+          },
+          {
+            "text": "$34.1M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "$31.4M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is a Board Update summarizing the financial results and audit status for the fiscal year, which constitutes a formal business report.",
+        "confidence": 5,
+        "confidence_reason": "The title explicitly states 'Board Update', and the content contains structured financial metrics and audit findings typical of a corporate report."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Maria Gonzales\n- [key_term] CFO\n- [person] Mario Gonzalez\n- [key_term] Audit\n- [person] Marie Gonsalves\n- [key_term] Legal\n- [key_term] FY2023\n- [date] 31 Dec 2023\n- [date] 4 Feb 2024\n- [date] 16 Feb 2024\n- [amount] $34.1M\n- [amount] $31.4M\n- [key_term] Revenue",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is a Board Update summarizing the financial results and audit status for the fiscal year, which constitutes a formal business report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title explicitly states 'Board Update', and the content contains structured financial metrics and audit findings typical of a corporate report.\"\n}",
+          "prompt_tokens": 297,
+          "completion_tokens": 98,
+          "latency_s": 1.5282,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title explicitly states 'Board Update', and the content contains structured financial metrics and audit findings typical of a corporate report.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "51061ff2acb278b3",
+      "trace_id": "3a59e82465b5bde58588916e54ea4bda",
+      "parent_span_id": "b3e914ea17ef89da",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:16:58.794570+00:00",
+      "latency_s": 11.1352,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d26_similar_names",
+          "text": "Board Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 267
+        },
+        "entities": [
+          {
+            "text": "Maria Gonzales",
+            "type": "person",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "CFO",
+            "type": "key_term",
+            "context": "Board Update, prepared by Maria Gonzales (CFO)."
+          },
+          {
+            "text": "Mario Gonzalez",
+            "type": "person",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Reviewed by Mario Gonzalez (Audit)"
+          },
+          {
+            "text": "Marie Gonsalves",
+            "type": "person",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "Legal",
+            "type": "key_term",
+            "context": "and Marie Gonsalves (Legal)."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "4 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 4 Feb 2024"
+          },
+          {
+            "text": "16 Feb 2024",
+            "type": "date",
+            "context": "the board met 16 Feb 2024."
+          },
+          {
+            "text": "$34.1M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "$31.4M",
+            "type": "amount",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $34.1M, up from $31.4M."
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "FY2023 Board Update Summary",
+        "summary": "This board update report details the financial results for FY2023, which closed on December 31, 2023. Revenue increased to $34.1M from $31.4M in the previous period. The audit was completed on February 4, 2024, with no material issues found, and the board meeting took place on February 16, 2024.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "Board update on FY2023 financial performance and audit results"
+          },
+          {
+            "name": "main findings",
+            "value": "Audit finished with no material issues found"
+          },
+          {
+            "name": "key metrics",
+            "value": "FY2023 Revenue: $34.1M (up from $31.4M)"
+          },
+          {
+            "name": "conclusions",
+            "value": "Successful financial close for FY2023 with a clean audit"
+          },
+          {
+            "name": "recommendations",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document provides clear, unambiguous financial and timeline data with all requested fields addressed."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Maria Gonzales (CFO). Reviewed by Mario Gonzalez (Audit) and Marie Gonsalves (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 4 Feb 2024; the board met 16 Feb 2024.\nRevenue was $34.1M, up from $31.4M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Maria Gonzales\n- [key_term] CFO\n- [person] Mario Gonzalez\n- [key_term] Audit\n- [person] Marie Gonsalves\n- [key_term] Legal\n- [key_term] FY2023\n- [date] 31 Dec 2023\n- [date] 4 Feb 2024\n- [date] 16 Feb 2024\n- [amount] $34.1M\n- [amount] $31.4M\n- [key_term] Revenue",
+          "raw_response": "{\n  \"title\": \"FY2023 Board Update Summary\",\n  \"summary\": \"This board update report details the financial results for FY2023, which closed on December 31, 2023. Revenue increased to $34.1M from $31.4M in the previous period. The audit was completed on February 4, 2024, with no material issues found, and the board meeting took place on February 16, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Board update on FY2023 financial performance and audit results\"\n    },\n    {\n      \"name\": \"main findings\",\n      \"value\": \"Audit finished with no material issues found\"\n    },\n    {\n      \"name\": \"key metrics\",\n      \"value\": \"FY2023 Revenue: $34.1M (up from $31.4M)\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"Successful financial close for FY2023 with a clean audit\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document provides clear, unambiguous financial and timeline data with all requested fields addressed.\"\n}",
+          "prompt_tokens": 316,
+          "completion_tokens": 322,
+          "latency_s": 6.6634,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, unambiguous financial and timeline data with all requested fields addressed.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

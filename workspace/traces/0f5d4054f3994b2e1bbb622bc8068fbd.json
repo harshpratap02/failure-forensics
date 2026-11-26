@@ -1,0 +1,305 @@
+{
+  "trace_id": "0f5d4054f3994b2e1bbb622bc8068fbd",
+  "root_span_id": "ba25644ee71bfd87",
+  "doc_id": "doc_006_noisy_ocr_invoice",
+  "started_at": "2026-11-10T10:26:11.143426+00:00",
+  "ended_at": "2026-11-10T10:26:31.425786+00:00",
+  "duration_s": 20.282,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "doc_006_noisy_ocr_invoice",
+    "entities": [
+      {
+        "text": "Maplewood Pr!nting",
+        "type": "organization",
+        "context": "Vend0r: Maplewood Pr!nting"
+      },
+      {
+        "text": "$ 4,2OO.OO",
+        "type": "amount",
+        "context": "T0tal: $ 4,2OO.OO"
+      },
+      {
+        "text": "2O24-O7-l5",
+        "type": "date",
+        "context": "Dve: 2O24-O7-l5"
+      },
+      {
+        "text": "net 3O",
+        "type": "key_term",
+        "context": "Pay ment ter ms: net 3O"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 55l2 from Maplewood Printing",
+      "summary": "This document is an invoice issued by Maplewood Printing with the number 55l2. The total amount due is $4,200.00, which is due by 2024-07-15 under net 30 payment terms.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Maplewood Pr!nting"
+        },
+        {
+          "name": "customer",
+          "value": "not specified"
+        },
+        {
+          "name": "invoice number",
+          "value": "55l2"
+        },
+        {
+          "name": "line items",
+          "value": "not specified"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$ 4,2OO.OO"
+        },
+        {
+          "name": "due date",
+          "value": "2O24-O7-l5"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains key invoice details despite some character obfuscation in the text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "invoice",
+    "failure_mode": "ocr_noise"
+  },
+  "spans": [
+    {
+      "span_id": "f446de9c5c3e63a6",
+      "trace_id": "0f5d4054f3994b2e1bbb622bc8068fbd",
+      "parent_span_id": "ba25644ee71bfd87",
+      "name": "intake",
+      "started_at": "2026-11-10T10:26:11.143508+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_006_noisy_ocr_invoice",
+        "raw_text": "1NV0ICE  #  55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O"
+      },
+      "output": {
+        "doc_id": "doc_006_noisy_ocr_invoice",
+        "text": "1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O",
+        "word_count": 17,
+        "char_count": 99
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fc1fb1be2bf93828",
+      "trace_id": "0f5d4054f3994b2e1bbb622bc8068fbd",
+      "parent_span_id": "ba25644ee71bfd87",
+      "name": "extraction",
+      "started_at": "2026-11-10T10:26:11.143675+00:00",
+      "latency_s": 5.027,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_006_noisy_ocr_invoice",
+          "text": "1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O",
+          "word_count": 17,
+          "char_count": 99
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Maplewood Pr!nting",
+            "type": "organization",
+            "context": "Vend0r: Maplewood Pr!nting"
+          },
+          {
+            "text": "$ 4,2OO.OO",
+            "type": "amount",
+            "context": "T0tal: $ 4,2OO.OO"
+          },
+          {
+            "text": "2O24-O7-l5",
+            "type": "date",
+            "context": "Dve: 2O24-O7-l5"
+          },
+          {
+            "text": "net 3O",
+            "type": "key_term",
+            "context": "Pay ment ter ms: net 3O"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities present in the short document were successfully identified and extracted."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\n1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Maplewood Pr!nting\",\n      \"type\": \"organization\",\n      \"context\": \"Vend0r: Maplewood Pr!nting\"\n    },\n    {\n      \"text\": \"$ 4,2OO.OO\",\n      \"type\": \"amount\",\n      \"context\": \"T0tal: $ 4,2OO.OO\"\n    },\n    {\n      \"text\": \"2O24-O7-l5\",\n      \"type\": \"date\",\n      \"context\": \"Dve: 2O24-O7-l5\"\n    },\n    {\n      \"text\": \"net 3O\",\n      \"type\": \"key_term\",\n      \"context\": \"Pay ment ter ms: net 3O\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities present in the short document were successfully identified and extracted.\"\n}",
+          "prompt_tokens": 133,
+          "completion_tokens": 227,
+          "latency_s": 4.4527,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities present in the short document were successfully identified and extracted.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7523fbed367add1b",
+      "trace_id": "0f5d4054f3994b2e1bbb622bc8068fbd",
+      "parent_span_id": "ba25644ee71bfd87",
+      "name": "classification",
+      "started_at": "2026-11-10T10:26:16.170734+00:00",
+      "latency_s": 3.777,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_006_noisy_ocr_invoice",
+          "text": "1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O",
+          "word_count": 17,
+          "char_count": 99
+        },
+        "entities": [
+          {
+            "text": "Maplewood Pr!nting",
+            "type": "organization",
+            "context": "Vend0r: Maplewood Pr!nting"
+          },
+          {
+            "text": "$ 4,2OO.OO",
+            "type": "amount",
+            "context": "T0tal: $ 4,2OO.OO"
+          },
+          {
+            "text": "2O24-O7-l5",
+            "type": "date",
+            "context": "Dve: 2O24-O7-l5"
+          },
+          {
+            "text": "net 3O",
+            "type": "key_term",
+            "context": "Pay ment ter ms: net 3O"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains typical billing elements such as an invoice number, vendor name, total amount due, due date, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "All standard markers of an invoice are present and clearly identifiable."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\n1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Pr!nting\n- [amount] $ 4,2OO.OO\n- [date] 2O24-O7-l5\n- [key_term] net 3O",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains typical billing elements such as an invoice number, vendor name, total amount due, due date, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"All standard markers of an invoice are present and clearly identifiable.\"\n}",
+          "prompt_tokens": 181,
+          "completion_tokens": 86,
+          "latency_s": 2.2297,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All standard markers of an invoice are present and clearly identifiable.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "45b9bf2ba1d538d5",
+      "trace_id": "0f5d4054f3994b2e1bbb622bc8068fbd",
+      "parent_span_id": "ba25644ee71bfd87",
+      "name": "summarization",
+      "started_at": "2026-11-10T10:26:19.947867+00:00",
+      "latency_s": 11.4778,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_006_noisy_ocr_invoice",
+          "text": "1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O",
+          "word_count": 17,
+          "char_count": 99
+        },
+        "entities": [
+          {
+            "text": "Maplewood Pr!nting",
+            "type": "organization",
+            "context": "Vend0r: Maplewood Pr!nting"
+          },
+          {
+            "text": "$ 4,2OO.OO",
+            "type": "amount",
+            "context": "T0tal: $ 4,2OO.OO"
+          },
+          {
+            "text": "2O24-O7-l5",
+            "type": "date",
+            "context": "Dve: 2O24-O7-l5"
+          },
+          {
+            "text": "net 3O",
+            "type": "key_term",
+            "context": "Pay ment ter ms: net 3O"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 55l2 from Maplewood Printing",
+        "summary": "This document is an invoice issued by Maplewood Printing with the number 55l2. The total amount due is $4,200.00, which is due by 2024-07-15 under net 30 payment terms.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Maplewood Pr!nting"
+          },
+          {
+            "name": "customer",
+            "value": "not specified"
+          },
+          {
+            "name": "invoice number",
+            "value": "55l2"
+          },
+          {
+            "name": "line items",
+            "value": "not specified"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$ 4,2OO.OO"
+          },
+          {
+            "name": "due date",
+            "value": "2O24-O7-l5"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document contains key invoice details despite some character obfuscation in the text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\n1NV0ICE # 55l2\nVend0r: Maplewood Pr!nting\nT0tal: $ 4,2OO.OO\nDve: 2O24-O7-l5\nPay ment ter ms: net 3O\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Pr!nting\n- [amount] $ 4,2OO.OO\n- [date] 2O24-O7-l5\n- [key_term] net 3O",
+          "raw_response": "{\n  \"title\": \"Invoice 55l2 from Maplewood Printing\",\n  \"summary\": \"This document is an invoice issued by Maplewood Printing with the number 55l2. The total amount due is $4,200.00, which is due by 2024-07-15 under net 30 payment terms.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Maplewood Pr!nting\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"55l2\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$ 4,2OO.OO\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2O24-O7-l5\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document contains key invoice details despite some character obfuscation in the text.\"\n}",
+          "prompt_tokens": 206,
+          "completion_tokens": 288,
+          "latency_s": 7.7074,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document contains key invoice details despite some character obfuscation in the text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

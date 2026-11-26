@@ -1,0 +1,24 @@
+{
+  "trace_id": "eda4d0842ef941cfd9ce9a88d8656753",
+  "doc_id": "d14_ocr_noise",
+  "root_cause_step": "extraction",
+  "category": "context_loss",
+  "certainty": "low",
+  "explanation": "Step 2 (extraction) failed with context loss. The invoice number '7891' was omitted from the extracted entities list. Certainty is low, so a human should confirm.",
+  "evidence": [
+    {
+      "step": "extraction",
+      "kind": "source",
+      "text": "INVO1CE #7891",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 4,
+    "classification": 5,
+    "summarization": 5
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-23T16:51:39.098588+00:00"
+}

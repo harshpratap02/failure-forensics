@@ -1,0 +1,443 @@
+{
+  "trace_id": "6889690ab2db8d8f0d831fb54f786269",
+  "root_span_id": "987f8802600e9433",
+  "doc_id": "d09_mixed_currency",
+  "started_at": "2026-11-10T14:10:38.225929+00:00",
+  "ended_at": "2026-11-10T14:10:52.168985+00:00",
+  "duration_s": 13.943,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d09_mixed_currency",
+    "entities": [
+      {
+        "text": "Castellan Retail",
+        "type": "organization",
+        "context": "From: Castellan Retail To: Lakeside Foods Inc."
+      },
+      {
+        "text": "Lakeside Foods Inc.",
+        "type": "organization",
+        "context": "From: Castellan Retail To: Lakeside Foods Inc."
+      },
+      {
+        "text": "18 May 2024",
+        "type": "date",
+        "context": "Date: 18 May 2024"
+      },
+      {
+        "text": "€2,941.00",
+        "type": "amount",
+        "context": "Freight: €2,941.00"
+      },
+      {
+        "text": "$456.00",
+        "type": "amount",
+        "context": "Customs handling: $456.00"
+      },
+      {
+        "text": "£66.00",
+        "type": "amount",
+        "context": "Local courier: £66.00"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €2,941.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $456.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £66.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice #2533 from Castellan Retail to Lakeside Foods Inc.",
+      "summary": "This invoice issued by Castellan Retail to Lakeside Foods Inc. on 18 May 2024 includes multiple charges for freight (€2,941.00), customs handling ($456.00), and local courier (£66.00), with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Castellan Retail"
+        },
+        {
+          "name": "customer",
+          "value": "Lakeside Foods Inc."
+        },
+        {
+          "name": "invoice number",
+          "value": "2533"
+        },
+        {
+          "name": "invoice date",
+          "value": "18 May 2024"
+        },
+        {
+          "name": "due date",
+          "value": "Within 30 days of 18 May 2024"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €2,941.00, Customs handling: $456.00, Local courier: £66.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified (multiple currencies used: €2,941.00, $456.00, £66.00)"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "All major entities such as vendor, customer, date, and line items are clearly stated, although a single combined total amount is missing due to multiple currencies."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "mixed_currency",
+    "failure_mode": "mixed_currency",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "€2,941.00"
+      },
+      {
+        "kind": "entity_present",
+        "text": "£66.00"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "013f63d998376d73",
+      "trace_id": "6889690ab2db8d8f0d831fb54f786269",
+      "parent_span_id": "987f8802600e9433",
+      "name": "intake",
+      "started_at": "2026-11-10T14:10:38.226000+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d09_mixed_currency",
+        "raw_text": "INVOICE #2533\nFrom: Castellan Retail   To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d09_mixed_currency",
+        "text": "INVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.",
+        "word_count": 27,
+        "char_count": 180
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "b60aef12c0aa9b45",
+      "trace_id": "6889690ab2db8d8f0d831fb54f786269",
+      "parent_span_id": "987f8802600e9433",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:10:38.226145+00:00",
+      "latency_s": 1.2215,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d09_mixed_currency",
+          "text": "INVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 180
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "18 May 2024",
+            "type": "date",
+            "context": "Date: 18 May 2024"
+          },
+          {
+            "text": "€2,941.00",
+            "type": "amount",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "$456.00",
+            "type": "amount",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "£66.00",
+            "type": "amount",
+            "context": "Local courier: £66.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £66.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short document were successfully extracted with high precision."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.",
+          "raw_response": "{\"entities\":[{\"text\":\"Castellan Retail\",\"type\":\"organization\",\"context\":\"From: Castellan Retail To: Lakeside Foods Inc.\"},{\"text\":\"Lakeside Foods Inc.\",\"type\":\"organization\",\"context\":\"From: Castellan Retail To: Lakeside Foods Inc.\"},{\"text\":\"18 May 2024\",\"type\":\"date\",\"context\":\"Date: 18 May 2024\"},{\"text\":\"€2,941.00\",\"type\":\"amount\",\"context\":\"Freight: €2,941.00\"},{\"text\":\"$456.00\",\"type\":\"amount\",\"context\":\"Customs handling: $456.00\"},{\"text\":\"£66.00\",\"type\":\"amount\",\"context\":\"Local courier: £66.00\"},{\"text\":\"Freight\",\"type\":\"key_term\",\"context\":\"Freight: €2,941.00\"},{\"text\":\"Customs handling\",\"type\":\"key_term\",\"context\":\"Customs handling: $456.00\"},{\"text\":\"Local courier\",\"type\":\"key_term\",\"context\":\"Local courier: £66.00\"}],\"confidence\":5,\"confidence_reason\":\"All entities in the short document were successfully extracted with high precision.\"}",
+          "prompt_tokens": 150,
+          "completion_tokens": 262,
+          "latency_s": 1.2209,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short document were successfully extracted with high precision.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "33aff570b5460a59",
+      "trace_id": "6889690ab2db8d8f0d831fb54f786269",
+      "parent_span_id": "987f8802600e9433",
+      "name": "classification",
+      "started_at": "2026-11-10T14:10:39.447678+00:00",
+      "latency_s": 9.0657,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d09_mixed_currency",
+          "text": "INVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 180
+        },
+        "entities": [
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "18 May 2024",
+            "type": "date",
+            "context": "Date: 18 May 2024"
+          },
+          {
+            "text": "€2,941.00",
+            "type": "amount",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "$456.00",
+            "type": "amount",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "£66.00",
+            "type": "amount",
+            "context": "Local courier: £66.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £66.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains an invoice number, line items with charges (freight, customs, courier), and a payment remittance instruction, which are all characteristic of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE' at the top and outlines billing details and payment terms clearly."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Castellan Retail\n- [organization] Lakeside Foods Inc.\n- [date] 18 May 2024\n- [amount] €2,941.00\n- [amount] $456.00\n- [amount] £66.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains an invoice number, line items with charges (freight, customs, courier), and a payment remittance instruction, which are all characteristic of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE' at the top and outlines billing details and payment terms clearly.\"\n}",
+          "prompt_tokens": 241,
+          "completion_tokens": 102,
+          "latency_s": 4.2868,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE' at the top and outlines billing details and payment terms clearly.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "e14e0ffe5470f062",
+      "trace_id": "6889690ab2db8d8f0d831fb54f786269",
+      "parent_span_id": "987f8802600e9433",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:10:48.513452+00:00",
+      "latency_s": 3.6554,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d09_mixed_currency",
+          "text": "INVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.",
+          "word_count": 27,
+          "char_count": 180
+        },
+        "entities": [
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "From: Castellan Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "18 May 2024",
+            "type": "date",
+            "context": "Date: 18 May 2024"
+          },
+          {
+            "text": "€2,941.00",
+            "type": "amount",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "$456.00",
+            "type": "amount",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "£66.00",
+            "type": "amount",
+            "context": "Local courier: £66.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €2,941.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $456.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £66.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice #2533 from Castellan Retail to Lakeside Foods Inc.",
+        "summary": "This invoice issued by Castellan Retail to Lakeside Foods Inc. on 18 May 2024 includes multiple charges for freight (€2,941.00), customs handling ($456.00), and local courier (£66.00), with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Castellan Retail"
+          },
+          {
+            "name": "customer",
+            "value": "Lakeside Foods Inc."
+          },
+          {
+            "name": "invoice number",
+            "value": "2533"
+          },
+          {
+            "name": "invoice date",
+            "value": "18 May 2024"
+          },
+          {
+            "name": "due date",
+            "value": "Within 30 days of 18 May 2024"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €2,941.00, Customs handling: $456.00, Local courier: £66.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified (multiple currencies used: €2,941.00, $456.00, £66.00)"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "All major entities such as vendor, customer, date, and line items are clearly stated, although a single combined total amount is missing due to multiple currencies."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2533\nFrom: Castellan Retail To: Lakeside Foods Inc.\nDate: 18 May 2024\nFreight: €2,941.00\nCustoms handling: $456.00\nLocal courier: £66.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Castellan Retail\n- [organization] Lakeside Foods Inc.\n- [date] 18 May 2024\n- [amount] €2,941.00\n- [amount] $456.00\n- [amount] £66.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice #2533 from Castellan Retail to Lakeside Foods Inc.\",\n  \"summary\": \"This invoice issued by Castellan Retail to Lakeside Foods Inc. on 18 May 2024 includes multiple charges for freight (€2,941.00), customs handling ($456.00), and local courier (£66.00), with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Castellan Retail\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Lakeside Foods Inc.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"2533\"\n    },\n    {\n      \"name\": \"invoice date\",\n      \"value\": \"18 May 2024\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"Within 30 days of 18 May 2024\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €2,941.00, Customs handling: $456.00, Local courier: £66.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified (multiple currencies used: €2,941.00, $456.00, £66.00)\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"All major entities such as vendor, customer, date, and line items are clearly stated, although a single combined total amount is missing due to multiple currencies.\"\n}",
+          "prompt_tokens": 266,
+          "completion_tokens": 406,
+          "latency_s": 1.9422,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "All major entities such as vendor, customer, date, and line items are clearly stated, although a single combined total amount is missing due to multiple currencies.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

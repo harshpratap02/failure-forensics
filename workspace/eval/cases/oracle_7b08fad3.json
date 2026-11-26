@@ -1,0 +1,67 @@
+{
+  "case_id": "oracle_7b08fad3",
+  "trace_id": "7b08fad3d12c783ed799380870ce0798",
+  "doc_id": "d29_mixed_currency",
+  "created_at": "2026-11-10T15:19:30.578185+00:00",
+  "input_text": "INVOICE #7405\nFrom: Maplewood Printing   To: Veridian Labs\nDate: 11 September 2024\nFreight: €1,330.00\nCustoms handling: $185.00\nLocal courier: £164.00\nPlease remit total within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 7405 from Maplewood Printing to Veridian Labs",
+    "summary": "This is an invoice issued by Maplewood Printing to Veridian Labs on 11 September 2024, featuring multiple currency line items for freight, customs handling, and local courier services, with payment due within 30 days.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Maplewood Printing"
+      },
+      {
+        "name": "customer",
+        "value": "Veridian Labs"
+      },
+      {
+        "name": "invoice number",
+        "value": "7405"
+      },
+      {
+        "name": "line items",
+        "value": "Freight: €1,330.00, Customs handling: $185.00, Local courier: £164.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "not specified"
+      },
+      {
+        "name": "due date",
+        "value": "11 October 2024 (within 30 days of 11 September 2024)"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-10-11",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "entity_present",
+      "text": "€1,330.00"
+    },
+    {
+      "kind": "entity_present",
+      "text": "£164.00"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

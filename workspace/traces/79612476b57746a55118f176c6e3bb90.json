@@ -1,0 +1,437 @@
+{
+  "trace_id": "79612476b57746a55118f176c6e3bb90",
+  "root_span_id": "2e8e78507c6719cf",
+  "doc_id": "x08_invoice_explicit_due",
+  "started_at": "2026-11-22T14:50:24.978208+00:00",
+  "ended_at": "2026-11-22T14:50:39.518812+00:00",
+  "duration_s": 14.541,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "x08_invoice_explicit_due",
+    "entities": [
+      {
+        "text": "Zenith Office Co.",
+        "type": "organization",
+        "context": "Vendor: Zenith Office Co."
+      },
+      {
+        "text": "Lakeside Foods Inc.",
+        "type": "organization",
+        "context": "Bill to: Lakeside Foods Inc."
+      },
+      {
+        "text": "1 October 2024",
+        "type": "date",
+        "context": "Invoice date: 1 October 2024"
+      },
+      {
+        "text": "31 October 2024",
+        "type": "date",
+        "context": "Due date: 31 October 2024"
+      },
+      {
+        "text": "$55.00",
+        "type": "amount",
+        "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+      },
+      {
+        "text": "$330.00",
+        "type": "amount",
+        "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+      },
+      {
+        "text": "$330.00 USD",
+        "type": "amount",
+        "context": "Amount due: $330.00 USD"
+      },
+      {
+        "text": "Laptop stands",
+        "type": "key_term",
+        "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+      },
+      {
+        "text": "INVOICE #9041",
+        "type": "key_term",
+        "context": "INVOICE #9041"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 9041 from Zenith Office Co.",
+      "summary": "Invoice #9041 issued by Zenith Office Co. to Lakeside Foods Inc. for 6 laptop stands totaling $330.00 USD, due by 31 October 2024.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Zenith Office Co."
+        },
+        {
+          "name": "customer",
+          "value": "Lakeside Foods Inc."
+        },
+        {
+          "name": "invoice number",
+          "value": "9041"
+        },
+        {
+          "name": "line items",
+          "value": "6x Laptop stands @ $55.00 = $330.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$330.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "31 October 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the source document without ambiguity."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "variants",
+    "family": "invoice_explicit_due",
+    "failure_mode": "none",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "due date",
+        "date": "2024-10-31"
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 330.0
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "78165c688ef35ace",
+      "trace_id": "79612476b57746a55118f176c6e3bb90",
+      "parent_span_id": "2e8e78507c6719cf",
+      "name": "intake",
+      "started_at": "2026-11-22T14:50:24.978284+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "x08_invoice_explicit_due",
+        "raw_text": "INVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD"
+      },
+      "output": {
+        "doc_id": "x08_invoice_explicit_due",
+        "text": "INVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD",
+        "word_count": 33,
+        "char_count": 190
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "79610861b5f7dd17",
+      "trace_id": "79612476b57746a55118f176c6e3bb90",
+      "parent_span_id": "2e8e78507c6719cf",
+      "name": "extraction",
+      "started_at": "2026-11-22T14:50:24.978459+00:00",
+      "latency_s": 4.2973,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x08_invoice_explicit_due",
+          "text": "INVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD",
+          "word_count": 33,
+          "char_count": 190
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Vendor: Zenith Office Co."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Bill to: Lakeside Foods Inc."
+          },
+          {
+            "text": "1 October 2024",
+            "type": "date",
+            "context": "Invoice date: 1 October 2024"
+          },
+          {
+            "text": "31 October 2024",
+            "type": "date",
+            "context": "Due date: 31 October 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00 USD",
+            "type": "amount",
+            "context": "Amount due: $330.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "INVOICE #9041",
+            "type": "key_term",
+            "context": "INVOICE #9041"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All major entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Zenith Office Co.\",\n      \"type\": \"organization\",\n      \"context\": \"Vendor: Zenith Office Co.\"\n    },\n    {\n      \"text\": \"Lakeside Foods Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"Bill to: Lakeside Foods Inc.\"\n    },\n    {\n      \"text\": \"1 October 2024\",\n      \"type\": \"date\",\n      \"context\": \"Invoice date: 1 October 2024\"\n    },\n    {\n      \"text\": \"31 October 2024\",\n      \"type\": \"date\",\n      \"context\": \"Due date: 31 October 2024\"\n    },\n    {\n      \"text\": \"$55.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 6x Laptop stands @ $55.00 = $330.00\"\n    },\n    {\n      \"text\": \"$330.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 6x Laptop stands @ $55.00 = $330.00\"\n    },\n    {\n      \"text\": \"$330.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Amount due: $330.00 USD\"\n    },\n    {\n      \"text\": \"Laptop stands\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 6x Laptop stands @ $55.00 = $330.00\"\n    },\n    {\n      \"text\": \"INVOICE #9041\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #9041\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All major entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.\"\n}",
+          "prompt_tokens": 157,
+          "completion_tokens": 478,
+          "latency_s": 3.409,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All major entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f2b7933332ac1bdf",
+      "trace_id": "79612476b57746a55118f176c6e3bb90",
+      "parent_span_id": "2e8e78507c6719cf",
+      "name": "classification",
+      "started_at": "2026-11-22T14:50:29.275882+00:00",
+      "latency_s": 3.883,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x08_invoice_explicit_due",
+          "text": "INVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD",
+          "word_count": 33,
+          "char_count": 190
+        },
+        "entities": [
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Vendor: Zenith Office Co."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Bill to: Lakeside Foods Inc."
+          },
+          {
+            "text": "1 October 2024",
+            "type": "date",
+            "context": "Invoice date: 1 October 2024"
+          },
+          {
+            "text": "31 October 2024",
+            "type": "date",
+            "context": "Due date: 31 October 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00 USD",
+            "type": "amount",
+            "context": "Amount due: $330.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "INVOICE #9041",
+            "type": "key_term",
+            "context": "INVOICE #9041"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains standard invoice elements such as an invoice number, vendor, bill-to party, itemized products with unit prices, and a total amount due.",
+        "confidence": 5,
+        "confidence_reason": "The document is explicitly labeled as an invoice and contains all typical billing and payment terms."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Zenith Office Co.\n- [organization] Lakeside Foods Inc.\n- [date] 1 October 2024\n- [date] 31 October 2024\n- [amount] $55.00\n- [amount] $330.00\n- [amount] $330.00 USD\n- [key_term] Laptop stands\n- [key_term] INVOICE #9041",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, vendor, bill-to party, itemized products with unit prices, and a total amount due.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is explicitly labeled as an invoice and contains all typical billing and payment terms.\"\n}",
+          "prompt_tokens": 259,
+          "completion_tokens": 97,
+          "latency_s": 1.2921,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is explicitly labeled as an invoice and contains all typical billing and payment terms.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "4cf159010dd13983",
+      "trace_id": "79612476b57746a55118f176c6e3bb90",
+      "parent_span_id": "2e8e78507c6719cf",
+      "name": "summarization",
+      "started_at": "2026-11-22T14:50:33.158957+00:00",
+      "latency_s": 6.3598,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x08_invoice_explicit_due",
+          "text": "INVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD",
+          "word_count": 33,
+          "char_count": 190
+        },
+        "entities": [
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Vendor: Zenith Office Co."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Bill to: Lakeside Foods Inc."
+          },
+          {
+            "text": "1 October 2024",
+            "type": "date",
+            "context": "Invoice date: 1 October 2024"
+          },
+          {
+            "text": "31 October 2024",
+            "type": "date",
+            "context": "Due date: 31 October 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00",
+            "type": "amount",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "$330.00 USD",
+            "type": "amount",
+            "context": "Amount due: $330.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "text": "INVOICE #9041",
+            "type": "key_term",
+            "context": "INVOICE #9041"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 9041 from Zenith Office Co.",
+        "summary": "Invoice #9041 issued by Zenith Office Co. to Lakeside Foods Inc. for 6 laptop stands totaling $330.00 USD, due by 31 October 2024.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Zenith Office Co."
+          },
+          {
+            "name": "customer",
+            "value": "Lakeside Foods Inc."
+          },
+          {
+            "name": "invoice number",
+            "value": "9041"
+          },
+          {
+            "name": "line items",
+            "value": "6x Laptop stands @ $55.00 = $330.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$330.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "31 October 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice fields are clearly stated in the source document without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #9041\nVendor: Zenith Office Co.\nBill to: Lakeside Foods Inc.\nInvoice date: 1 October 2024\nDue date: 31 October 2024\nItems: 6x Laptop stands @ $55.00 = $330.00\nAmount due: $330.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Zenith Office Co.\n- [organization] Lakeside Foods Inc.\n- [date] 1 October 2024\n- [date] 31 October 2024\n- [amount] $55.00\n- [amount] $330.00\n- [amount] $330.00 USD\n- [key_term] Laptop stands\n- [key_term] INVOICE #9041",
+          "raw_response": "{\n  \"title\": \"Invoice 9041 from Zenith Office Co.\",\n  \"summary\": \"Invoice #9041 issued by Zenith Office Co. to Lakeside Foods Inc. for 6 laptop stands totaling $330.00 USD, due by 31 October 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Zenith Office Co.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Lakeside Foods Inc.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"9041\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"6x Laptop stands @ $55.00 = $330.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$330.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"31 October 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice fields are clearly stated in the source document without ambiguity.\"\n}",
+          "prompt_tokens": 284,
+          "completion_tokens": 290,
+          "latency_s": 1.6519,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the source document without ambiguity.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

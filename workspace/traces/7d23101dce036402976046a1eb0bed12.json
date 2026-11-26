@@ -1,0 +1,468 @@
+{
+  "trace_id": "7d23101dce036402976046a1eb0bed12",
+  "root_span_id": "4c705ad1640277f3",
+  "doc_id": "d47_similar_names",
+  "started_at": "2026-11-10T14:24:27.445334+00:00",
+  "ended_at": "2026-11-10T14:24:48.360024+00:00",
+  "duration_s": 20.915,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d47_similar_names",
+    "entities": [
+      {
+        "text": "Anna Kowalski",
+        "type": "person",
+        "context": "Board Update, prepared by Anna Kowalski (CFO)."
+      },
+      {
+        "text": "Anne Kowalsky",
+        "type": "person",
+        "context": "Reviewed by Anne Kowalsky (Audit)"
+      },
+      {
+        "text": "Hanna Kowalska",
+        "type": "person",
+        "context": "and Hanna Kowalska (Legal)."
+      },
+      {
+        "text": "31 Dec 2023",
+        "type": "date",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "8 Feb 2024",
+        "type": "date",
+        "context": "the audit finished 8 Feb 2024"
+      },
+      {
+        "text": "18 Feb 2024",
+        "type": "date",
+        "context": "the board met 18 Feb 2024."
+      },
+      {
+        "text": "$32.2M",
+        "type": "amount",
+        "context": "Revenue was $32.2M"
+      },
+      {
+        "text": "$28.8M",
+        "type": "amount",
+        "context": "up from $28.8M."
+      },
+      {
+        "text": "FY2023",
+        "type": "key_term",
+        "context": "FY2023 closed on 31 Dec 2023"
+      },
+      {
+        "text": "Revenue",
+        "type": "key_term",
+        "context": "Revenue was $32.2M"
+      },
+      {
+        "text": "Audit",
+        "type": "key_term",
+        "context": "Audit found no material issues."
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "FY2023 Board Update and Financial Summary",
+      "summary": "The FY2023 board update prepared by CFO Anna Kowalski details that the fiscal year closed on December 31, 2023, with the audit completed on February 8, 2024, and the board meeting held on February 18, 2024. Revenue increased to $32.2M from $28.8M the previous year, and the audit concluded with no material issues.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To provide the board with the FY2023 financial update and audit results."
+        },
+        {
+          "name": "main_findings",
+          "value": "Revenue increased to $32.2M compared to $28.8M, and the audit found no material issues."
+        },
+        {
+          "name": "key_metrics",
+          "value": "FY2023 Revenue: $32.2M; Previous Revenue: $28.8M"
+        },
+        {
+          "name": "conclusions",
+          "value": "The financial year closed successfully with a clean audit report."
+        },
+        {
+          "name": "recommendations",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is concise and all required report elements such as purpose, main findings, metrics, and conclusions are directly available."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "similar_names",
+    "failure_mode": "similar_names",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Anna Kowalski"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Anne Kowalsky"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Hanna Kowalska"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "0a8d22d584400f9a",
+      "trace_id": "7d23101dce036402976046a1eb0bed12",
+      "parent_span_id": "4c705ad1640277f3",
+      "name": "intake",
+      "started_at": "2026-11-10T14:24:27.445422+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d47_similar_names",
+        "raw_text": "Board Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues."
+      },
+      "output": {
+        "doc_id": "d47_similar_names",
+        "text": "Board Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.",
+        "word_count": 45,
+        "char_count": 264
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d6f82bc251daba98",
+      "trace_id": "7d23101dce036402976046a1eb0bed12",
+      "parent_span_id": "4c705ad1640277f3",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:24:27.445615+00:00",
+      "latency_s": 12.7978,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d47_similar_names",
+          "text": "Board Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 264
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Anna Kowalski",
+            "type": "person",
+            "context": "Board Update, prepared by Anna Kowalski (CFO)."
+          },
+          {
+            "text": "Anne Kowalsky",
+            "type": "person",
+            "context": "Reviewed by Anne Kowalsky (Audit)"
+          },
+          {
+            "text": "Hanna Kowalska",
+            "type": "person",
+            "context": "and Hanna Kowalska (Legal)."
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "8 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 8 Feb 2024"
+          },
+          {
+            "text": "18 Feb 2024",
+            "type": "date",
+            "context": "the board met 18 Feb 2024."
+          },
+          {
+            "text": "$32.2M",
+            "type": "amount",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "$28.8M",
+            "type": "amount",
+            "context": "up from $28.8M."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including people, dates, amounts, and key terms were clearly identified and extracted with verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Anna Kowalski\",\n      \"type\": \"person\",\n      \"context\": \"Board Update, prepared by Anna Kowalski (CFO).\"\n    },\n    {\n      \"text\": \"Anne Kowalsky\",\n      \"type\": \"person\",\n      \"context\": \"Reviewed by Anne Kowalsky (Audit)\"\n    },\n    {\n      \"text\": \"Hanna Kowalska\",\n      \"type\": \"person\",\n      \"context\": \"and Hanna Kowalska (Legal).\"\n    },\n    {\n      \"text\": \"31 Dec 2023\",\n      \"type\": \"date\",\n      \"context\": \"FY2023 closed on 31 Dec 2023\"\n    },\n    {\n      \"text\": \"8 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"the audit finished 8 Feb 2024\"\n    },\n    {\n      \"text\": \"18 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"the board met 18 Feb 2024.\"\n    },\n    {\n      \"text\": \"$32.2M\",\n      \"type\": \"amount\",\n      \"context\": \"Revenue was $32.2M\"\n    },\n    {\n      \"text\": \"$28.8M\",\n      \"type\": \"amount\",\n      \"context\": \"up from $28.8M.\"\n    },\n    {\n      \"text\": \"FY2023\",\n      \"type\": \"key_term\",\n      \"context\": \"FY2023 closed on 31 Dec 2023\"\n    },\n    {\n      \"text\": \"Revenue\",\n      \"type\": \"key_term\",\n      \"context\": \"Revenue was $32.2M\"\n    },\n    {\n      \"text\": \"Audit\",\n      \"type\": \"key_term\",\n      \"context\": \"Audit found no material issues.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including people, dates, amounts, and key terms were clearly identified and extracted with verbatim contexts.\"\n}",
+          "prompt_tokens": 171,
+          "completion_tokens": 526,
+          "latency_s": 7.8084,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including people, dates, amounts, and key terms were clearly identified and extracted with verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a5fa45f39ffe9971",
+      "trace_id": "7d23101dce036402976046a1eb0bed12",
+      "parent_span_id": "4c705ad1640277f3",
+      "name": "classification",
+      "started_at": "2026-11-10T14:24:40.243528+00:00",
+      "latency_s": 3.6368,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d47_similar_names",
+          "text": "Board Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 264
+        },
+        "entities": [
+          {
+            "text": "Anna Kowalski",
+            "type": "person",
+            "context": "Board Update, prepared by Anna Kowalski (CFO)."
+          },
+          {
+            "text": "Anne Kowalsky",
+            "type": "person",
+            "context": "Reviewed by Anne Kowalsky (Audit)"
+          },
+          {
+            "text": "Hanna Kowalska",
+            "type": "person",
+            "context": "and Hanna Kowalska (Legal)."
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "8 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 8 Feb 2024"
+          },
+          {
+            "text": "18 Feb 2024",
+            "type": "date",
+            "context": "the board met 18 Feb 2024."
+          },
+          {
+            "text": "$32.2M",
+            "type": "amount",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "$28.8M",
+            "type": "amount",
+            "context": "up from $28.8M."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is a Board Update summarizing financial performance, audit results, and key dates for a fiscal year, which fits the definition of a corporate report.",
+        "confidence": 5,
+        "confidence_reason": "The title 'Board Update' and structured presentation of financial metrics and audit findings clearly indicate a formal business report."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Anna Kowalski\n- [person] Anne Kowalsky\n- [person] Hanna Kowalska\n- [date] 31 Dec 2023\n- [date] 8 Feb 2024\n- [date] 18 Feb 2024\n- [amount] $32.2M\n- [amount] $28.8M\n- [key_term] FY2023\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is a Board Update summarizing financial performance, audit results, and key dates for a fiscal year, which fits the definition of a corporate report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title 'Board Update' and structured presentation of financial metrics and audit findings clearly indicate a formal business report.\"\n}",
+          "prompt_tokens": 285,
+          "completion_tokens": 102,
+          "latency_s": 3.6365,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title 'Board Update' and structured presentation of financial metrics and audit findings clearly indicate a formal business report.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0c9e033b3c4fcf6f",
+      "trace_id": "7d23101dce036402976046a1eb0bed12",
+      "parent_span_id": "4c705ad1640277f3",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:24:43.880414+00:00",
+      "latency_s": 4.4795,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d47_similar_names",
+          "text": "Board Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 264
+        },
+        "entities": [
+          {
+            "text": "Anna Kowalski",
+            "type": "person",
+            "context": "Board Update, prepared by Anna Kowalski (CFO)."
+          },
+          {
+            "text": "Anne Kowalsky",
+            "type": "person",
+            "context": "Reviewed by Anne Kowalsky (Audit)"
+          },
+          {
+            "text": "Hanna Kowalska",
+            "type": "person",
+            "context": "and Hanna Kowalska (Legal)."
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "8 Feb 2024",
+            "type": "date",
+            "context": "the audit finished 8 Feb 2024"
+          },
+          {
+            "text": "18 Feb 2024",
+            "type": "date",
+            "context": "the board met 18 Feb 2024."
+          },
+          {
+            "text": "$32.2M",
+            "type": "amount",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "$28.8M",
+            "type": "amount",
+            "context": "up from $28.8M."
+          },
+          {
+            "text": "FY2023",
+            "type": "key_term",
+            "context": "FY2023 closed on 31 Dec 2023"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $32.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues."
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "FY2023 Board Update and Financial Summary",
+        "summary": "The FY2023 board update prepared by CFO Anna Kowalski details that the fiscal year closed on December 31, 2023, with the audit completed on February 8, 2024, and the board meeting held on February 18, 2024. Revenue increased to $32.2M from $28.8M the previous year, and the audit concluded with no material issues.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To provide the board with the FY2023 financial update and audit results."
+          },
+          {
+            "name": "main_findings",
+            "value": "Revenue increased to $32.2M compared to $28.8M, and the audit found no material issues."
+          },
+          {
+            "name": "key_metrics",
+            "value": "FY2023 Revenue: $32.2M; Previous Revenue: $28.8M"
+          },
+          {
+            "name": "conclusions",
+            "value": "The financial year closed successfully with a clean audit report."
+          },
+          {
+            "name": "recommendations",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is concise and all required report elements such as purpose, main findings, metrics, and conclusions are directly available."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by Anna Kowalski (CFO). Reviewed by Anne Kowalsky (Audit) and Hanna Kowalska (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 8 Feb 2024; the board met 18 Feb 2024.\nRevenue was $32.2M, up from $28.8M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] Anna Kowalski\n- [person] Anne Kowalsky\n- [person] Hanna Kowalska\n- [date] 31 Dec 2023\n- [date] 8 Feb 2024\n- [date] 18 Feb 2024\n- [amount] $32.2M\n- [amount] $28.8M\n- [key_term] FY2023\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"title\": \"FY2023 Board Update and Financial Summary\",\n  \"summary\": \"The FY2023 board update prepared by CFO Anna Kowalski details that the fiscal year closed on December 31, 2023, with the audit completed on February 8, 2024, and the board meeting held on February 18, 2024. Revenue increased to $32.2M from $28.8M the previous year, and the audit concluded with no material issues.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To provide the board with the FY2023 financial update and audit results.\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Revenue increased to $32.2M compared to $28.8M, and the audit found no material issues.\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"FY2023 Revenue: $32.2M; Previous Revenue: $28.8M\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"The financial year closed successfully with a clean audit report.\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is concise and all required report elements such as purpose, main findings, metrics, and conclusions are directly available.\"\n}",
+          "prompt_tokens": 304,
+          "completion_tokens": 357,
+          "latency_s": 2.1159,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is concise and all required report elements such as purpose, main findings, metrics, and conclusions are directly available.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

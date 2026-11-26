@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+*.db
+.ipynb_checkpoints/
+.DS_Store
+workspace/judge_cooldowns.json
+workspace/eval/regression_progress.json

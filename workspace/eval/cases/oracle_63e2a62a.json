@@ -1,0 +1,59 @@
+{
+  "case_id": "oracle_63e2a62a",
+  "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+  "doc_id": "d14_ocr_noise",
+  "created_at": "2026-11-22T17:43:05.337129+00:00",
+  "input_text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd.   To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 7891 from Copperfield Ltd to Redwood Partners",
+    "summary": "Invoice #7891 issued by C0pperfie1d Ltd. to Redw0od Partners on 13 September 2024 for 38 Laptop stands, totaling $2,090.00 USD with a 30-day payment term.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "C0pperfie1d Ltd."
+      },
+      {
+        "name": "customer",
+        "value": "Redw0od Partners"
+      },
+      {
+        "name": "invoice number",
+        "value": "7891"
+      },
+      {
+        "name": "line items",
+        "value": "38x Laptop stands @ $55.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$2,090.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "13 October 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-10-13",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

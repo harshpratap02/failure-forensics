@@ -1,0 +1,417 @@
+{
+  "trace_id": "d1f84151e38faf1bab15fc807f349022",
+  "root_span_id": "6cf47ef0a14ce253",
+  "doc_id": "doc_005_clean_report",
+  "started_at": "2026-11-05T15:22:19.052392+00:00",
+  "ended_at": "2026-11-05T15:22:37.045407+00:00",
+  "duration_s": 17.993,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "doc_005_clean_report",
+    "entities": [
+      {
+        "text": "Priya Nair",
+        "type": "person",
+        "context": "Prepared by: Priya Nair, Support Operations"
+      },
+      {
+        "text": "Support Operations",
+        "type": "organization",
+        "context": "Prepared by: Priya Nair, Support Operations"
+      },
+      {
+        "text": "Q2 2024",
+        "type": "date",
+        "context": "Q2 2024 Customer Support Report"
+      },
+      {
+        "text": "Q4",
+        "type": "date",
+        "context": "hire 4 additional agents before Q4 peak"
+      },
+      {
+        "text": "14%",
+        "type": "key_term",
+        "context": "Ticket volume rose 14% to 18,200"
+      },
+      {
+        "text": "18,200",
+        "type": "key_term",
+        "context": "Ticket volume rose 14% to 18,200"
+      },
+      {
+        "text": "5.1h",
+        "type": "key_term",
+        "context": "Median first response time fell from 5.1h to 3.8h"
+      },
+      {
+        "text": "3.8h",
+        "type": "key_term",
+        "context": "Median first response time fell from 5.1h to 3.8h"
+      },
+      {
+        "text": "91%",
+        "type": "key_term",
+        "context": "CSAT held steady at 91%"
+      },
+      {
+        "text": "4 additional agents",
+        "type": "key_term",
+        "context": "hire 4 additional agents before Q4 peak"
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "Q2 2024 Customer Support Report",
+      "summary": "The Q2 2024 Customer Support Report, prepared by Priya Nair from Support Operations, highlights an increase in ticket volume to 18,200 and an improvement in the median first response time to 3.8 hours. Customer satisfaction (CSAT) remained steady at 91%, and the report recommends hiring four additional agents ahead of the Q4 peak.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To evaluate Q2 2024 customer support performance and operational metrics."
+        },
+        {
+          "name": "main_findings",
+          "value": "Ticket volume rose by 14% to 18,200 and median first response time improved from 5.1h to 3.8h while CSAT remained steady at 91%."
+        },
+        {
+          "name": "key_metrics",
+          "value": "Ticket volume: 18,200 (up 14%); Median first response time: 3.8h (improved from 5.1h); CSAT: 91%"
+        },
+        {
+          "name": "conclusions",
+          "value": "Support demand is growing, requiring proactive staffing adjustments to maintain performance."
+        },
+        {
+          "name": "recommendations",
+          "value": "Hire 4 additional agents before the Q4 peak."
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, direct data for all requested report fields without ambiguity."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "report",
+    "failure_mode": "none"
+  },
+  "spans": [
+    {
+      "span_id": "b7a09541a150ecf7",
+      "trace_id": "d1f84151e38faf1bab15fc807f349022",
+      "parent_span_id": "6cf47ef0a14ce253",
+      "name": "intake",
+      "started_at": "2026-11-05T15:22:19.052534+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_005_clean_report",
+        "raw_text": "Q2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak."
+      },
+      "output": {
+        "doc_id": "doc_005_clean_report",
+        "text": "Q2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.",
+        "word_count": 39,
+        "char_count": 242
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "a1ca421aa40403f9",
+      "trace_id": "d1f84151e38faf1bab15fc807f349022",
+      "parent_span_id": "6cf47ef0a14ce253",
+      "name": "extraction",
+      "started_at": "2026-11-05T15:22:19.052721+00:00",
+      "latency_s": 6.1676,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_005_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.",
+          "word_count": 39,
+          "char_count": 242
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "hire 4 additional agents before Q4 peak"
+          },
+          {
+            "text": "14%",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "18,200",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "5.1h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "3.8h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "91%",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%"
+          },
+          {
+            "text": "4 additional agents",
+            "type": "key_term",
+            "context": "hire 4 additional agents before Q4 peak"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short and straightforward, and all requested entities are clearly visible and extracted accurately."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.",
+          "raw_response": "{\"entities\":[{\"text\":\"Priya Nair\",\"type\":\"person\",\"context\":\"Prepared by: Priya Nair, Support Operations\"},{\"text\":\"Support Operations\",\"type\":\"organization\",\"context\":\"Prepared by: Priya Nair, Support Operations\"},{\"text\":\"Q2 2024\",\"type\":\"date\",\"context\":\"Q2 2024 Customer Support Report\"},{\"text\":\"Q4\",\"type\":\"date\",\"context\":\"hire 4 additional agents before Q4 peak\"},{\"text\":\"14%\",\"type\":\"key_term\",\"context\":\"Ticket volume rose 14% to 18,200\"},{\"text\":\"18,200\",\"type\":\"key_term\",\"context\":\"Ticket volume rose 14% to 18,200\"},{\"text\":\"5.1h\",\"type\":\"key_term\",\"context\":\"Median first response time fell from 5.1h to 3.8h\"},{\"text\":\"3.8h\",\"type\":\"key_term\",\"context\":\"Median first response time fell from 5.1h to 3.8h\"},{\"text\":\"91%\",\"type\":\"key_term\",\"context\":\"CSAT held steady at 91%\"},{\"text\":\"4 additional agents\",\"type\":\"key_term\",\"context\":\"hire 4 additional agents before Q4 peak\"}],\"confidence\":5,\"confidence_reason\":\"The document is short and straightforward, and all requested entities are clearly visible and extracted accurately.\"}",
+          "prompt_tokens": 150,
+          "completion_tokens": 295,
+          "latency_s": 1.7243,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and straightforward, and all requested entities are clearly visible and extracted accurately.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "57851499c9b03f52",
+      "trace_id": "d1f84151e38faf1bab15fc807f349022",
+      "parent_span_id": "6cf47ef0a14ce253",
+      "name": "classification",
+      "started_at": "2026-11-05T15:22:25.220377+00:00",
+      "latency_s": 5.8961,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_005_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.",
+          "word_count": 39,
+          "char_count": 242
+        },
+        "entities": [
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "hire 4 additional agents before Q4 peak"
+          },
+          {
+            "text": "14%",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "18,200",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "5.1h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "3.8h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "91%",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%"
+          },
+          {
+            "text": "4 additional agents",
+            "type": "key_term",
+            "context": "hire 4 additional agents before Q4 peak"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document provides a quarterly review of customer support metrics, performance numbers, and strategic recommendations, which fits the definition of a report.",
+        "confidence": 5,
+        "confidence_reason": "The title clearly states 'Q2 2024 Customer Support Report' and the content summarizes performance metrics and recommendations."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Priya Nair\n- [organization] Support Operations\n- [date] Q2 2024\n- [date] Q4\n- [key_term] 14%\n- [key_term] 18,200\n- [key_term] 5.1h\n- [key_term] 3.8h\n- [key_term] 91%\n- [key_term] 4 additional agents",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document provides a quarterly review of customer support metrics, performance numbers, and strategic recommendations, which fits the definition of a report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The title clearly states 'Q2 2024 Customer Support Report' and the content summarizes performance metrics and recommendations.\"\n}",
+          "prompt_tokens": 251,
+          "completion_tokens": 100,
+          "latency_s": 1.6205,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The title clearly states 'Q2 2024 Customer Support Report' and the content summarizes performance metrics and recommendations.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7bc25612f4f1ae3e",
+      "trace_id": "d1f84151e38faf1bab15fc807f349022",
+      "parent_span_id": "6cf47ef0a14ce253",
+      "name": "summarization",
+      "started_at": "2026-11-05T15:22:31.116538+00:00",
+      "latency_s": 5.9287,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_005_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.",
+          "word_count": 39,
+          "char_count": 242
+        },
+        "entities": [
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Priya Nair, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "hire 4 additional agents before Q4 peak"
+          },
+          {
+            "text": "14%",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "18,200",
+            "type": "key_term",
+            "context": "Ticket volume rose 14% to 18,200"
+          },
+          {
+            "text": "5.1h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "3.8h",
+            "type": "key_term",
+            "context": "Median first response time fell from 5.1h to 3.8h"
+          },
+          {
+            "text": "91%",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%"
+          },
+          {
+            "text": "4 additional agents",
+            "type": "key_term",
+            "context": "hire 4 additional agents before Q4 peak"
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "Q2 2024 Customer Support Report",
+        "summary": "The Q2 2024 Customer Support Report, prepared by Priya Nair from Support Operations, highlights an increase in ticket volume to 18,200 and an improvement in the median first response time to 3.8 hours. Customer satisfaction (CSAT) remained steady at 91%, and the report recommends hiring four additional agents ahead of the Q4 peak.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To evaluate Q2 2024 customer support performance and operational metrics."
+          },
+          {
+            "name": "main_findings",
+            "value": "Ticket volume rose by 14% to 18,200 and median first response time improved from 5.1h to 3.8h while CSAT remained steady at 91%."
+          },
+          {
+            "name": "key_metrics",
+            "value": "Ticket volume: 18,200 (up 14%); Median first response time: 3.8h (improved from 5.1h); CSAT: 91%"
+          },
+          {
+            "name": "conclusions",
+            "value": "Support demand is growing, requiring proactive staffing adjustments to maintain performance."
+          },
+          {
+            "name": "recommendations",
+            "value": "Hire 4 additional agents before the Q4 peak."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document provides clear, direct data for all requested report fields without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Priya Nair, Support Operations\nTicket volume rose 14% to 18,200. Median first response time fell from 5.1h to 3.8h.\nCSAT held steady at 91%. Recommendation: hire 4 additional agents before Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Priya Nair\n- [organization] Support Operations\n- [date] Q2 2024\n- [date] Q4\n- [key_term] 14%\n- [key_term] 18,200\n- [key_term] 5.1h\n- [key_term] 3.8h\n- [key_term] 91%\n- [key_term] 4 additional agents",
+          "raw_response": "{\n  \"title\": \"Q2 2024 Customer Support Report\",\n  \"summary\": \"The Q2 2024 Customer Support Report, prepared by Priya Nair from Support Operations, highlights an increase in ticket volume to 18,200 and an improvement in the median first response time to 3.8 hours. Customer satisfaction (CSAT) remained steady at 91%, and the report recommends hiring four additional agents ahead of the Q4 peak.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To evaluate Q2 2024 customer support performance and operational metrics.\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Ticket volume rose by 14% to 18,200 and median first response time improved from 5.1h to 3.8h while CSAT remained steady at 91%.\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"Ticket volume: 18,200 (up 14%); Median first response time: 3.8h (improved from 5.1h); CSAT: 91%\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"Support demand is growing, requiring proactive staffing adjustments to maintain performance.\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"Hire 4 additional agents before the Q4 peak.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document provides clear, direct data for all requested report fields without ambiguity.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 379,
+          "latency_s": 1.5493,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document provides clear, direct data for all requested report fields without ambiguity.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

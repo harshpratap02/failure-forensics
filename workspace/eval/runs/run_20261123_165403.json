@@ -1,0 +1,76 @@
+{
+  "run_id": "run_20261123_165403",
+  "label": "v1 x3",
+  "started_at": "2026-11-23T16:54:03.501847+00:00",
+  "pipeline_version": "v1",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 3,
+  "complete": false,
+  "stopped_reason": "InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]",
+  "cases_planned": 19,
+  "summary": {
+    "cases": 3,
+    "resolved": 0,
+    "still_failing": 2,
+    "flaky": 1,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 0.0
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "flaky",
+      "runs": [
+        "pass",
+        "pass",
+        "fail"
+      ],
+      "detail": "all corrected fields match | 'due date' is '12 July 2024', expected 'within 30 days'",
+      "trace_ids": [
+        "b64262c5a71f8e4847f378e65160cc18",
+        "645e7dc670f408bc8e6758f668cecaaf",
+        "46299a3b70b1463a052597db02deb9e2"
+      ]
+    },
+    {
+      "case_id": "case_b2771413",
+      "doc_id": "doc_004_ambiguous_letter_contract",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "classified as contract, accepted ['correspondence']",
+      "trace_ids": [
+        "003a294b06372003f8b7b8c457729b56",
+        "3202988bdcf3e7345a23b2d893fa8404",
+        "d8d7a16f458a72b1a88ddcda11052846"
+      ]
+    },
+    {
+      "case_id": "oracle_1aeb9663",
+      "doc_id": "d06_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-09",
+      "trace_ids": [
+        "541921595733763b210e85e2efbe22de",
+        "59c7671b4715c2fc0a4b4045a848854f",
+        "72c85c6c9979b41a406d79c2f0d62aaa"
+      ]
+    }
+  ]
+}

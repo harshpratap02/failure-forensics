@@ -1,0 +1,395 @@
+{
+  "trace_id": "3eec76e5c603360fdf91b6fb65d9f1c3",
+  "root_span_id": "44eb4f6f4482b8ec",
+  "doc_id": "d17_ocr_noise",
+  "started_at": "2026-11-10T14:13:39.296613+00:00",
+  "ended_at": "2026-11-10T14:13:55.603995+00:00",
+  "duration_s": 16.307,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d17_ocr_noise",
+    "entities": [
+      {
+        "text": "Copperfie1d Ltd.",
+        "type": "organization",
+        "context": "Fr0m: Copperfie1d Ltd."
+      },
+      {
+        "text": "Redw0od Partners",
+        "type": "organization",
+        "context": "To: Redw0od Partners"
+      },
+      {
+        "text": "7 0ct0ber 2024",
+        "type": "date",
+        "context": "Date: 7 0ct0ber 2024"
+      },
+      {
+        "text": "$42.00",
+        "type": "amount",
+        "context": "@ $42.00 = $588.00"
+      },
+      {
+        "text": "$588.00",
+        "type": "amount",
+        "context": "@ $42.00 = $588.00"
+      },
+      {
+        "text": "$588.00 USD",
+        "type": "amount",
+        "context": "Tota1: $588.00 USD"
+      },
+      {
+        "text": "Printer cartridges",
+        "type": "key_term",
+        "context": "14x Printer cartridges @ $42.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 9989 from Copperfield Ltd.",
+      "summary": "This document is an invoice issued by Copperfield Ltd. to Redwood Partners for 14 printer cartridges at a total cost of $588.00 USD, with payment due in 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Copperfield Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Redwood Partners"
+        },
+        {
+          "name": "invoice number",
+          "value": "9989"
+        },
+        {
+          "name": "invoice date",
+          "value": "7 October 2024"
+        },
+        {
+          "name": "line items",
+          "value": "14x Printer cartridges @ $42.00 = $588.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$588.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All critical invoice details such as vendor, customer, line items, and total are clearly stated in the text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "ocr_noise",
+    "failure_mode": "ocr_noise",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "c3919cb9f97fcee7",
+      "trace_id": "3eec76e5c603360fdf91b6fb65d9f1c3",
+      "parent_span_id": "44eb4f6f4482b8ec",
+      "name": "intake",
+      "started_at": "2026-11-10T14:13:39.296703+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d17_ocr_noise",
+        "raw_text": "1NVOICE #9989\nFr0m: Copperfie1d Ltd.   To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days."
+      },
+      "output": {
+        "doc_id": "d17_ocr_noise",
+        "text": "1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.",
+        "word_count": 29,
+        "char_count": 181
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "67ceb56c6a53f763",
+      "trace_id": "3eec76e5c603360fdf91b6fb65d9f1c3",
+      "parent_span_id": "44eb4f6f4482b8ec",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:13:39.296857+00:00",
+      "latency_s": 1.8368,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d17_ocr_noise",
+          "text": "1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 181
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Copperfie1d Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfie1d Ltd."
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "To: Redw0od Partners"
+          },
+          {
+            "text": "7 0ct0ber 2024",
+            "type": "date",
+            "context": "Date: 7 0ct0ber 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00 USD",
+            "type": "amount",
+            "context": "Tota1: $588.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "14x Printer cartridges @ $42.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\n1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Copperfie1d Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Fr0m: Copperfie1d Ltd.\"\n    },\n    {\n      \"text\": \"Redw0od Partners\",\n      \"type\": \"organization\",\n      \"context\": \"To: Redw0od Partners\"\n    },\n    {\n      \"text\": \"7 0ct0ber 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 7 0ct0ber 2024\"\n    },\n    {\n      \"text\": \"$42.00\",\n      \"type\": \"amount\",\n      \"context\": \"@ $42.00 = $588.00\"\n    },\n    {\n      \"text\": \"$588.00\",\n      \"type\": \"amount\",\n      \"context\": \"@ $42.00 = $588.00\"\n    },\n    {\n      \"text\": \"$588.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Tota1: $588.00 USD\"\n    },\n    {\n      \"text\": \"Printer cartridges\",\n      \"type\": \"key_term\",\n      \"context\": \"14x Printer cartridges @ $42.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 165,
+          "completion_tokens": 371,
+          "latency_s": 1.8365,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f0672ef6839648d1",
+      "trace_id": "3eec76e5c603360fdf91b6fb65d9f1c3",
+      "parent_span_id": "44eb4f6f4482b8ec",
+      "name": "classification",
+      "started_at": "2026-11-10T14:13:41.133768+00:00",
+      "latency_s": 8.1492,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d17_ocr_noise",
+          "text": "1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Copperfie1d Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfie1d Ltd."
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "To: Redw0od Partners"
+          },
+          {
+            "text": "7 0ct0ber 2024",
+            "type": "date",
+            "context": "Date: 7 0ct0ber 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00 USD",
+            "type": "amount",
+            "context": "Tota1: $588.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "14x Printer cartridges @ $42.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document explicitly states '1NVOICE #9989', lists line items with quantities and prices, a total amount due, and payment terms, which are all definitive characteristics of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document contains standard invoice identifiers and financial details with no ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\n1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfie1d Ltd.\n- [organization] Redw0od Partners\n- [date] 7 0ct0ber 2024\n- [amount] $42.00\n- [amount] $588.00\n- [amount] $588.00 USD\n- [key_term] Printer cartridges",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document explicitly states '1NVOICE #9989', lists line items with quantities and prices, a total amount due, and payment terms, which are all definitive characteristics of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains standard invoice identifiers and financial details with no ambiguity.\"\n}",
+          "prompt_tokens": 245,
+          "completion_tokens": 103,
+          "latency_s": 3.9858,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains standard invoice identifiers and financial details with no ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "8145391c2eb0ff3a",
+      "trace_id": "3eec76e5c603360fdf91b6fb65d9f1c3",
+      "parent_span_id": "44eb4f6f4482b8ec",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:13:49.283042+00:00",
+      "latency_s": 6.3209,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d17_ocr_noise",
+          "text": "1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Copperfie1d Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfie1d Ltd."
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "To: Redw0od Partners"
+          },
+          {
+            "text": "7 0ct0ber 2024",
+            "type": "date",
+            "context": "Date: 7 0ct0ber 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00",
+            "type": "amount",
+            "context": "@ $42.00 = $588.00"
+          },
+          {
+            "text": "$588.00 USD",
+            "type": "amount",
+            "context": "Tota1: $588.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "14x Printer cartridges @ $42.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 9989 from Copperfield Ltd.",
+        "summary": "This document is an invoice issued by Copperfield Ltd. to Redwood Partners for 14 printer cartridges at a total cost of $588.00 USD, with payment due in 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Copperfield Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Redwood Partners"
+          },
+          {
+            "name": "invoice number",
+            "value": "9989"
+          },
+          {
+            "name": "invoice date",
+            "value": "7 October 2024"
+          },
+          {
+            "name": "line items",
+            "value": "14x Printer cartridges @ $42.00 = $588.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$588.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All critical invoice details such as vendor, customer, line items, and total are clearly stated in the text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\n1NVOICE #9989\nFr0m: Copperfie1d Ltd. To: Redw0od Partners\nDate: 7 0ct0ber 2024\nItems: 14x Printer cartridges @ $42.00 = $588.00\nTota1: $588.00 USD\nPlease remit t0tal within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfie1d Ltd.\n- [organization] Redw0od Partners\n- [date] 7 0ct0ber 2024\n- [amount] $42.00\n- [amount] $588.00\n- [amount] $588.00 USD\n- [key_term] Printer cartridges",
+          "raw_response": "{\n  \"title\": \"Invoice 9989 from Copperfield Ltd.\",\n  \"summary\": \"This document is an invoice issued by Copperfield Ltd. to Redwood Partners for 14 printer cartridges at a total cost of $588.00 USD, with payment due in 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Copperfield Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Redwood Partners\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"9989\"\n    },\n    {\n      \"name\": \"invoice date\",\n      \"value\": \"7 October 2024\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"14x Printer cartridges @ $42.00 = $588.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$588.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All critical invoice details such as vendor, customer, line items, and total are clearly stated in the text.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 318,
+          "latency_s": 4.3066,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All critical invoice details such as vendor, customer, line items, and total are clearly stated in the text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

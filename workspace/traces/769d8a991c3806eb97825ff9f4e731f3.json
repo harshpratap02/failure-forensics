@@ -1,0 +1,363 @@
+{
+  "trace_id": "769d8a991c3806eb97825ff9f4e731f3",
+  "root_span_id": "0b3ecfd5fbd72edf",
+  "doc_id": "x05_email_binding",
+  "started_at": "2026-11-22T14:49:24.246627+00:00",
+  "ended_at": "2026-11-22T14:49:44.802074+00:00",
+  "duration_s": 20.555,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "x05_email_binding",
+    "entities": [
+      {
+        "text": "Hannah",
+        "type": "person",
+        "context": "Hi Hannah,"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "Confirming that Northwind Analytics will deliver"
+      },
+      {
+        "text": "30 June 2025",
+        "type": "date",
+        "context": "through 30 June 2025 for"
+      },
+      {
+        "text": "$4,500",
+        "type": "amount",
+        "context": "for $4,500 a month."
+      },
+      {
+        "text": "Victor Alvarez",
+        "type": "person",
+        "context": "Best,\nVictor Alvarez"
+      },
+      {
+        "text": "marketing analytics",
+        "type": "key_term",
+        "context": "deliver weekly marketing analytics through"
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Confirmation of Engagement - Northwind Analytics",
+      "summary": "Victor Alvarez writes to Hannah to confirm that Northwind Analytics will provide weekly marketing analytics until 30 June 2025 at a rate of $4,500 per month, requesting a reply of \"agreed\" to form a binding agreement.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Victor Alvarez"
+        },
+        {
+          "name": "recipient",
+          "value": "Hannah"
+        },
+        {
+          "name": "purpose",
+          "value": "Confirm engagement terms for marketing analytics services"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Reply \"agreed\" to the email to make it binding"
+        },
+        {
+          "name": "deadlines",
+          "value": "30 June 2025 (service end date)"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "variants",
+    "family": "letter_alt",
+    "failure_mode": "letter_alt",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Victor Alvarez"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "f075b6c836f95232",
+      "trace_id": "769d8a991c3806eb97825ff9f4e731f3",
+      "parent_span_id": "0b3ecfd5fbd72edf",
+      "name": "intake",
+      "started_at": "2026-11-22T14:49:24.246704+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "x05_email_binding",
+        "raw_text": "Subject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez"
+      },
+      "output": {
+        "doc_id": "x05_email_binding",
+        "text": "Subject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez",
+        "word_count": 38,
+        "char_count": 246
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f85ab8ef8910a96f",
+      "trace_id": "769d8a991c3806eb97825ff9f4e731f3",
+      "parent_span_id": "0b3ecfd5fbd72edf",
+      "name": "extraction",
+      "started_at": "2026-11-22T14:49:24.246867+00:00",
+      "latency_s": 13.0316,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x05_email_binding",
+          "text": "Subject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez",
+          "word_count": 38,
+          "char_count": 246
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Hi Hannah,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Confirming that Northwind Analytics will deliver"
+          },
+          {
+            "text": "30 June 2025",
+            "type": "date",
+            "context": "through 30 June 2025 for"
+          },
+          {
+            "text": "$4,500",
+            "type": "amount",
+            "context": "for $4,500 a month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Best,\nVictor Alvarez"
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "deliver weekly marketing analytics through"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities (people, organization, date, amount, and key term) were clearly identified and extracted with verbatim context snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSubject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Hannah\",\n      \"type\": \"person\",\n      \"context\": \"Hi Hannah,\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"Confirming that Northwind Analytics will deliver\"\n    },\n    {\n      \"text\": \"30 June 2025\",\n      \"type\": \"date\",\n      \"context\": \"through 30 June 2025 for\"\n    },\n    {\n      \"text\": \"$4,500\",\n      \"type\": \"amount\",\n      \"context\": \"for $4,500 a month.\"\n    },\n    {\n      \"text\": \"Victor Alvarez\",\n      \"type\": \"person\",\n      \"context\": \"Best,\\nVictor Alvarez\"\n    },\n    {\n      \"text\": \"marketing analytics\",\n      \"type\": \"key_term\",\n      \"context\": \"deliver weekly marketing analytics through\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities (people, organization, date, amount, and key term) were clearly identified and extracted with verbatim context snippets.\"\n}",
+          "prompt_tokens": 137,
+          "completion_tokens": 285,
+          "latency_s": 9.0006,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities (people, organization, date, amount, and key term) were clearly identified and extracted with verbatim context snippets.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "255808c48df99d77",
+      "trace_id": "769d8a991c3806eb97825ff9f4e731f3",
+      "parent_span_id": "0b3ecfd5fbd72edf",
+      "name": "classification",
+      "started_at": "2026-11-22T14:49:37.278532+00:00",
+      "latency_s": 1.4168,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x05_email_binding",
+          "text": "Subject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez",
+          "word_count": 38,
+          "char_count": 246
+        },
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Hi Hannah,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Confirming that Northwind Analytics will deliver"
+          },
+          {
+            "text": "30 June 2025",
+            "type": "date",
+            "context": "through 30 June 2025 for"
+          },
+          {
+            "text": "$4,500",
+            "type": "amount",
+            "context": "for $4,500 a month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Best,\nVictor Alvarez"
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "deliver weekly marketing analytics through"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "contract",
+        "rationale": "The document is an email message confirming an engagement, which fits the definition of correspondence, though it also contains binding contract terms.",
+        "confidence": 5,
+        "confidence_reason": "The text format is explicitly an email with subject line, greeting, and sign-off, making correspondence the unambiguous primary type."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez\n\nEXTRACTED ENTITIES:\n- [person] Hannah\n- [organization] Northwind Analytics\n- [date] 30 June 2025\n- [amount] $4,500\n- [person] Victor Alvarez\n- [key_term] marketing analytics",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document is an email message confirming an engagement, which fits the definition of correspondence, though it also contains binding contract terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text format is explicitly an email with subject line, greeting, and sign-off, making correspondence the unambiguous primary type.\"\n}",
+          "prompt_tokens": 189,
+          "completion_tokens": 99,
+          "latency_s": 1.4166,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text format is explicitly an email with subject line, greeting, and sign-off, making correspondence the unambiguous primary type.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5913eda4bba183a4",
+      "trace_id": "769d8a991c3806eb97825ff9f4e731f3",
+      "parent_span_id": "0b3ecfd5fbd72edf",
+      "name": "summarization",
+      "started_at": "2026-11-22T14:49:38.695421+00:00",
+      "latency_s": 6.1066,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x05_email_binding",
+          "text": "Subject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez",
+          "word_count": 38,
+          "char_count": 246
+        },
+        "entities": [
+          {
+            "text": "Hannah",
+            "type": "person",
+            "context": "Hi Hannah,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Confirming that Northwind Analytics will deliver"
+          },
+          {
+            "text": "30 June 2025",
+            "type": "date",
+            "context": "through 30 June 2025 for"
+          },
+          {
+            "text": "$4,500",
+            "type": "amount",
+            "context": "for $4,500 a month."
+          },
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Best,\nVictor Alvarez"
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "deliver weekly marketing analytics through"
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Confirmation of Engagement - Northwind Analytics",
+        "summary": "Victor Alvarez writes to Hannah to confirm that Northwind Analytics will provide weekly marketing analytics until 30 June 2025 at a rate of $4,500 per month, requesting a reply of \"agreed\" to form a binding agreement.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Victor Alvarez"
+          },
+          {
+            "name": "recipient",
+            "value": "Hannah"
+          },
+          {
+            "name": "purpose",
+            "value": "Confirm engagement terms for marketing analytics services"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Reply \"agreed\" to the email to make it binding"
+          },
+          {
+            "name": "deadlines",
+            "value": "30 June 2025 (service end date)"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Confirmation of engagement\nHi Hannah,\nConfirming that Northwind Analytics will deliver weekly marketing analytics through 30 June 2025 for $4,500 a month. Reply \"agreed\" to this email and we will treat it as binding.\nBest,\nVictor Alvarez\n\nEXTRACTED ENTITIES:\n- [person] Hannah\n- [organization] Northwind Analytics\n- [date] 30 June 2025\n- [amount] $4,500\n- [person] Victor Alvarez\n- [key_term] marketing analytics",
+          "raw_response": "{\n  \"title\": \"Confirmation of Engagement - Northwind Analytics\",\n  \"summary\": \"Victor Alvarez writes to Hannah to confirm that Northwind Analytics will provide weekly marketing analytics until 30 June 2025 at a rate of $4,500 per month, requesting a reply of \\\"agreed\\\" to form a binding agreement.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Victor Alvarez\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Hannah\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Confirm engagement terms for marketing analytics services\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Reply \\\"agreed\\\" to the email to make it binding\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"30 June 2025 (service end date)\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short, clear, and contains all necessary key fields explicitly stated.\"\n}",
+          "prompt_tokens": 207,
+          "completion_tokens": 262,
+          "latency_s": 1.5232,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

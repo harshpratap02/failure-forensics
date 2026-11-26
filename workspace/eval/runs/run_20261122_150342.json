@@ -1,0 +1,94 @@
+{
+  "run_id": "run_20261122_150342",
+  "label": "v1 flaky check",
+  "started_at": "2026-11-22T15:03:42.773855+00:00",
+  "pipeline_version": "v1",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 3,
+  "complete": true,
+  "stopped_reason": null,
+  "cases_planned": 4,
+  "summary": {
+    "cases": 4,
+    "resolved": 0,
+    "still_failing": 3,
+    "flaky": 1,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 0.0
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "flaky",
+      "runs": [
+        "pass",
+        "pass",
+        "fail"
+      ],
+      "detail": "all corrected fields match | 'due date' is '12 July 2024', expected 'within 30 days'",
+      "trace_ids": [
+        "cbc033d9505e16f9d07972853bc9b205",
+        "3d5bcfeb5b811eccfc101e4ed4c663b1",
+        "bd82c75f4229acd91810e42848ed795b"
+      ]
+    },
+    {
+      "case_id": "oracle_1aeb9663",
+      "doc_id": "d06_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-09",
+      "trace_ids": [
+        "9bb091c579223cfdb5540165a41dad36",
+        "07e4df5e2027c7e25619331fcd1befff",
+        "b1e20ed6016a5a855df272a06b8082a6"
+      ]
+    },
+    {
+      "case_id": "oracle_7b08fad3",
+      "doc_id": "d29_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-11",
+      "trace_ids": [
+        "a241b6ef40b43e4159c623e436213117",
+        "078c48eab67254041338b6f4eb61cbf7",
+        "fa02b08912a557c984ff1dbcffb1208f"
+      ]
+    },
+    {
+      "case_id": "oracle_d30afc55",
+      "doc_id": "d49_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-06-25 | dates that are not in the document: 2024-06-24",
+      "trace_ids": [
+        "a8814c407dcdcff566fa4c63e7a80cb9",
+        "be45f6a04fcae1ce4a0ec7532a209b19",
+        "1f77b6fe8ccbb295233b91e3a12f891f"
+      ]
+    }
+  ]
+}

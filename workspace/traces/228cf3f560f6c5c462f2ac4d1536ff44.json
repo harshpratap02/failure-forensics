@@ -1,0 +1,317 @@
+{
+  "trace_id": "228cf3f560f6c5c462f2ac4d1536ff44",
+  "root_span_id": "bea4fa289a3bc094",
+  "doc_id": "d10_tiny_email",
+  "started_at": "2026-11-10T14:10:52.199175+00:00",
+  "ended_at": "2026-11-10T14:11:09.892731+00:00",
+  "duration_s": 17.693,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d10_tiny_email",
+    "entities": [
+      {
+        "text": "Ravi",
+        "type": "person",
+        "context": "Hi Ravi, can you send over"
+      },
+      {
+        "text": "Friday",
+        "type": "date",
+        "context": "slides before Friday?"
+      },
+      {
+        "text": "Lena",
+        "type": "person",
+        "context": "Thanks, Lena"
+      },
+      {
+        "text": "slides",
+        "type": "key_term",
+        "context": "send over the slides"
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Request for Presentation Slides",
+      "summary": "Lena requested Ravi to send the presentation slides by Friday.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Lena"
+        },
+        {
+          "name": "recipient",
+          "value": "Ravi"
+        },
+        {
+          "name": "purpose",
+          "value": "To request presentation slides"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send over the slides"
+        },
+        {
+          "name": "deadlines",
+          "value": "Friday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and all requested correspondence fields are clearly identifiable."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "tiny_email",
+    "failure_mode": "tiny_email",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Ravi"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "56476f67333aab1b",
+      "trace_id": "228cf3f560f6c5c462f2ac4d1536ff44",
+      "parent_span_id": "bea4fa289a3bc094",
+      "name": "intake",
+      "started_at": "2026-11-10T14:10:52.199279+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d10_tiny_email",
+        "raw_text": "Hi Ravi, can you send over the slides before Friday? Thanks, Lena"
+      },
+      "output": {
+        "doc_id": "d10_tiny_email",
+        "text": "Hi Ravi, can you send over the slides before Friday? Thanks, Lena",
+        "word_count": 12,
+        "char_count": 65
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "571329385758c58e",
+      "trace_id": "228cf3f560f6c5c462f2ac4d1536ff44",
+      "parent_span_id": "bea4fa289a3bc094",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:10:52.199514+00:00",
+      "latency_s": 10.5407,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d10_tiny_email",
+          "text": "Hi Ravi, can you send over the slides before Friday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 65
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Ravi",
+            "type": "person",
+            "context": "Hi Ravi, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "slides before Friday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities such as people, dates, and key terms were clearly identified and extracted with proper context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nHi Ravi, can you send over the slides before Friday? Thanks, Lena",
+          "raw_response": "{\"entities\":[{\"text\":\"Ravi\",\"type\":\"person\",\"context\":\"Hi Ravi, can you send over\"},{\"text\":\"Friday\",\"type\":\"date\",\"context\":\"slides before Friday?\"},{\"text\":\"Lena\",\"type\":\"person\",\"context\":\"Thanks, Lena\"},{\"text\":\"slides\",\"type\":\"key_term\",\"context\":\"send over the slides\"}],\"confidence\":5,\"confidence_reason\":\"All relevant entities such as people, dates, and key terms were clearly identified and extracted with proper context.\"}",
+          "prompt_tokens": 89,
+          "completion_tokens": 99,
+          "latency_s": 6.5133,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities such as people, dates, and key terms were clearly identified and extracted with proper context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "62ebe86667415c24",
+      "trace_id": "228cf3f560f6c5c462f2ac4d1536ff44",
+      "parent_span_id": "bea4fa289a3bc094",
+      "name": "classification",
+      "started_at": "2026-11-10T14:11:02.740323+00:00",
+      "latency_s": 1.0641,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d10_tiny_email",
+          "text": "Hi Ravi, can you send over the slides before Friday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 65
+        },
+        "entities": [
+          {
+            "text": "Ravi",
+            "type": "person",
+            "context": "Hi Ravi, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "slides before Friday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "other",
+        "rationale": "The document is a short, informal message between colleagues requesting slides, which is characteristic of email or chat correspondence.",
+        "confidence": 5,
+        "confidence_reason": "The text contains a direct greeting and sign-off typical of interpersonal communication."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Ravi, can you send over the slides before Friday? Thanks, Lena\n\nEXTRACTED ENTITIES:\n- [person] Ravi\n- [date] Friday\n- [person] Lena\n- [key_term] slides",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is a short, informal message between colleagues requesting slides, which is characteristic of email or chat correspondence.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains a direct greeting and sign-off typical of interpersonal communication.\"\n}",
+          "prompt_tokens": 112,
+          "completion_tokens": 86,
+          "latency_s": 1.0638,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains a direct greeting and sign-off typical of interpersonal communication.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "8d1de28bc00487b3",
+      "trace_id": "228cf3f560f6c5c462f2ac4d1536ff44",
+      "parent_span_id": "bea4fa289a3bc094",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:11:03.804521+00:00",
+      "latency_s": 6.0881,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d10_tiny_email",
+          "text": "Hi Ravi, can you send over the slides before Friday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 65
+        },
+        "entities": [
+          {
+            "text": "Ravi",
+            "type": "person",
+            "context": "Hi Ravi, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "slides before Friday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides"
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Request for Presentation Slides",
+        "summary": "Lena requested Ravi to send the presentation slides by Friday.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Lena"
+          },
+          {
+            "name": "recipient",
+            "value": "Ravi"
+          },
+          {
+            "name": "purpose",
+            "value": "To request presentation slides"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send over the slides"
+          },
+          {
+            "name": "deadlines",
+            "value": "Friday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and all requested correspondence fields are clearly identifiable."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Ravi, can you send over the slides before Friday? Thanks, Lena\n\nEXTRACTED ENTITIES:\n- [person] Ravi\n- [date] Friday\n- [person] Lena\n- [key_term] slides",
+          "raw_response": "{\n  \"title\": \"Request for Presentation Slides\",\n  \"summary\": \"Lena requested Ravi to send the presentation slides by Friday.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Lena\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Ravi\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To request presentation slides\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send over the slides\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Friday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and all requested correspondence fields are clearly identifiable.\"\n}",
+          "prompt_tokens": 130,
+          "completion_tokens": 192,
+          "latency_s": 1.1518,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and all requested correspondence fields are clearly identifiable.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

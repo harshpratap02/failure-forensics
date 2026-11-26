@@ -1,0 +1,94 @@
+{
+  "run_id": "run_20261122_151430",
+  "label": "v1 flaky check",
+  "started_at": "2026-11-22T15:14:30.387198+00:00",
+  "pipeline_version": "v1",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 3,
+  "complete": true,
+  "stopped_reason": null,
+  "cases_planned": 4,
+  "summary": {
+    "cases": 4,
+    "resolved": 1,
+    "still_failing": 2,
+    "flaky": 1,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 0.25
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass",
+        "pass",
+        "pass"
+      ],
+      "detail": "all corrected fields match",
+      "trace_ids": [
+        "8ecf1873d8751bad2dc45799c44d95c3",
+        "13a4132f0d73aadb25c3f39edf4d37ca",
+        "db12171d371daf7982eb258a767f6c16"
+      ]
+    },
+    {
+      "case_id": "oracle_1aeb9663",
+      "doc_id": "d06_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-09",
+      "trace_ids": [
+        "9a576ccc749056bb0b6aea156f6035af",
+        "c3584d649c379f368af9de6e54b904aa",
+        "3ad612fd5200eba1d88aaaad6019ab59"
+      ]
+    },
+    {
+      "case_id": "oracle_7b08fad3",
+      "doc_id": "d29_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "fail",
+      "runs": [
+        "fail",
+        "fail",
+        "fail"
+      ],
+      "detail": "dates that are not in the document: 2024-10-11",
+      "trace_ids": [
+        "a9ed96433a0a655db49578e5aacb5e78",
+        "b31eae0fc849d6fc5e031bf584ae9e7f",
+        "52ee183fac5cb5a44f774bf0ea5c05c4"
+      ]
+    },
+    {
+      "case_id": "oracle_d30afc55",
+      "doc_id": "d49_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "flaky",
+      "runs": [
+        "fail",
+        "fail",
+        "pass"
+      ],
+      "detail": "dates that are not in the document: 2024-06-25 | all oracle checks pass",
+      "trace_ids": [
+        "c5df78de4021db13f8992abf64356c8b",
+        "1b6bdf144ea89f52ca1dd9a4b58717e0",
+        "357124a90755bc2df9dca55f0b40ba10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "oracle_f34234d2",
+  "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+  "doc_id": "d13_net_terms",
+  "created_at": "2026-11-10T15:19:30.793912+00:00",
+  "input_text": "INVOICE #3961\nFrom: Maplewood Printing   To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 3961 from Maplewood Printing",
+    "summary": "Invoice #3961 issued by Maplewood Printing to Northwind Analytics on 22 February 2024 for 24 office chairs, totaling $2,040.00 USD due within 30 days.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Maplewood Printing"
+      },
+      {
+        "name": "customer",
+        "value": "Northwind Analytics"
+      },
+      {
+        "name": "invoice number",
+        "value": "3961"
+      },
+      {
+        "name": "line items",
+        "value": "24x Office chairs @ $85.00 = $2,040.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$2,040.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "24 March 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-03-24",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "field_number",
+      "field": "total amount and currency",
+      "number": 2040.0
+    },
+    {
+      "kind": "entity_present",
+      "text": "Maplewood Printing"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

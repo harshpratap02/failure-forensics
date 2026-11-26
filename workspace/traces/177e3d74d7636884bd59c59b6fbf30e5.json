@@ -1,0 +1,484 @@
+{
+  "trace_id": "177e3d74d7636884bd59c59b6fbf30e5",
+  "root_span_id": "c951e9218a65d09c",
+  "doc_id": "d44_clean_report",
+  "started_at": "2026-11-10T14:23:01.643222+00:00",
+  "ended_at": "2026-11-10T14:23:25.933129+00:00",
+  "duration_s": 24.29,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d44_clean_report",
+    "entities": [
+      {
+        "text": "Hannah Cole",
+        "type": "person",
+        "context": "Prepared by: Hannah Cole, Support Operations"
+      },
+      {
+        "text": "Support Operations",
+        "type": "organization",
+        "context": "Prepared by: Hannah Cole, Support Operations"
+      },
+      {
+        "text": "Q2 2024",
+        "type": "date",
+        "context": "Q2 2024 Customer Support Report"
+      },
+      {
+        "text": "Q4",
+        "type": "date",
+        "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+      },
+      {
+        "text": "17%",
+        "type": "amount",
+        "context": "Ticket volume rose 17% to 22,043."
+      },
+      {
+        "text": "22,043",
+        "type": "amount",
+        "context": "Ticket volume rose 17% to 22,043."
+      },
+      {
+        "text": "5.2h",
+        "type": "amount",
+        "context": "Median first response time fell from 5.2h to 4.0h."
+      },
+      {
+        "text": "4.0h",
+        "type": "amount",
+        "context": "Median first response time fell from 5.2h to 4.0h."
+      },
+      {
+        "text": "91%",
+        "type": "amount",
+        "context": "CSAT held steady at 91%."
+      },
+      {
+        "text": "2",
+        "type": "amount",
+        "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+      },
+      {
+        "text": "Ticket volume",
+        "type": "key_term",
+        "context": "Ticket volume rose 17% to 22,043."
+      },
+      {
+        "text": "CSAT",
+        "type": "key_term",
+        "context": "CSAT held steady at 91%."
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "Q2 2024 Customer Support Report",
+      "summary": "The Q2 2024 Customer Support Report details support performance metrics, highlighting a 17% increase in ticket volume and an improvement in median first response time, alongside a stable CSAT score.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To evaluate customer support performance and operational metrics for Q2 2024."
+        },
+        {
+          "name": "main findings",
+          "value": "Ticket volume rose to 22,043 and median first response time fell to 4.0 hours."
+        },
+        {
+          "name": "key metrics",
+          "value": "Ticket volume increase of 17%, total volume 22,043, median first response time 4.0 hours, CSAT at 91%."
+        },
+        {
+          "name": "conclusions",
+          "value": "Support operations handled higher volume efficiently while maintaining customer satisfaction."
+        },
+        {
+          "name": "recommendations",
+          "value": "Hire 2 additional agents before the Q4 peak."
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The source document provides clear and direct information addressing all requested report categories."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_report",
+    "failure_mode": "none",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Hannah Cole"
+      },
+      {
+        "kind": "entity_present",
+        "text": "22,043"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "2749cd67b6292db2",
+      "trace_id": "177e3d74d7636884bd59c59b6fbf30e5",
+      "parent_span_id": "c951e9218a65d09c",
+      "name": "intake",
+      "started_at": "2026-11-10T14:23:01.643386+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d44_clean_report",
+        "raw_text": "Q2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak."
+      },
+      "output": {
+        "doc_id": "d44_clean_report",
+        "text": "Q2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.",
+        "word_count": 40,
+        "char_count": 247
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "9d916d0ddbe7892d",
+      "trace_id": "177e3d74d7636884bd59c59b6fbf30e5",
+      "parent_span_id": "c951e9218a65d09c",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:23:01.643631+00:00",
+      "latency_s": 17.0736,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d44_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 247
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Hannah Cole",
+            "type": "person",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "17%",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "22,043",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "5.2h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "4.0h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "91%",
+            "type": "amount",
+            "context": "CSAT held steady at 91%."
+          },
+          {
+            "text": "2",
+            "type": "amount",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "Ticket volume",
+            "type": "key_term",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "CSAT",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including person, organization, dates, amounts, and key terms were clearly identified and extracted with exact context snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "raw_response": "{\"entities\": [{\"text\": \"Hannah Cole\", \"type\": \"person\", \"context\": \"Prepared by: Hannah Cole, Support Operations\"}, {\"text\": \"Support Operations\", \"type\": \"organization\", \"context\": \"Prepared by: Hannah Cole, Support Operations\"}, {\"text\": \"Q2 2024\", \"type\": \"date\", \"context\": \"Q2 2024 Customer Support Report\"}, {\"text\": \"Q4\", \"type\": \"date\", \"context\": \"Recommendation: hire 2 additional agents before the Q4 peak.\"}, {\"text\": \"17%\", \"type\": \"amount\", \"context\": \"Ticket volume rose 17% to 22,043.\"}, {\"text\": \"22,043\", \"type\": \"amount\", \"context\": \"Ticket volume rose 17% to 22,043.\"}, {\"text\": \"5.2h\", \"type\": \"amount\", \"context\": \"Median first response time fell from 5.2h to 4.0h.\"}, {\"text\": \"4.0h\", \"type\": \"amount\", \"context\": \"Median first response time fell from 5.2h to 4.0h.\"}, {\"text\": \"91%\", \"type\": \"amount\", \"context\": \"CSAT held steady at 91%.\"}, {\"text\": \"2\", \"type\": \"amount\", \"context\": \"Recommendation: hire 2 additional agents before the Q4 peak.\"}, {\"text\": \"Ticket volume\", \"type\": \"key_term\", \"context\": \"Ticket volume rose 17% to 22,043.\"}, {\"text\": \"CSAT\", \"type\": \"key_term\", \"context\": \"CSAT held steady at 91%.\"}], \"confidence\": 5, \"confidence_reason\": \"All relevant entities including person, organization, dates, amounts, and key terms were clearly identified and extracted with exact context snippets.\"}",
+          "prompt_tokens": 151,
+          "completion_tokens": 421,
+          "latency_s": 13.1098,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including person, organization, dates, amounts, and key terms were clearly identified and extracted with exact context snippets.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f0e99bdf67809de9",
+      "trace_id": "177e3d74d7636884bd59c59b6fbf30e5",
+      "parent_span_id": "c951e9218a65d09c",
+      "name": "classification",
+      "started_at": "2026-11-10T14:23:18.717316+00:00",
+      "latency_s": 0.9973,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d44_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 247
+        },
+        "entities": [
+          {
+            "text": "Hannah Cole",
+            "type": "person",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "17%",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "22,043",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "5.2h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "4.0h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "91%",
+            "type": "amount",
+            "context": "CSAT held steady at 91%."
+          },
+          {
+            "text": "2",
+            "type": "amount",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "Ticket volume",
+            "type": "key_term",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "CSAT",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document summarizes operational metrics and performance data for a specific quarter, complete with a recommendation, which is characteristic of a business report.",
+        "confidence": 5,
+        "confidence_reason": "The document title explicitly states it is a report and contains standard performance metrics and recommendations."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Hannah Cole\n- [organization] Support Operations\n- [date] Q2 2024\n- [date] Q4\n- [amount] 17%\n- [amount] 22,043\n- [amount] 5.2h\n- [amount] 4.0h\n- [amount] 91%\n- [amount] 2\n- [key_term] Ticket volume\n- [key_term] CSAT",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document summarizes operational metrics and performance data for a specific quarter, complete with a recommendation, which is characteristic of a business report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document title explicitly states it is a report and contains standard performance metrics and recommendations.\"\n}",
+          "prompt_tokens": 256,
+          "completion_tokens": 92,
+          "latency_s": 0.9971,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document title explicitly states it is a report and contains standard performance metrics and recommendations.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "ce41f4c567f4d548",
+      "trace_id": "177e3d74d7636884bd59c59b6fbf30e5",
+      "parent_span_id": "c951e9218a65d09c",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:23:19.714731+00:00",
+      "latency_s": 6.2183,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d44_clean_report",
+          "text": "Q2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 247
+        },
+        "entities": [
+          {
+            "text": "Hannah Cole",
+            "type": "person",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Hannah Cole, Support Operations"
+          },
+          {
+            "text": "Q2 2024",
+            "type": "date",
+            "context": "Q2 2024 Customer Support Report"
+          },
+          {
+            "text": "Q4",
+            "type": "date",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "17%",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "22,043",
+            "type": "amount",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "5.2h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "4.0h",
+            "type": "amount",
+            "context": "Median first response time fell from 5.2h to 4.0h."
+          },
+          {
+            "text": "91%",
+            "type": "amount",
+            "context": "CSAT held steady at 91%."
+          },
+          {
+            "text": "2",
+            "type": "amount",
+            "context": "Recommendation: hire 2 additional agents before the Q4 peak."
+          },
+          {
+            "text": "Ticket volume",
+            "type": "key_term",
+            "context": "Ticket volume rose 17% to 22,043."
+          },
+          {
+            "text": "CSAT",
+            "type": "key_term",
+            "context": "CSAT held steady at 91%."
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "Q2 2024 Customer Support Report",
+        "summary": "The Q2 2024 Customer Support Report details support performance metrics, highlighting a 17% increase in ticket volume and an improvement in median first response time, alongside a stable CSAT score.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To evaluate customer support performance and operational metrics for Q2 2024."
+          },
+          {
+            "name": "main findings",
+            "value": "Ticket volume rose to 22,043 and median first response time fell to 4.0 hours."
+          },
+          {
+            "name": "key metrics",
+            "value": "Ticket volume increase of 17%, total volume 22,043, median first response time 4.0 hours, CSAT at 91%."
+          },
+          {
+            "name": "conclusions",
+            "value": "Support operations handled higher volume efficiently while maintaining customer satisfaction."
+          },
+          {
+            "name": "recommendations",
+            "value": "Hire 2 additional agents before the Q4 peak."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The source document provides clear and direct information addressing all requested report categories."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ2 2024 Customer Support Report\nPrepared by: Hannah Cole, Support Operations\nTicket volume rose 17% to 22,043. Median first response time fell from 5.2h to 4.0h.\nCSAT held steady at 91%. Recommendation: hire 2 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Hannah Cole\n- [organization] Support Operations\n- [date] Q2 2024\n- [date] Q4\n- [amount] 17%\n- [amount] 22,043\n- [amount] 5.2h\n- [amount] 4.0h\n- [amount] 91%\n- [amount] 2\n- [key_term] Ticket volume\n- [key_term] CSAT",
+          "raw_response": "{\n  \"title\": \"Q2 2024 Customer Support Report\",\n  \"summary\": \"The Q2 2024 Customer Support Report details support performance metrics, highlighting a 17% increase in ticket volume and an improvement in median first response time, alongside a stable CSAT score.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To evaluate customer support performance and operational metrics for Q2 2024.\"\n    },\n    {\n      \"name\": \"main findings\",\n      \"value\": \"Ticket volume rose to 22,043 and median first response time fell to 4.0 hours.\"\n    },\n    {\n      \"name\": \"key metrics\",\n      \"value\": \"Ticket volume increase of 17%, total volume 22,043, median first response time 4.0 hours, CSAT at 91%.\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"Support operations handled higher volume efficiently while maintaining customer satisfaction.\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"Hire 2 additional agents before the Q4 peak.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The source document provides clear and direct information addressing all requested report categories.\"\n}",
+          "prompt_tokens": 275,
+          "completion_tokens": 312,
+          "latency_s": 1.2154,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The source document provides clear and direct information addressing all requested report categories.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

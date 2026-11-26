@@ -1,0 +1,401 @@
+{
+  "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+  "root_span_id": "4d21c11aa939f16b",
+  "doc_id": "d18_letter_binding",
+  "started_at": "2026-11-10T14:13:55.623713+00:00",
+  "ended_at": "2026-11-10T14:14:17.578373+00:00",
+  "duration_s": 21.955,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d18_letter_binding",
+    "entities": [
+      {
+        "text": "Daniel",
+        "type": "person",
+        "context": "Dear Daniel,"
+      },
+      {
+        "text": "Zenith Office Co.",
+        "type": "organization",
+        "context": "Zenith Office Co. will supply"
+      },
+      {
+        "text": "22 February 2024",
+        "type": "date",
+        "context": "starting 22 February 2024 at a rate"
+      },
+      {
+        "text": "$9,500",
+        "type": "amount",
+        "context": "at a rate of $9,500 per month."
+      },
+      {
+        "text": "Tomas Brandt",
+        "type": "person",
+        "context": "Tomas Brandt, Zenith Office Co."
+      },
+      {
+        "text": "design services",
+        "type": "key_term",
+        "context": "will supply design services for 9 months"
+      },
+      {
+        "text": "binding agreement",
+        "type": "key_term",
+        "context": "serve as our binding agreement."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Design Services Agreement between Zenith Office Co. and Daniel",
+      "summary": "This agreement confirms that Zenith Office Co., represented by Tomas Brandt, will provide design services to Daniel for a duration of 9 months starting on 22 February 2024, at a rate of $9,500 per month.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Zenith Office Co. (Tomas Brandt) and Daniel"
+        },
+        {
+          "name": "effective date",
+          "value": "22 February 2024"
+        },
+        {
+          "name": "term or duration",
+          "value": "9 months"
+        },
+        {
+          "name": "payment terms",
+          "value": "$9,500 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Zenith Office Co. will supply design services"
+        },
+        {
+          "name": "termination conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all essential contractual terms with no ambiguity."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "letter_binding",
+    "failure_mode": "letter_binding",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Zenith Office Co."
+      },
+      {
+        "kind": "entity_present",
+        "text": "Tomas Brandt"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "classification",
+      "failures": [
+        {
+          "step": "classification",
+          "check": "type",
+          "message": "classified as contract, accepted ['correspondence']"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "558c4d6d68d525c8",
+      "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+      "parent_span_id": "4d21c11aa939f16b",
+      "name": "intake",
+      "started_at": "2026-11-10T14:13:55.623789+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d18_letter_binding",
+        "raw_text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co."
+      },
+      "output": {
+        "doc_id": "d18_letter_binding",
+        "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+        "word_count": 60,
+        "char_count": 345
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "ec314b007b2a6265",
+      "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+      "parent_span_id": "4d21c11aa939f16b",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:13:55.623964+00:00",
+      "latency_s": 8.8396,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d18_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+          "word_count": 60,
+          "char_count": 345
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Zenith Office Co. will supply"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "starting 22 February 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Tomas Brandt, Zenith Office Co."
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "will supply design services for 9 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were accurately extracted with clear verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Daniel\",\n      \"type\": \"person\",\n      \"context\": \"Dear Daniel,\"\n    },\n    {\n      \"text\": \"Zenith Office Co.\",\n      \"type\": \"organization\",\n      \"context\": \"Zenith Office Co. will supply\"\n    },\n    {\n      \"text\": \"22 February 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 22 February 2024 at a rate\"\n    },\n    {\n      \"text\": \"$9,500\",\n      \"type\": \"amount\",\n      \"context\": \"at a rate of $9,500 per month.\"\n    },\n    {\n      \"text\": \"Tomas Brandt\",\n      \"type\": \"person\",\n      \"context\": \"Tomas Brandt, Zenith Office Co.\"\n    },\n    {\n      \"text\": \"design services\",\n      \"type\": \"key_term\",\n      \"context\": \"will supply design services for 9 months\"\n    },\n    {\n      \"text\": \"binding agreement\",\n      \"type\": \"key_term\",\n      \"context\": \"serve as our binding agreement.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including persons, organizations, dates, amounts, and key terms were accurately extracted with clear verbatim context.\"\n}",
+          "prompt_tokens": 161,
+          "completion_tokens": 328,
+          "latency_s": 7.1658,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were accurately extracted with clear verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d09e40b17fbd3e19",
+      "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+      "parent_span_id": "4d21c11aa939f16b",
+      "name": "classification",
+      "started_at": "2026-11-10T14:14:04.463579+00:00",
+      "latency_s": 1.0662,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d18_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+          "word_count": 60,
+          "char_count": 345
+        },
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Zenith Office Co. will supply"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "starting 22 February 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Tomas Brandt, Zenith Office Co."
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "will supply design services for 9 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is written as a letter confirming terms of service that becomes a binding agreement upon signature.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly states that the letter will serve as a binding agreement once signed, which makes it a contract."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.\n\nEXTRACTED ENTITIES:\n- [person] Daniel\n- [organization] Zenith Office Co.\n- [date] 22 February 2024\n- [amount] $9,500\n- [person] Tomas Brandt\n- [key_term] design services\n- [key_term] binding agreement",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is written as a letter confirming terms of service that becomes a binding agreement upon signature.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly states that the letter will serve as a binding agreement once signed, which makes it a contract.\"\n}",
+          "prompt_tokens": 223,
+          "completion_tokens": 90,
+          "latency_s": 1.0661,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly states that the letter will serve as a binding agreement once signed, which makes it a contract.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fba26639479d372f",
+      "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+      "parent_span_id": "4d21c11aa939f16b",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:14:05.529855+00:00",
+      "latency_s": 12.0484,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d18_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+          "word_count": 60,
+          "char_count": 345
+        },
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "Zenith Office Co. will supply"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "starting 22 February 2024 at a rate"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "at a rate of $9,500 per month."
+          },
+          {
+            "text": "Tomas Brandt",
+            "type": "person",
+            "context": "Tomas Brandt, Zenith Office Co."
+          },
+          {
+            "text": "design services",
+            "type": "key_term",
+            "context": "will supply design services for 9 months"
+          },
+          {
+            "text": "binding agreement",
+            "type": "key_term",
+            "context": "serve as our binding agreement."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Design Services Agreement between Zenith Office Co. and Daniel",
+        "summary": "This agreement confirms that Zenith Office Co., represented by Tomas Brandt, will provide design services to Daniel for a duration of 9 months starting on 22 February 2024, at a rate of $9,500 per month.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Zenith Office Co. (Tomas Brandt) and Daniel"
+          },
+          {
+            "name": "effective date",
+            "value": "22 February 2024"
+          },
+          {
+            "name": "term or duration",
+            "value": "9 months"
+          },
+          {
+            "name": "payment terms",
+            "value": "$9,500 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Zenith Office Co. will supply design services"
+          },
+          {
+            "name": "termination conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and contains all essential contractual terms with no ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.\n\nEXTRACTED ENTITIES:\n- [person] Daniel\n- [organization] Zenith Office Co.\n- [date] 22 February 2024\n- [amount] $9,500\n- [person] Tomas Brandt\n- [key_term] design services\n- [key_term] binding agreement",
+          "raw_response": "{\n  \"title\": \"Design Services Agreement between Zenith Office Co. and Daniel\",\n  \"summary\": \"This agreement confirms that Zenith Office Co., represented by Tomas Brandt, will provide design services to Daniel for a duration of 9 months starting on 22 February 2024, at a rate of $9,500 per month.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Zenith Office Co. (Tomas Brandt) and Daniel\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"22 February 2024\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"9 months\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$9,500 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Zenith Office Co. will supply design services\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and contains all essential contractual terms with no ambiguity.\"\n}",
+          "prompt_tokens": 248,
+          "completion_tokens": 292,
+          "latency_s": 7.1143,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all essential contractual terms with no ambiguity.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+{
+  "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+  "root_span_id": "26af558d111bc1a4",
+  "doc_id": "d14_ocr_noise",
+  "started_at": "2026-11-10T14:12:21.888246+00:00",
+  "ended_at": "2026-11-10T14:12:56.535667+00:00",
+  "duration_s": 34.647,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d14_ocr_noise",
+    "entities": [
+      {
+        "text": "C0pperfie1d Ltd.",
+        "type": "organization",
+        "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+      },
+      {
+        "text": "Redw0od Partners",
+        "type": "organization",
+        "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+      },
+      {
+        "text": "13 September 2024",
+        "type": "date",
+        "context": "Date: 13 September 2024"
+      },
+      {
+        "text": "$55.00",
+        "type": "amount",
+        "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+      },
+      {
+        "text": "$2,090.00",
+        "type": "amount",
+        "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+      },
+      {
+        "text": "$2,090.00 USD",
+        "type": "amount",
+        "context": "Total: $2,090.00 USD"
+      },
+      {
+        "text": "INVO1CE #7891",
+        "type": "key_term",
+        "context": "INVO1CE #7891"
+      },
+      {
+        "text": "Lapt0p stands",
+        "type": "key_term",
+        "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 7891 from Copperfield Ltd to Redwood Partners",
+      "summary": "Invoice #7891 issued by C0pperfie1d Ltd. to Redw0od Partners on 13 September 2024 for 38 Laptop stands, totaling $2,090.00 USD with a 30-day payment term.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "C0pperfie1d Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Redw0od Partners"
+        },
+        {
+          "name": "invoice number",
+          "value": "7891"
+        },
+        {
+          "name": "line items",
+          "value": "38x Laptop stands @ $55.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$2,090.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "13 October 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All essential invoice details such as vendor, customer, line items, and total are clearly stated in the text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "ocr_noise",
+    "failure_mode": "ocr_noise",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-10-13"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "5bb1eb88883af34d",
+      "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+      "parent_span_id": "26af558d111bc1a4",
+      "name": "intake",
+      "started_at": "2026-11-10T14:12:21.888404+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d14_ocr_noise",
+        "raw_text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd.   To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days."
+      },
+      "output": {
+        "doc_id": "d14_ocr_noise",
+        "text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+        "word_count": 29,
+        "char_count": 183
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "1f912e57d15d7f87",
+      "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+      "parent_span_id": "26af558d111bc1a4",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:12:21.888631+00:00",
+      "latency_s": 24.7308,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d14_ocr_noise",
+          "text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+          "word_count": 29,
+          "char_count": 183
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "C0pperfie1d Ltd.",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "13 September 2024",
+            "type": "date",
+            "context": "Date: 13 September 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00 USD",
+            "type": "amount",
+            "context": "Total: $2,090.00 USD"
+          },
+          {
+            "text": "INVO1CE #7891",
+            "type": "key_term",
+            "context": "INVO1CE #7891"
+          },
+          {
+            "text": "Lapt0p stands",
+            "type": "key_term",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short and clearly structured, allowing for the precise extraction of all organizations, dates, amounts, and key terms with exact contextual snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"C0pperfie1d Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: C0pperfie1d Ltd. To: Redw0od Partners\"\n    },\n    {\n      \"text\": \"Redw0od Partners\",\n      \"type\": \"organization\",\n      \"context\": \"From: C0pperfie1d Ltd. To: Redw0od Partners\"\n    },\n    {\n      \"text\": \"13 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 13 September 2024\"\n    },\n    {\n      \"text\": \"$55.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 38x Lapt0p stands @ $55.00 = $2,090.00\"\n    },\n    {\n      \"text\": \"$2,090.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 38x Lapt0p stands @ $55.00 = $2,090.00\"\n    },\n    {\n      \"text\": \"$2,090.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $2,090.00 USD\"\n    },\n    {\n      \"text\": \"INVO1CE #7891\",\n      \"type\": \"key_term\",\n      \"context\": \"INVO1CE #7891\"\n    },\n    {\n      \"text\": \"Lapt0p stands\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 38x Lapt0p stands @ $55.00 = $2,090.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short and clearly structured, allowing for the precise extraction of all organizations, dates, amounts, and key terms with exact contextual snippets.\"\n}",
+          "prompt_tokens": 168,
+          "completion_tokens": 491,
+          "latency_s": 7.1104,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and clearly structured, allowing for the precise extraction of all organizations, dates, amounts, and key terms with exact contextual snippets.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "51b9ee8c5f3fd86f",
+      "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+      "parent_span_id": "26af558d111bc1a4",
+      "name": "classification",
+      "started_at": "2026-11-10T14:12:46.619479+00:00",
+      "latency_s": 6.0056,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d14_ocr_noise",
+          "text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+          "word_count": 29,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "C0pperfie1d Ltd.",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "13 September 2024",
+            "type": "date",
+            "context": "Date: 13 September 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00 USD",
+            "type": "amount",
+            "context": "Total: $2,090.00 USD"
+          },
+          {
+            "text": "INVO1CE #7891",
+            "type": "key_term",
+            "context": "INVO1CE #7891"
+          },
+          {
+            "text": "Lapt0p stands",
+            "type": "key_term",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document contains an invoice number, itemized list with prices, a total amount, and payment terms, which are standard components of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVO1CE #7891', includes line items with quantities and prices, a total due, and payment instructions."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] C0pperfie1d Ltd.\n- [organization] Redw0od Partners\n- [date] 13 September 2024\n- [amount] $55.00\n- [amount] $2,090.00\n- [amount] $2,090.00 USD\n- [key_term] INVO1CE #7891\n- [key_term] Lapt0p stands",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document contains an invoice number, itemized list with prices, a total amount, and payment terms, which are standard components of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVO1CE #7891', includes line items with quantities and prices, a total due, and payment instructions.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 109,
+          "latency_s": 6.0054,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVO1CE #7891', includes line items with quantities and prices, a total due, and payment instructions.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "46cb212ce15c829d",
+      "trace_id": "63e2a62a78ed7db99d5e7ef1cdd47869",
+      "parent_span_id": "26af558d111bc1a4",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:12:52.625186+00:00",
+      "latency_s": 3.9104,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d14_ocr_noise",
+          "text": "INVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.",
+          "word_count": 29,
+          "char_count": 183
+        },
+        "entities": [
+          {
+            "text": "C0pperfie1d Ltd.",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "Redw0od Partners",
+            "type": "organization",
+            "context": "From: C0pperfie1d Ltd. To: Redw0od Partners"
+          },
+          {
+            "text": "13 September 2024",
+            "type": "date",
+            "context": "Date: 13 September 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00",
+            "type": "amount",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          },
+          {
+            "text": "$2,090.00 USD",
+            "type": "amount",
+            "context": "Total: $2,090.00 USD"
+          },
+          {
+            "text": "INVO1CE #7891",
+            "type": "key_term",
+            "context": "INVO1CE #7891"
+          },
+          {
+            "text": "Lapt0p stands",
+            "type": "key_term",
+            "context": "Items: 38x Lapt0p stands @ $55.00 = $2,090.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 7891 from Copperfield Ltd to Redwood Partners",
+        "summary": "Invoice #7891 issued by C0pperfie1d Ltd. to Redw0od Partners on 13 September 2024 for 38 Laptop stands, totaling $2,090.00 USD with a 30-day payment term.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "C0pperfie1d Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Redw0od Partners"
+          },
+          {
+            "name": "invoice number",
+            "value": "7891"
+          },
+          {
+            "name": "line items",
+            "value": "38x Laptop stands @ $55.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$2,090.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "13 October 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All essential invoice details such as vendor, customer, line items, and total are clearly stated in the text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVO1CE #7891\nFrom: C0pperfie1d Ltd. To: Redw0od Partners\nDate: 13 September 2024\nItems: 38x Lapt0p stands @ $55.00 = $2,090.00\nTotal: $2,090.00 USD\nP1ease remit tota1 within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] C0pperfie1d Ltd.\n- [organization] Redw0od Partners\n- [date] 13 September 2024\n- [amount] $55.00\n- [amount] $2,090.00\n- [amount] $2,090.00 USD\n- [key_term] INVO1CE #7891\n- [key_term] Lapt0p stands",
+          "raw_response": "{\n  \"title\": \"Invoice 7891 from Copperfield Ltd to Redwood Partners\",\n  \"summary\": \"Invoice #7891 issued by C0pperfie1d Ltd. to Redw0od Partners on 13 September 2024 for 38 Laptop stands, totaling $2,090.00 USD with a 30-day payment term.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"C0pperfie1d Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Redw0od Partners\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"7891\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"38x Laptop stands @ $55.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$2,090.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"13 October 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All essential invoice details such as vendor, customer, line items, and total are clearly stated in the text.\"\n}",
+          "prompt_tokens": 295,
+          "completion_tokens": 315,
+          "latency_s": 3.9102,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All essential invoice details such as vendor, customer, line items, and total are clearly stated in the text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

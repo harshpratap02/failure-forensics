@@ -1,0 +1,44 @@
+{
+  "case_id": "oracle_dff339d5",
+  "trace_id": "dff339d5b797aabeefc3af3ece303eb1",
+  "doc_id": "d45_letter_binding",
+  "created_at": "2026-11-10T15:19:30.761064+00:00",
+  "input_text": "Dear Lena,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nsoftware maintenance for 3 months starting 12 January 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nVictor Alvarez, Copperfield Ltd.",
+  "failing_step": "classification",
+  "category": "misclassification",
+  "bad_output": {
+    "doc_type": "contract",
+    "runner_up_type": "correspondence",
+    "rationale": "The document is written as a letter confirming terms and explicitly states that upon signature it will serve as a binding agreement, making it a contract."
+  },
+  "corrected_output": null,
+  "acceptable_types": [
+    "correspondence"
+  ],
+  "diagnosis_agreed": false,
+  "note": "classified as contract, accepted ['correspondence']",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "correspondence"
+      ]
+    },
+    {
+      "kind": "entity_present",
+      "text": "Copperfield Ltd."
+    },
+    {
+      "kind": "entity_present",
+      "text": "Victor Alvarez"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

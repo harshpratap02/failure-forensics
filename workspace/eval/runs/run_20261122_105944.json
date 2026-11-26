@@ -1,0 +1,246 @@
+{
+  "run_id": "run_20261122_105944",
+  "label": "v2 hardened",
+  "started_at": "2026-11-22T10:59:44.360657+00:00",
+  "pipeline_version": "v2",
+  "pipeline_model": "gemini-3.5-flash-lite",
+  "repeats": 1,
+  "complete": true,
+  "stopped_reason": null,
+  "cases_planned": 16,
+  "summary": {
+    "cases": 16,
+    "resolved": 16,
+    "still_failing": 0,
+    "flaky": 0,
+    "unscored": 0,
+    "errors": 0,
+    "resolved_rate": 1.0
+  },
+  "results": [
+    {
+      "case_id": "case_949175bf",
+      "doc_id": "doc_003_invoice_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all corrected fields match",
+      "trace_ids": [
+        "a111716b78785caa65ac7c77e0ca87d9"
+      ]
+    },
+    {
+      "case_id": "case_b2771413",
+      "doc_id": "doc_004_ambiguous_letter_contract",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "classified as correspondence",
+      "trace_ids": [
+        "ee9414f86459782162e7af93381ab77d"
+      ]
+    },
+    {
+      "case_id": "oracle_1aeb9663",
+      "doc_id": "d06_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "686dcba8e4422223c5b42e2e4aff771d"
+      ]
+    },
+    {
+      "case_id": "oracle_2a6e9eb5",
+      "doc_id": "d23_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "1b13b6b3271710e273a067c4a1bb58c3"
+      ]
+    },
+    {
+      "case_id": "oracle_321b5cf7",
+      "doc_id": "d18_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "393d03b84c91047185cd301fcfd63ee0"
+      ]
+    },
+    {
+      "case_id": "oracle_53bf1902",
+      "doc_id": "d15_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "c65c8582ce63a843f2821deb90f2557c"
+      ]
+    },
+    {
+      "case_id": "oracle_574babd5",
+      "doc_id": "d12_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "67f89e7a12f2faa61fd0f5f858569e63"
+      ]
+    },
+    {
+      "case_id": "oracle_7b08fad3",
+      "doc_id": "d29_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "e3123aa4a06b4c401736a4493caf7267"
+      ]
+    },
+    {
+      "case_id": "oracle_9a16d982",
+      "doc_id": "d27_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "dec56db75c6363c50d32afe48cc63cf0"
+      ]
+    },
+    {
+      "case_id": "oracle_b165be86",
+      "doc_id": "d20_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "b2908dff4c0fadc2861ef6b9b0530091"
+      ]
+    },
+    {
+      "case_id": "oracle_b699999b",
+      "doc_id": "d02_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "2647d90d2b3af7088ee8aac82fecbde5"
+      ]
+    },
+    {
+      "case_id": "oracle_d30afc55",
+      "doc_id": "d49_mixed_currency",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "dc995d6f013426433c8b682afd4f03b9"
+      ]
+    },
+    {
+      "case_id": "oracle_d90e2b61",
+      "doc_id": "d03_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "e84bac06c33e2cbd7c85cdd6801d892c"
+      ]
+    },
+    {
+      "case_id": "oracle_dff339d5",
+      "doc_id": "d45_letter_binding",
+      "step": "classification",
+      "category": "misclassification",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "9534c5834a127ca3d8e4d7871f7b02c9"
+      ]
+    },
+    {
+      "case_id": "oracle_e7776389",
+      "doc_id": "d48_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "a995d2a035620a9d8f26ccc2d4cd4796"
+      ]
+    },
+    {
+      "case_id": "oracle_f34234d2",
+      "doc_id": "d13_net_terms",
+      "step": "summarization",
+      "category": "prompt_failure",
+      "verdict": "pass",
+      "runs": [
+        "pass"
+      ],
+      "detail": "all oracle checks pass",
+      "trace_ids": [
+        "1a6c583d0823b14b567a2eeae3e1e531"
+      ]
+    }
+  ]
+}

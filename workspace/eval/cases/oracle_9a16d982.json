@@ -1,0 +1,68 @@
+{
+  "case_id": "oracle_9a16d982",
+  "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+  "doc_id": "d27_net_terms",
+  "created_at": "2026-11-10T15:19:30.649641+00:00",
+  "input_text": "INVOICE #4999\nFrom: Alder Freight Inc.   To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 4999 from Alder Freight Inc. to Zenith Office Co.",
+    "summary": "This invoice from Alder Freight Inc. to Zenith Office Co. is for 16 standing desks at a total of $4,960.00 USD, due within 14 days of the invoice date.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Alder Freight Inc."
+      },
+      {
+        "name": "customer",
+        "value": "Zenith Office Co."
+      },
+      {
+        "name": "invoice number",
+        "value": "4999"
+      },
+      {
+        "name": "line items",
+        "value": "16x Standing desks @ $310.00 = $4,960.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$4,960.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "25 February 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-02-25",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "field_number",
+      "field": "total amount and currency",
+      "number": 4960.0
+    },
+    {
+      "kind": "entity_present",
+      "text": "Alder Freight Inc."
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

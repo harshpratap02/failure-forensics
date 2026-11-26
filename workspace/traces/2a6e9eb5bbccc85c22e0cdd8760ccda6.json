@@ -1,0 +1,422 @@
+{
+  "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+  "root_span_id": "59549b6c4df3a8dc",
+  "doc_id": "d23_net_terms",
+  "started_at": "2026-11-10T14:15:41.582215+00:00",
+  "ended_at": "2026-11-10T14:16:01.413280+00:00",
+  "duration_s": 19.831,
+  "status": "success",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "d23_net_terms",
+    "entities": [
+      {
+        "text": "Alder Freight Inc.",
+        "type": "organization",
+        "context": "From: Alder Freight Inc."
+      },
+      {
+        "text": "Kestrel Logistics GmbH",
+        "type": "organization",
+        "context": "To: Kestrel Logistics GmbH"
+      },
+      {
+        "text": "12 November 2024",
+        "type": "date",
+        "context": "Date: 12 November 2024"
+      },
+      {
+        "text": "$55.00",
+        "type": "amount",
+        "context": "9x Laptop stands @ $55.00 = $495.00"
+      },
+      {
+        "text": "$495.00",
+        "type": "amount",
+        "context": "9x Laptop stands @ $55.00 = $495.00"
+      },
+      {
+        "text": "$495.00 USD",
+        "type": "amount",
+        "context": "Total: $495.00 USD"
+      },
+      {
+        "text": "Laptop stands",
+        "type": "key_term",
+        "context": "Items: 9x Laptop stands @ $55.00 = $495.00"
+      },
+      {
+        "text": "INVOICE #1976",
+        "type": "key_term",
+        "context": "INVOICE #1976"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 1976 from Alder Freight Inc. to Kestrel Logistics GmbH",
+      "summary": "This is an invoice issued by Alder Freight Inc. to Kestrel Logistics GmbH for the purchase of 9 laptop stands totaling $495.00 USD, with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Alder Freight Inc."
+        },
+        {
+          "name": "customer",
+          "value": "Kestrel Logistics GmbH"
+        },
+        {
+          "name": "invoice number",
+          "value": "1976"
+        },
+        {
+          "name": "line items",
+          "value": "9x Laptop stands @ $55.00 = $495.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$495.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "12 December 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the document text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 495.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Alder Freight Inc."
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-12-12"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "5ca3913af8b731ad",
+      "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+      "parent_span_id": "59549b6c4df3a8dc",
+      "name": "intake",
+      "started_at": "2026-11-10T14:15:41.582355+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d23_net_terms",
+        "raw_text": "INVOICE #1976\nFrom: Alder Freight Inc.   To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d23_net_terms",
+        "text": "INVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+        "word_count": 31,
+        "char_count": 185
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "083c8d5a46579942",
+      "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+      "parent_span_id": "59549b6c4df3a8dc",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:15:41.582577+00:00",
+      "latency_s": 1.5877,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d23_net_terms",
+          "text": "INVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+          "word_count": 31,
+          "char_count": 185
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "To: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "12 November 2024",
+            "type": "date",
+            "context": "Date: 12 November 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00 USD",
+            "type": "amount",
+            "context": "Total: $495.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "INVOICE #1976",
+            "type": "key_term",
+            "context": "INVOICE #1976"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Alder Freight Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Alder Freight Inc.\"\n    },\n    {\n      \"text\": \"Kestrel Logistics GmbH\",\n      \"type\": \"organization\",\n      \"context\": \"To: Kestrel Logistics GmbH\"\n    },\n    {\n      \"text\": \"12 November 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 12 November 2024\"\n    },\n    {\n      \"text\": \"$55.00\",\n      \"type\": \"amount\",\n      \"context\": \"9x Laptop stands @ $55.00 = $495.00\"\n    },\n    {\n      \"text\": \"$495.00\",\n      \"type\": \"amount\",\n      \"context\": \"9x Laptop stands @ $55.00 = $495.00\"\n    },\n    {\n      \"text\": \"$495.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $495.00 USD\"\n    },\n    {\n      \"text\": \"Laptop stands\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 9x Laptop stands @ $55.00 = $495.00\"\n    },\n    {\n      \"text\": \"INVOICE #1976\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #1976\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.\"\n}",
+          "prompt_tokens": 151,
+          "completion_tokens": 420,
+          "latency_s": 1.5874,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "aa34236abea4c047",
+      "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+      "parent_span_id": "59549b6c4df3a8dc",
+      "name": "classification",
+      "started_at": "2026-11-10T14:15:43.170352+00:00",
+      "latency_s": 12.0744,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d23_net_terms",
+          "text": "INVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+          "word_count": 31,
+          "char_count": 185
+        },
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "To: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "12 November 2024",
+            "type": "date",
+            "context": "Date: 12 November 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00 USD",
+            "type": "amount",
+            "context": "Total: $495.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "INVOICE #1976",
+            "type": "key_term",
+            "context": "INVOICE #1976"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document explicitly states it is an invoice, lists items with prices and totals, and requests remittance within a specified timeframe.",
+        "confidence": 5,
+        "confidence_reason": "The document contains standard invoice identifiers, line items, a total amount due, and payment terms, leaving no ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Alder Freight Inc.\n- [organization] Kestrel Logistics GmbH\n- [date] 12 November 2024\n- [amount] $55.00\n- [amount] $495.00\n- [amount] $495.00 USD\n- [key_term] Laptop stands\n- [key_term] INVOICE #1976",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document explicitly states it is an invoice, lists items with prices and totals, and requests remittance within a specified timeframe.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains standard invoice identifiers, line items, a total amount due, and payment terms, leaving no ambiguity.\"\n}",
+          "prompt_tokens": 240,
+          "completion_tokens": 97,
+          "latency_s": 7.6618,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains standard invoice identifiers, line items, a total amount due, and payment terms, leaving no ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7f1c3e81bbaf8cd9",
+      "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+      "parent_span_id": "59549b6c4df3a8dc",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:15:55.244855+00:00",
+      "latency_s": 6.1683,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d23_net_terms",
+          "text": "INVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+          "word_count": 31,
+          "char_count": 185
+        },
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "To: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "12 November 2024",
+            "type": "date",
+            "context": "Date: 12 November 2024"
+          },
+          {
+            "text": "$55.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00",
+            "type": "amount",
+            "context": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "$495.00 USD",
+            "type": "amount",
+            "context": "Total: $495.00 USD"
+          },
+          {
+            "text": "Laptop stands",
+            "type": "key_term",
+            "context": "Items: 9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "text": "INVOICE #1976",
+            "type": "key_term",
+            "context": "INVOICE #1976"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 1976 from Alder Freight Inc. to Kestrel Logistics GmbH",
+        "summary": "This is an invoice issued by Alder Freight Inc. to Kestrel Logistics GmbH for the purchase of 9 laptop stands totaling $495.00 USD, with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Alder Freight Inc."
+          },
+          {
+            "name": "customer",
+            "value": "Kestrel Logistics GmbH"
+          },
+          {
+            "name": "invoice number",
+            "value": "1976"
+          },
+          {
+            "name": "line items",
+            "value": "9x Laptop stands @ $55.00 = $495.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$495.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "12 December 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the document text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #1976\nFrom: Alder Freight Inc. To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Alder Freight Inc.\n- [organization] Kestrel Logistics GmbH\n- [date] 12 November 2024\n- [amount] $55.00\n- [amount] $495.00\n- [amount] $495.00 USD\n- [key_term] Laptop stands\n- [key_term] INVOICE #1976",
+          "raw_response": "{\n  \"title\": \"Invoice 1976 from Alder Freight Inc. to Kestrel Logistics GmbH\",\n  \"summary\": \"This is an invoice issued by Alder Freight Inc. to Kestrel Logistics GmbH for the purchase of 9 laptop stands totaling $495.00 USD, with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Alder Freight Inc.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Kestrel Logistics GmbH\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"1976\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"9x Laptop stands @ $55.00 = $495.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$495.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"12 December 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice fields are clearly stated and easily extracted from the document text.\"\n}",
+          "prompt_tokens": 265,
+          "completion_tokens": 293,
+          "latency_s": 6.1681,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the document text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "trace_id": "b27714132b80635af3f9b3fd75c60a02",
+  "doc_id": "doc_004_ambiguous_letter_contract",
+  "status": "overridden",
+  "flagged_at": "2026-11-06T17:14:28.206978+00:00",
+  "reviewed_at": "2026-11-06T17:17:34.858398+00:00",
+  "analysis_seconds": null,
+  "diagnosis_step": null,
+  "diagnosis_category": null,
+  "failing_step": "classification",
+  "category": "misclassification",
+  "corrected_output": {
+    "doc_type": "correspondence"
+  },
+  "note": ""
+}

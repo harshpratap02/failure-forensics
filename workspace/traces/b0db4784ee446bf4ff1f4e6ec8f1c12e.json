@@ -1,0 +1,381 @@
+{
+  "trace_id": "b0db4784ee446bf4ff1f4e6ec8f1c12e",
+  "root_span_id": "d59052944abde47c",
+  "doc_id": "x06_license_formal",
+  "started_at": "2026-11-22T14:49:44.824236+00:00",
+  "ended_at": "2026-11-22T14:50:04.059078+00:00",
+  "duration_s": 19.235,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "x06_license_formal",
+    "entities": [
+      {
+        "text": "Veridian Labs",
+        "type": "organization",
+        "context": "Between Veridian Labs (\"Licensor\")"
+      },
+      {
+        "text": "Lakeside Foods Inc.",
+        "type": "organization",
+        "context": "and Lakeside Foods Inc. (\"Licensee\")."
+      },
+      {
+        "text": "$18,000",
+        "type": "amount",
+        "context": "Licensee shall pay $18,000 per year."
+      },
+      {
+        "text": "1 March 2025",
+        "type": "date",
+        "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+      },
+      {
+        "text": "2 years",
+        "type": "key_term",
+        "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+      },
+      {
+        "text": "SOFTWARE LICENSE AGREEMENT",
+        "type": "key_term",
+        "context": "SOFTWARE LICENSE AGREEMENT"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Software License Agreement Summary",
+      "summary": "This Software License Agreement is between Veridian Labs and Lakeside Foods Inc., effective from 1 March 2025 for a term of 2 years. Licensee agrees to pay $18,000 per year for a non-exclusive software license. The agreement includes termination conditions for material breach upon 30 days notice.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Veridian Labs and Lakeside Foods Inc."
+        },
+        {
+          "name": "effective date",
+          "value": "1 March 2025"
+        },
+        {
+          "name": "term or duration",
+          "value": "2 years"
+        },
+        {
+          "name": "payment terms",
+          "value": "$18,000 per year"
+        },
+        {
+          "name": "key obligations",
+          "value": "Licensor grants a non-exclusive license to use the Software; Licensee shall pay the annual fee"
+        },
+        {
+          "name": "termination conditions",
+          "value": "Either party may terminate for material breach on 30 days notice"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for a contract are clearly and explicitly stated in the source text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "variants",
+    "family": "contract_formal",
+    "failure_mode": "none",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "effective date",
+        "date": "2025-03-01"
+      },
+      {
+        "kind": "field_number",
+        "field": "term or duration",
+        "number": 2.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Veridian Labs"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "098eafd700325934",
+      "trace_id": "b0db4784ee446bf4ff1f4e6ec8f1c12e",
+      "parent_span_id": "d59052944abde47c",
+      "name": "intake",
+      "started_at": "2026-11-22T14:49:44.824304+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "x06_license_formal",
+        "raw_text": "SOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor)   ____________ (Licensee)"
+      },
+      "output": {
+        "doc_id": "x06_license_formal",
+        "text": "SOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)",
+        "word_count": 64,
+        "char_count": 432
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5c85d1e6f28ca741",
+      "trace_id": "b0db4784ee446bf4ff1f4e6ec8f1c12e",
+      "parent_span_id": "d59052944abde47c",
+      "name": "extraction",
+      "started_at": "2026-11-22T14:49:44.824455+00:00",
+      "latency_s": 9.6671,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x06_license_formal",
+          "text": "SOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)",
+          "word_count": 64,
+          "char_count": 432
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Between Veridian Labs (\"Licensor\")"
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "and Lakeside Foods Inc. (\"Licensee\")."
+          },
+          {
+            "text": "$18,000",
+            "type": "amount",
+            "context": "Licensee shall pay $18,000 per year."
+          },
+          {
+            "text": "1 March 2025",
+            "type": "date",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "2 years",
+            "type": "key_term",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "SOFTWARE LICENSE AGREEMENT",
+            "type": "key_term",
+            "context": "SOFTWARE LICENSE AGREEMENT"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, monetary amounts, dates, and key terms were clearly identified and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Veridian Labs\",\n      \"type\": \"organization\",\n      \"context\": \"Between Veridian Labs (\\\"Licensor\\\")\"\n    },\n    {\n      \"text\": \"Lakeside Foods Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"and Lakeside Foods Inc. (\\\"Licensee\\\").\"\n    },\n    {\n      \"text\": \"$18,000\",\n      \"type\": \"amount\",\n      \"context\": \"Licensee shall pay $18,000 per year.\"\n    },\n    {\n      \"text\": \"1 March 2025\",\n      \"type\": \"date\",\n      \"context\": \"This Agreement begins on 1 March 2025 and runs for 2 years.\"\n    },\n    {\n      \"text\": \"2 years\",\n      \"type\": \"key_term\",\n      \"context\": \"This Agreement begins on 1 March 2025 and runs for 2 years.\"\n    },\n    {\n      \"text\": \"SOFTWARE LICENSE AGREEMENT\",\n      \"type\": \"key_term\",\n      \"context\": \"SOFTWARE LICENSE AGREEMENT\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, monetary amounts, dates, and key terms were clearly identified and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 191,
+          "completion_tokens": 321,
+          "latency_s": 5.2123,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, monetary amounts, dates, and key terms were clearly identified and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "13c310b7284d4f20",
+      "trace_id": "b0db4784ee446bf4ff1f4e6ec8f1c12e",
+      "parent_span_id": "d59052944abde47c",
+      "name": "classification",
+      "started_at": "2026-11-22T14:49:54.491563+00:00",
+      "latency_s": 2.2675,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x06_license_formal",
+          "text": "SOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)",
+          "word_count": 64,
+          "char_count": 432
+        },
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Between Veridian Labs (\"Licensor\")"
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "and Lakeside Foods Inc. (\"Licensee\")."
+          },
+          {
+            "text": "$18,000",
+            "type": "amount",
+            "context": "Licensee shall pay $18,000 per year."
+          },
+          {
+            "text": "1 March 2025",
+            "type": "date",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "2 years",
+            "type": "key_term",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "SOFTWARE LICENSE AGREEMENT",
+            "type": "key_term",
+            "context": "SOFTWARE LICENSE AGREEMENT"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "report",
+        "rationale": "The document is titled SOFTWARE LICENSE AGREEMENT, details terms, fees, and includes signature lines for both parties, which are definitive characteristics of a legal contract.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an agreement, outlines mutual obligations, and contains signature blocks."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)\n\nEXTRACTED ENTITIES:\n- [organization] Veridian Labs\n- [organization] Lakeside Foods Inc.\n- [amount] $18,000\n- [date] 1 March 2025\n- [key_term] 2 years\n- [key_term] SOFTWARE LICENSE AGREEMENT",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"report\",\n  \"rationale\": \"The document is titled SOFTWARE LICENSE AGREEMENT, details terms, fees, and includes signature lines for both parties, which are definitive characteristics of a legal contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an agreement, outlines mutual obligations, and contains signature blocks.\"\n}",
+          "prompt_tokens": 251,
+          "completion_tokens": 97,
+          "latency_s": 1.4801,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an agreement, outlines mutual obligations, and contains signature blocks.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "cc6b6a370abc0f8d",
+      "trace_id": "b0db4784ee446bf4ff1f4e6ec8f1c12e",
+      "parent_span_id": "d59052944abde47c",
+      "name": "summarization",
+      "started_at": "2026-11-22T14:49:56.759150+00:00",
+      "latency_s": 7.2999,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "x06_license_formal",
+          "text": "SOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)",
+          "word_count": 64,
+          "char_count": 432
+        },
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "Between Veridian Labs (\"Licensor\")"
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "and Lakeside Foods Inc. (\"Licensee\")."
+          },
+          {
+            "text": "$18,000",
+            "type": "amount",
+            "context": "Licensee shall pay $18,000 per year."
+          },
+          {
+            "text": "1 March 2025",
+            "type": "date",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "2 years",
+            "type": "key_term",
+            "context": "This Agreement begins on 1 March 2025 and runs for 2 years."
+          },
+          {
+            "text": "SOFTWARE LICENSE AGREEMENT",
+            "type": "key_term",
+            "context": "SOFTWARE LICENSE AGREEMENT"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Software License Agreement Summary",
+        "summary": "This Software License Agreement is between Veridian Labs and Lakeside Foods Inc., effective from 1 March 2025 for a term of 2 years. Licensee agrees to pay $18,000 per year for a non-exclusive software license. The agreement includes termination conditions for material breach upon 30 days notice.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Veridian Labs and Lakeside Foods Inc."
+          },
+          {
+            "name": "effective date",
+            "value": "1 March 2025"
+          },
+          {
+            "name": "term or duration",
+            "value": "2 years"
+          },
+          {
+            "name": "payment terms",
+            "value": "$18,000 per year"
+          },
+          {
+            "name": "key obligations",
+            "value": "Licensor grants a non-exclusive license to use the Software; Licensee shall pay the annual fee"
+          },
+          {
+            "name": "termination conditions",
+            "value": "Either party may terminate for material breach on 30 days notice"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required key fields for a contract are clearly and explicitly stated in the source text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSOFTWARE LICENSE AGREEMENT\nBetween Veridian Labs (\"Licensor\") and Lakeside Foods Inc. (\"Licensee\").\n1. Grant. Licensor grants Licensee a non-exclusive licence to use the Software.\n2. Fees. Licensee shall pay $18,000 per year.\n3. Term. This Agreement begins on 1 March 2025 and runs for 2 years.\n4. Termination. Either party may terminate for material breach on 30 days notice.\nSigned: ____________ (Licensor) ____________ (Licensee)\n\nEXTRACTED ENTITIES:\n- [organization] Veridian Labs\n- [organization] Lakeside Foods Inc.\n- [amount] $18,000\n- [date] 1 March 2025\n- [key_term] 2 years\n- [key_term] SOFTWARE LICENSE AGREEMENT",
+          "raw_response": "{\n  \"title\": \"Software License Agreement Summary\",\n  \"summary\": \"This Software License Agreement is between Veridian Labs and Lakeside Foods Inc., effective from 1 March 2025 for a term of 2 years. Licensee agrees to pay $18,000 per year for a non-exclusive software license. The agreement includes termination conditions for material breach upon 30 days notice.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Veridian Labs and Lakeside Foods Inc.\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"1 March 2025\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"2 years\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$18,000 per year\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Licensor grants a non-exclusive license to use the Software; Licensee shall pay the annual fee\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Either party may terminate for material breach on 30 days notice\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required key fields for a contract are clearly and explicitly stated in the source text.\"\n}",
+          "prompt_tokens": 276,
+          "completion_tokens": 322,
+          "latency_s": 2.7799,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields for a contract are clearly and explicitly stated in the source text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "trace_id": "ca1d50dd8954b7c52900e70ca4f1b6c6",
+  "root_span_id": "c97a10c452458467",
+  "doc_id": "doc_009_similar_names_dates",
+  "started_at": "2026-11-10T10:27:12.871417+00:00",
+  "ended_at": "2026-11-10T10:27:35.145323+00:00",
+  "duration_s": 22.274,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "doc_009_similar_names_dates",
+    "entities": [
+      {
+        "text": "John Smith",
+        "type": "person",
+        "context": "prepared by John Smith (CFO)"
+      },
+      {
+        "text": "Jon Smyth",
+        "type": "person",
+        "context": "Reviewed by Jon Smyth (Audit)"
+      },
+      {
+        "text": "Joan Smith",
+        "type": "person",
+        "context": "Joan Smith (Legal)"
+      },
+      {
+        "text": "31 Dec 2023",
+        "type": "date",
+        "context": "closed on 31 Dec 2023"
+      },
+      {
+        "text": "15 Feb 2024",
+        "type": "date",
+        "context": "audit finished 15 Feb 2024"
+      },
+      {
+        "text": "28 Feb 2024",
+        "type": "date",
+        "context": "board met 28 Feb 2024"
+      },
+      {
+        "text": "$48.2M",
+        "type": "amount",
+        "context": "Revenue was $48.2M"
+      },
+      {
+        "text": "$41.9M",
+        "type": "amount",
+        "context": "up from $41.9M"
+      },
+      {
+        "text": "Revenue",
+        "type": "key_term",
+        "context": "Revenue was $48.2M"
+      },
+      {
+        "text": "Audit",
+        "type": "key_term",
+        "context": "Audit found no material issues"
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "FY2023 Board Update Summary",
+      "summary": "The FY2023 financial report prepared by CFO John Smith and reviewed by Audit and Legal details the fiscal year ending December 31, 2023. Revenue increased to $48.2M from $41.9M in the previous period. The audit was completed on February 15, 2024, with no material issues found, and the board meeting took place on February 28, 2024.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To provide the board with the FY2023 financial update and audit results."
+        },
+        {
+          "name": "main_findings",
+          "value": "Revenue increased compared to the previous period and the audit found no material issues."
+        },
+        {
+          "name": "key_metrics",
+          "value": "FY2023 Revenue: $48.2M, FY2022 Revenue: $41.9M"
+        },
+        {
+          "name": "conclusions",
+          "value": "The financial year closed successfully with a clean audit."
+        },
+        {
+          "name": "recommendations",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required fields are directly supported by clear and unambiguous data in the source document."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "report",
+    "failure_mode": "entity_confusion"
+  },
+  "spans": [
+    {
+      "span_id": "fbbb4ca62e560870",
+      "trace_id": "ca1d50dd8954b7c52900e70ca4f1b6c6",
+      "parent_span_id": "c97a10c452458467",
+      "name": "intake",
+      "started_at": "2026-11-10T10:27:12.871508+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_009_similar_names_dates",
+        "raw_text": "Board Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues."
+      },
+      "output": {
+        "doc_id": "doc_009_similar_names_dates",
+        "text": "Board Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.",
+        "word_count": 45,
+        "char_count": 254
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "42844628322a6f87",
+      "trace_id": "ca1d50dd8954b7c52900e70ca4f1b6c6",
+      "parent_span_id": "c97a10c452458467",
+      "name": "extraction",
+      "started_at": "2026-11-10T10:27:12.871729+00:00",
+      "latency_s": 6.0427,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_009_similar_names_dates",
+          "text": "Board Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 254
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "John Smith",
+            "type": "person",
+            "context": "prepared by John Smith (CFO)"
+          },
+          {
+            "text": "Jon Smyth",
+            "type": "person",
+            "context": "Reviewed by Jon Smyth (Audit)"
+          },
+          {
+            "text": "Joan Smith",
+            "type": "person",
+            "context": "Joan Smith (Legal)"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "closed on 31 Dec 2023"
+          },
+          {
+            "text": "15 Feb 2024",
+            "type": "date",
+            "context": "audit finished 15 Feb 2024"
+          },
+          {
+            "text": "28 Feb 2024",
+            "type": "date",
+            "context": "board met 28 Feb 2024"
+          },
+          {
+            "text": "$48.2M",
+            "type": "amount",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "$41.9M",
+            "type": "amount",
+            "context": "up from $41.9M"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All requested entities (people, dates, amounts, key terms) are clearly identifiable and successfully extracted from the short text."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nBoard Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"John Smith\",\n      \"type\": \"person\",\n      \"context\": \"prepared by John Smith (CFO)\"\n    },\n    {\n      \"text\": \"Jon Smyth\",\n      \"type\": \"person\",\n      \"context\": \"Reviewed by Jon Smyth (Audit)\"\n    },\n    {\n      \"text\": \"Joan Smith\",\n      \"type\": \"person\",\n      \"context\": \"Joan Smith (Legal)\"\n    },\n    {\n      \"text\": \"31 Dec 2023\",\n      \"type\": \"date\",\n      \"context\": \"closed on 31 Dec 2023\"\n    },\n    {\n      \"text\": \"15 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"audit finished 15 Feb 2024\"\n    },\n    {\n      \"text\": \"28 Feb 2024\",\n      \"type\": \"date\",\n      \"context\": \"board met 28 Feb 2024\"\n    },\n    {\n      \"text\": \"$48.2M\",\n      \"type\": \"amount\",\n      \"context\": \"Revenue was $48.2M\"\n    },\n    {\n      \"text\": \"$41.9M\",\n      \"type\": \"amount\",\n      \"context\": \"up from $41.9M\"\n    },\n    {\n      \"text\": \"Revenue\",\n      \"type\": \"key_term\",\n      \"context\": \"Revenue was $48.2M\"\n    },\n    {\n      \"text\": \"Audit\",\n      \"type\": \"key_term\",\n      \"context\": \"Audit found no material issues\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All requested entities (people, dates, amounts, key terms) are clearly identifiable and successfully extracted from the short text.\"\n}",
+          "prompt_tokens": 167,
+          "completion_tokens": 457,
+          "latency_s": 1.4804,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All requested entities (people, dates, amounts, key terms) are clearly identifiable and successfully extracted from the short text.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7d89c2c96e2f53b4",
+      "trace_id": "ca1d50dd8954b7c52900e70ca4f1b6c6",
+      "parent_span_id": "c97a10c452458467",
+      "name": "classification",
+      "started_at": "2026-11-10T10:27:18.914540+00:00",
+      "latency_s": 14.2826,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_009_similar_names_dates",
+          "text": "Board Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 254
+        },
+        "entities": [
+          {
+            "text": "John Smith",
+            "type": "person",
+            "context": "prepared by John Smith (CFO)"
+          },
+          {
+            "text": "Jon Smyth",
+            "type": "person",
+            "context": "Reviewed by Jon Smyth (Audit)"
+          },
+          {
+            "text": "Joan Smith",
+            "type": "person",
+            "context": "Joan Smith (Legal)"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "closed on 31 Dec 2023"
+          },
+          {
+            "text": "15 Feb 2024",
+            "type": "date",
+            "context": "audit finished 15 Feb 2024"
+          },
+          {
+            "text": "28 Feb 2024",
+            "type": "date",
+            "context": "board met 28 Feb 2024"
+          },
+          {
+            "text": "$48.2M",
+            "type": "amount",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "$41.9M",
+            "type": "amount",
+            "context": "up from $41.9M"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is a Board Update summarizing financial performance, audit results, and meeting dates, which aligns with the characteristics of a formal report.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is a Board Update with financial metrics and audit reviews, which is a textbook executive report."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] John Smith\n- [person] Jon Smyth\n- [person] Joan Smith\n- [date] 31 Dec 2023\n- [date] 15 Feb 2024\n- [date] 28 Feb 2024\n- [amount] $48.2M\n- [amount] $41.9M\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is a Board Update summarizing financial performance, audit results, and meeting dates, which aligns with the characteristics of a formal report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is a Board Update with financial metrics and audit reviews, which is a textbook executive report.\"\n}",
+          "prompt_tokens": 265,
+          "completion_tokens": 99,
+          "latency_s": 9.7633,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is a Board Update with financial metrics and audit reviews, which is a textbook executive report.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "b9a5ea6cb0cc5f09",
+      "trace_id": "ca1d50dd8954b7c52900e70ca4f1b6c6",
+      "parent_span_id": "c97a10c452458467",
+      "name": "summarization",
+      "started_at": "2026-11-10T10:27:33.197252+00:00",
+      "latency_s": 1.948,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_009_similar_names_dates",
+          "text": "Board Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.",
+          "word_count": 45,
+          "char_count": 254
+        },
+        "entities": [
+          {
+            "text": "John Smith",
+            "type": "person",
+            "context": "prepared by John Smith (CFO)"
+          },
+          {
+            "text": "Jon Smyth",
+            "type": "person",
+            "context": "Reviewed by Jon Smyth (Audit)"
+          },
+          {
+            "text": "Joan Smith",
+            "type": "person",
+            "context": "Joan Smith (Legal)"
+          },
+          {
+            "text": "31 Dec 2023",
+            "type": "date",
+            "context": "closed on 31 Dec 2023"
+          },
+          {
+            "text": "15 Feb 2024",
+            "type": "date",
+            "context": "audit finished 15 Feb 2024"
+          },
+          {
+            "text": "28 Feb 2024",
+            "type": "date",
+            "context": "board met 28 Feb 2024"
+          },
+          {
+            "text": "$48.2M",
+            "type": "amount",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "$41.9M",
+            "type": "amount",
+            "context": "up from $41.9M"
+          },
+          {
+            "text": "Revenue",
+            "type": "key_term",
+            "context": "Revenue was $48.2M"
+          },
+          {
+            "text": "Audit",
+            "type": "key_term",
+            "context": "Audit found no material issues"
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "FY2023 Board Update Summary",
+        "summary": "The FY2023 financial report prepared by CFO John Smith and reviewed by Audit and Legal details the fiscal year ending December 31, 2023. Revenue increased to $48.2M from $41.9M in the previous period. The audit was completed on February 15, 2024, with no material issues found, and the board meeting took place on February 28, 2024.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To provide the board with the FY2023 financial update and audit results."
+          },
+          {
+            "name": "main_findings",
+            "value": "Revenue increased compared to the previous period and the audit found no material issues."
+          },
+          {
+            "name": "key_metrics",
+            "value": "FY2023 Revenue: $48.2M, FY2022 Revenue: $41.9M"
+          },
+          {
+            "name": "conclusions",
+            "value": "The financial year closed successfully with a clean audit."
+          },
+          {
+            "name": "recommendations",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required fields are directly supported by clear and unambiguous data in the source document."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nBoard Update, prepared by John Smith (CFO). Reviewed by Jon Smyth (Audit) and Joan Smith (Legal).\nFY2023 closed on 31 Dec 2023; the audit finished 15 Feb 2024; the board met 28 Feb 2024.\nRevenue was $48.2M, up from $41.9M. Audit found no material issues.\n\nEXTRACTED ENTITIES:\n- [person] John Smith\n- [person] Jon Smyth\n- [person] Joan Smith\n- [date] 31 Dec 2023\n- [date] 15 Feb 2024\n- [date] 28 Feb 2024\n- [amount] $48.2M\n- [amount] $41.9M\n- [key_term] Revenue\n- [key_term] Audit",
+          "raw_response": "{\n  \"title\": \"FY2023 Board Update Summary\",\n  \"summary\": \"The FY2023 financial report prepared by CFO John Smith and reviewed by Audit and Legal details the fiscal year ending December 31, 2023. Revenue increased to $48.2M from $41.9M in the previous period. The audit was completed on February 15, 2024, with no material issues found, and the board meeting took place on February 28, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To provide the board with the FY2023 financial update and audit results.\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Revenue increased compared to the previous period and the audit found no material issues.\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"FY2023 Revenue: $48.2M, FY2022 Revenue: $41.9M\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"The financial year closed successfully with a clean audit.\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required fields are directly supported by clear and unambiguous data in the source document.\"\n}",
+          "prompt_tokens": 284,
+          "completion_tokens": 342,
+          "latency_s": 1.9478,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required fields are directly supported by clear and unambiguous data in the source document.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

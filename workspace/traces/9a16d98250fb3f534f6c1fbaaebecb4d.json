@@ -1,0 +1,402 @@
+{
+  "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+  "root_span_id": "5058961ec907023a",
+  "doc_id": "d27_net_terms",
+  "started_at": "2026-11-10T14:17:09.959852+00:00",
+  "ended_at": "2026-11-10T14:17:28.134565+00:00",
+  "duration_s": 18.175,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d27_net_terms",
+    "entities": [
+      {
+        "text": "Alder Freight Inc.",
+        "type": "organization",
+        "context": "From: Alder Freight Inc."
+      },
+      {
+        "text": "Zenith Office Co.",
+        "type": "organization",
+        "context": "To: Zenith Office Co."
+      },
+      {
+        "text": "11 February 2024",
+        "type": "date",
+        "context": "Date: 11 February 2024"
+      },
+      {
+        "text": "$310.00",
+        "type": "amount",
+        "context": "16x Standing desks @ $310.00 = $4,960.00"
+      },
+      {
+        "text": "$4,960.00",
+        "type": "amount",
+        "context": "16x Standing desks @ $310.00 = $4,960.00"
+      },
+      {
+        "text": "$4,960.00 USD",
+        "type": "amount",
+        "context": "Total: $4,960.00 USD"
+      },
+      {
+        "text": "Standing desks",
+        "type": "key_term",
+        "context": "16x Standing desks @ $310.00 = $4,960.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 4999 from Alder Freight Inc. to Zenith Office Co.",
+      "summary": "This invoice from Alder Freight Inc. to Zenith Office Co. is for 16 standing desks at a total of $4,960.00 USD, due within 14 days of the invoice date.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Alder Freight Inc."
+        },
+        {
+          "name": "customer",
+          "value": "Zenith Office Co."
+        },
+        {
+          "name": "invoice number",
+          "value": "4999"
+        },
+        {
+          "name": "line items",
+          "value": "16x Standing desks @ $310.00 = $4,960.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$4,960.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "25 February 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 4960.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Alder Freight Inc."
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-02-25"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "0d9953a44c8656f0",
+      "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+      "parent_span_id": "5058961ec907023a",
+      "name": "intake",
+      "started_at": "2026-11-10T14:17:09.959958+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d27_net_terms",
+        "raw_text": "INVOICE #4999\nFrom: Alder Freight Inc.   To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date."
+      },
+      "output": {
+        "doc_id": "d27_net_terms",
+        "text": "INVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+        "word_count": 33,
+        "char_count": 196
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "97275ec69ebbe468",
+      "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+      "parent_span_id": "5058961ec907023a",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:17:09.960163+00:00",
+      "latency_s": 6.6591,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d27_net_terms",
+          "text": "INVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+          "word_count": 33,
+          "char_count": 196
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "To: Zenith Office Co."
+          },
+          {
+            "text": "11 February 2024",
+            "type": "date",
+            "context": "Date: 11 February 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00 USD",
+            "type": "amount",
+            "context": "Total: $4,960.00 USD"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short and clearly structured, allowing for all key entities to be accurately extracted."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Alder Freight Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Alder Freight Inc.\"\n    },\n    {\n      \"text\": \"Zenith Office Co.\",\n      \"type\": \"organization\",\n      \"context\": \"To: Zenith Office Co.\"\n    },\n    {\n      \"text\": \"11 February 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 11 February 2024\"\n    },\n    {\n      \"text\": \"$310.00\",\n      \"type\": \"amount\",\n      \"context\": \"16x Standing desks @ $310.00 = $4,960.00\"\n    },\n    {\n      \"text\": \"$4,960.00\",\n      \"type\": \"amount\",\n      \"context\": \"16x Standing desks @ $310.00 = $4,960.00\"\n    },\n    {\n      \"text\": \"$4,960.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $4,960.00 USD\"\n    },\n    {\n      \"text\": \"Standing desks\",\n      \"type\": \"key_term\",\n      \"context\": \"16x Standing desks @ $310.00 = $4,960.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short and clearly structured, allowing for all key entities to be accurately extracted.\"\n}",
+          "prompt_tokens": 160,
+          "completion_tokens": 386,
+          "latency_s": 6.6589,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and clearly structured, allowing for all key entities to be accurately extracted.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f9b0b77186a29614",
+      "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+      "parent_span_id": "5058961ec907023a",
+      "name": "classification",
+      "started_at": "2026-11-10T14:17:16.619357+00:00",
+      "latency_s": 5.9825,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d27_net_terms",
+          "text": "INVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+          "word_count": 33,
+          "char_count": 196
+        },
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "To: Zenith Office Co."
+          },
+          {
+            "text": "11 February 2024",
+            "type": "date",
+            "context": "Date: 11 February 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00 USD",
+            "type": "amount",
+            "context": "Total: $4,960.00 USD"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document contains standard invoice elements such as an invoice number, line items with quantities and unit prices, a total amount due, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document is explicitly titled 'INVOICE #4999' and clearly lists billing entities, items, and a total due."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.\n\nEXTRACTED ENTITIES:\n- [organization] Alder Freight Inc.\n- [organization] Zenith Office Co.\n- [date] 11 February 2024\n- [amount] $310.00\n- [amount] $4,960.00\n- [amount] $4,960.00 USD\n- [key_term] Standing desks",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, line items with quantities and unit prices, a total amount due, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is explicitly titled 'INVOICE #4999' and clearly lists billing entities, items, and a total due.\"\n}",
+          "prompt_tokens": 239,
+          "completion_tokens": 106,
+          "latency_s": 5.9823,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is explicitly titled 'INVOICE #4999' and clearly lists billing entities, items, and a total due.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "892207c6778fb158",
+      "trace_id": "9a16d98250fb3f534f6c1fbaaebecb4d",
+      "parent_span_id": "5058961ec907023a",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:17:22.601942+00:00",
+      "latency_s": 5.5325,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d27_net_terms",
+          "text": "INVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.",
+          "word_count": 33,
+          "char_count": 196
+        },
+        "entities": [
+          {
+            "text": "Alder Freight Inc.",
+            "type": "organization",
+            "context": "From: Alder Freight Inc."
+          },
+          {
+            "text": "Zenith Office Co.",
+            "type": "organization",
+            "context": "To: Zenith Office Co."
+          },
+          {
+            "text": "11 February 2024",
+            "type": "date",
+            "context": "Date: 11 February 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00",
+            "type": "amount",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "text": "$4,960.00 USD",
+            "type": "amount",
+            "context": "Total: $4,960.00 USD"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "16x Standing desks @ $310.00 = $4,960.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 4999 from Alder Freight Inc. to Zenith Office Co.",
+        "summary": "This invoice from Alder Freight Inc. to Zenith Office Co. is for 16 standing desks at a total of $4,960.00 USD, due within 14 days of the invoice date.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Alder Freight Inc."
+          },
+          {
+            "name": "customer",
+            "value": "Zenith Office Co."
+          },
+          {
+            "name": "invoice number",
+            "value": "4999"
+          },
+          {
+            "name": "line items",
+            "value": "16x Standing desks @ $310.00 = $4,960.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$4,960.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "25 February 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #4999\nFrom: Alder Freight Inc. To: Zenith Office Co.\nDate: 11 February 2024\nItems: 16x Standing desks @ $310.00 = $4,960.00\nTotal: $4,960.00 USD\nPayable within 14 days of the invoice date.\n\nEXTRACTED ENTITIES:\n- [organization] Alder Freight Inc.\n- [organization] Zenith Office Co.\n- [date] 11 February 2024\n- [amount] $310.00\n- [amount] $4,960.00\n- [amount] $4,960.00 USD\n- [key_term] Standing desks",
+          "raw_response": "{\n  \"title\": \"Invoice 4999 from Alder Freight Inc. to Zenith Office Co.\",\n  \"summary\": \"This invoice from Alder Freight Inc. to Zenith Office Co. is for 16 standing desks at a total of $4,960.00 USD, due within 14 days of the invoice date.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Alder Freight Inc.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Zenith Office Co.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"4999\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"16x Standing desks @ $310.00 = $4,960.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$4,960.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"25 February 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice details including vendor, customer, line items, and totals are clearly provided in the text.\"\n}",
+          "prompt_tokens": 264,
+          "completion_tokens": 307,
+          "latency_s": 5.5147,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "oracle_ebf64e54",
+  "trace_id": "ebf64e5462472b1f316f84539cd56623",
+  "doc_id": "d22_ocr_noise",
+  "created_at": "2026-11-22T17:43:05.345889+00:00",
+  "input_text": "INV0ICE #2964\nFr0m: Copperfield Ltd.   To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 2964 from Copperfield Ltd. to Redwood Partners",
+    "summary": "This is an invoice issued by Copperfield Ltd. to Redwood Partners for 10 printer cartridges totaling $420.00 USD, with a due date within 30 days of 17 July 2024.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Copperfield Ltd."
+      },
+      {
+        "name": "customer",
+        "value": "Redwood Partners"
+      },
+      {
+        "name": "invoice number",
+        "value": "2964"
+      },
+      {
+        "name": "line items",
+        "value": "10x Printer cartridges @ $42.00 = $420.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$420.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "16 August 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-08-16",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

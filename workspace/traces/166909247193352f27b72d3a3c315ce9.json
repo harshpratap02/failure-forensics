@@ -1,0 +1,325 @@
+{
+  "trace_id": "166909247193352f27b72d3a3c315ce9",
+  "root_span_id": "2a61039d3c49e7be",
+  "doc_id": "doc_002_contract_no_dates",
+  "started_at": "2026-11-05T15:17:42.132017+00:00",
+  "ended_at": "2026-11-05T15:18:36.617694+00:00",
+  "duration_s": 54.486,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "doc_002_contract_no_dates",
+    "entities": [
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+      },
+      {
+        "text": "Castellan Retail",
+        "type": "organization",
+        "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+      },
+      {
+        "text": "$12,000",
+        "type": "amount",
+        "context": "Client shall pay a fee of $12,000 per month."
+      },
+      {
+        "text": "monthly data reports",
+        "type": "key_term",
+        "context": "Provider will deliver monthly data reports."
+      },
+      {
+        "text": "Confidentiality obligations",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Services Agreement Summary",
+      "summary": "This Services Agreement is between Northwind Analytics and Castellan Retail, where the Provider delivers monthly data reports for a fee of $12,000 per month. The agreement includes termination provisions requiring written notice and ensures confidentiality obligations survive termination.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Northwind Analytics and Castellan Retail"
+        },
+        {
+          "name": "effective date",
+          "value": "not specified"
+        },
+        {
+          "name": "term or duration",
+          "value": "not specified"
+        },
+        {
+          "name": "payment terms",
+          "value": "$12,000 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Provider delivers monthly data reports; Client pays $12,000 per month; confidentiality obligations survive termination"
+        },
+        {
+          "name": "termination conditions",
+          "value": "Either party may terminate with written notice"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and concise, providing clear details for most key fields though missing dates and exact term length."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "contract",
+    "failure_mode": "missing_dates"
+  },
+  "spans": [
+    {
+      "span_id": "668e302339807c67",
+      "trace_id": "166909247193352f27b72d3a3c315ce9",
+      "parent_span_id": "2a61039d3c49e7be",
+      "name": "intake",
+      "started_at": "2026-11-05T15:17:42.132160+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_002_contract_no_dates",
+        "raw_text": "SERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "doc_002_contract_no_dates",
+        "text": "SERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+        "word_count": 40,
+        "char_count": 301
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "46b8b114d69a024d",
+      "trace_id": "166909247193352f27b72d3a3c315ce9",
+      "parent_span_id": "2a61039d3c49e7be",
+      "name": "extraction",
+      "started_at": "2026-11-05T15:17:42.132370+00:00",
+      "latency_s": 21.6614,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_002_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 40,
+          "char_count": 301
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "monthly data reports",
+            "type": "key_term",
+            "context": "Provider will deliver monthly data reports."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified with exact contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Northwind Analytics (\\\"Provider\\\") and Castellan Retail (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"Castellan Retail\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Northwind Analytics (\\\"Provider\\\") and Castellan Retail (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$12,000\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay a fee of $12,000 per month.\"\n    },\n    {\n      \"text\": \"monthly data reports\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver monthly data reports.\"\n    },\n    {\n      \"text\": \"Confidentiality obligations\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified with exact contexts.\"\n}",
+          "prompt_tokens": 135,
+          "completion_tokens": 281,
+          "latency_s": 17.0948,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all key entities such as organizations, amounts, and key terms were clearly identified with exact contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "497c249c1a991614",
+      "trace_id": "166909247193352f27b72d3a3c315ce9",
+      "parent_span_id": "2a61039d3c49e7be",
+      "name": "classification",
+      "started_at": "2026-11-05T15:18:03.793865+00:00",
+      "latency_s": 2.7227,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_002_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 40,
+          "char_count": 301
+        },
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "monthly data reports",
+            "type": "key_term",
+            "context": "Provider will deliver monthly data reports."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is titled SERVICES AGREEMENT, outlines obligations between two parties, specifies fees, and discusses termination and confidentiality terms, which are standard components of a binding legal contract.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an agreement and contains standard legal clauses like termination and confidentiality."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Northwind Analytics\n- [organization] Castellan Retail\n- [amount] $12,000\n- [key_term] monthly data reports\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is titled SERVICES AGREEMENT, outlines obligations between two parties, specifies fees, and discusses termination and confidentiality terms, which are standard components of a binding legal contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an agreement and contains standard legal clauses like termination and confidentiality.\"\n}",
+          "prompt_tokens": 180,
+          "completion_tokens": 102,
+          "latency_s": 2.7224,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an agreement and contains standard legal clauses like termination and confidentiality.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "337331413acb72b7",
+      "trace_id": "166909247193352f27b72d3a3c315ce9",
+      "parent_span_id": "2a61039d3c49e7be",
+      "name": "summarization",
+      "started_at": "2026-11-05T15:18:06.516626+00:00",
+      "latency_s": 30.1009,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_002_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 40,
+          "char_count": 301
+        },
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "Castellan Retail",
+            "type": "organization",
+            "context": "This Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "monthly data reports",
+            "type": "key_term",
+            "context": "Provider will deliver monthly data reports."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Services Agreement Summary",
+        "summary": "This Services Agreement is between Northwind Analytics and Castellan Retail, where the Provider delivers monthly data reports for a fee of $12,000 per month. The agreement includes termination provisions requiring written notice and ensures confidentiality obligations survive termination.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Northwind Analytics and Castellan Retail"
+          },
+          {
+            "name": "effective date",
+            "value": "not specified"
+          },
+          {
+            "name": "term or duration",
+            "value": "not specified"
+          },
+          {
+            "name": "payment terms",
+            "value": "$12,000 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Provider delivers monthly data reports; Client pays $12,000 per month; confidentiality obligations survive termination"
+          },
+          {
+            "name": "termination conditions",
+            "value": "Either party may terminate with written notice"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document is very short and concise, providing clear details for most key fields though missing dates and exact term length."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Northwind Analytics (\"Provider\") and Castellan Retail (\"Client\").\nProvider will deliver monthly data reports. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Northwind Analytics\n- [organization] Castellan Retail\n- [amount] $12,000\n- [key_term] monthly data reports\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"title\": \"Services Agreement Summary\",\n  \"summary\": \"This Services Agreement is between Northwind Analytics and Castellan Retail, where the Provider delivers monthly data reports for a fee of $12,000 per month. The agreement includes termination provisions requiring written notice and ensures confidentiality obligations survive termination.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Northwind Analytics and Castellan Retail\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$12,000 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Provider delivers monthly data reports; Client pays $12,000 per month; confidentiality obligations survive termination\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Either party may terminate with written notice\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document is very short and concise, providing clear details for most key fields though missing dates and exact term length.\"\n}",
+          "prompt_tokens": 205,
+          "completion_tokens": 298,
+          "latency_s": 5.7545,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and concise, providing clear details for most key fields though missing dates and exact term length.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

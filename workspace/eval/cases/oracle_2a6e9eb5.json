@@ -1,0 +1,68 @@
+{
+  "case_id": "oracle_2a6e9eb5",
+  "trace_id": "2a6e9eb5bbccc85c22e0cdd8760ccda6",
+  "doc_id": "d23_net_terms",
+  "created_at": "2026-11-10T15:19:30.503112+00:00",
+  "input_text": "INVOICE #1976\nFrom: Alder Freight Inc.   To: Kestrel Logistics GmbH\nDate: 12 November 2024\nItems: 9x Laptop stands @ $55.00 = $495.00\nTotal: $495.00 USD\nPlease remit total within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 1976 from Alder Freight Inc. to Kestrel Logistics GmbH",
+    "summary": "This is an invoice issued by Alder Freight Inc. to Kestrel Logistics GmbH for the purchase of 9 laptop stands totaling $495.00 USD, with payment due within 30 days.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Alder Freight Inc."
+      },
+      {
+        "name": "customer",
+        "value": "Kestrel Logistics GmbH"
+      },
+      {
+        "name": "invoice number",
+        "value": "1976"
+      },
+      {
+        "name": "line items",
+        "value": "9x Laptop stands @ $55.00 = $495.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$495.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "12 December 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-12-12",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "field_number",
+      "field": "total amount and currency",
+      "number": 495.0
+    },
+    {
+      "kind": "entity_present",
+      "text": "Alder Freight Inc."
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "trace_id": "bf7b7d5c2ac659f580634992dc587c15",
+  "root_span_id": "6a045407f8e3a9b1",
+  "doc_id": "d21_clean_report",
+  "started_at": "2026-11-10T14:14:58.485185+00:00",
+  "ended_at": "2026-11-10T14:15:21.004982+00:00",
+  "duration_s": 22.52,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d21_clean_report",
+    "entities": [
+      {
+        "text": "Victor Alvarez",
+        "type": "person",
+        "context": "Prepared by: Victor Alvarez, Support Operations"
+      },
+      {
+        "text": "Q3 2024",
+        "type": "date",
+        "context": "Q3 2024 Customer Support Report"
+      },
+      {
+        "text": "Support Operations",
+        "type": "organization",
+        "context": "Prepared by: Victor Alvarez, Support Operations"
+      },
+      {
+        "text": "10,769",
+        "type": "key_term",
+        "context": "Ticket volume rose 19% to 10,769."
+      },
+      {
+        "text": "95%",
+        "type": "key_term",
+        "context": "CSAT held steady at 95%."
+      }
+    ],
+    "doc_type": "report",
+    "summary": {
+      "title": "Q3 2024 Customer Support Report Summary",
+      "summary": "The Q3 2024 customer support report indicates a 19 percent increase in ticket volume to 10,769, while the median first response time improved from 6.7 hours to 5.0 hours. Customer satisfaction (CSAT) remained stable at 95 percent. To manage the upcoming Q4 peak, the report recommends hiring eight additional agents.",
+      "key_fields": [
+        {
+          "name": "purpose",
+          "value": "To evaluate Q3 2024 customer support performance and operational metrics"
+        },
+        {
+          "name": "main_findings",
+          "value": "Ticket volume rose 19% to 10,769, and median first response time fell to 5.0 hours"
+        },
+        {
+          "name": "key_metrics",
+          "value": "Ticket volume: 10,769; First response time: 5.0 hours; CSAT: 95%"
+        },
+        {
+          "name": "conclusions",
+          "value": "Support efficiency improved despite higher ticket volumes, with customer satisfaction holding steady"
+        },
+        {
+          "name": "recommendations",
+          "value": "Hire 8 additional agents before the Q4 peak"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is clear, concise, and contains all necessary information to extract the required report fields accurately."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_report",
+    "failure_mode": "none",
+    "expected_type": "report",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "report"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Victor Alvarez"
+      },
+      {
+        "kind": "entity_present",
+        "text": "10,769"
+      },
+      {
+        "kind": "no_invented_dates"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "6c6382cf75ef21aa",
+      "trace_id": "bf7b7d5c2ac659f580634992dc587c15",
+      "parent_span_id": "6a045407f8e3a9b1",
+      "name": "intake",
+      "started_at": "2026-11-10T14:14:58.485281+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d21_clean_report",
+        "raw_text": "Q3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak."
+      },
+      "output": {
+        "doc_id": "d21_clean_report",
+        "text": "Q3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.",
+        "word_count": 40,
+        "char_count": 250
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "8ede22fa5c431d8c",
+      "trace_id": "bf7b7d5c2ac659f580634992dc587c15",
+      "parent_span_id": "6a045407f8e3a9b1",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:14:58.485480+00:00",
+      "latency_s": 10.0536,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d21_clean_report",
+          "text": "Q3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 250
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "Q3 2024",
+            "type": "date",
+            "context": "Q3 2024 Customer Support Report"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "10,769",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 10,769."
+          },
+          {
+            "text": "95%",
+            "type": "key_term",
+            "context": "CSAT held steady at 95%."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities present in the short text were successfully extracted with exact context snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nQ3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Victor Alvarez\",\n      \"type\": \"person\",\n      \"context\": \"Prepared by: Victor Alvarez, Support Operations\"\n    },\n    {\n      \"text\": \"Q3 2024\",\n      \"type\": \"date\",\n      \"context\": \"Q3 2024 Customer Support Report\"\n    },\n    {\n      \"text\": \"Support Operations\",\n      \"type\": \"organization\",\n      \"context\": \"Prepared by: Victor Alvarez, Support Operations\"\n    },\n    {\n      \"text\": \"10,769\",\n      \"type\": \"key_term\",\n      \"context\": \"Ticket volume rose 19% to 10,769.\"\n    },\n    {\n      \"text\": \"95%\",\n      \"type\": \"key_term\",\n      \"context\": \"CSAT held steady at 95%.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities present in the short text were successfully extracted with exact context snippets.\"\n}",
+          "prompt_tokens": 151,
+          "completion_tokens": 256,
+          "latency_s": 6.2012,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities present in the short text were successfully extracted with exact context snippets.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fc30f5caefe8f1cc",
+      "trace_id": "bf7b7d5c2ac659f580634992dc587c15",
+      "parent_span_id": "6a045407f8e3a9b1",
+      "name": "classification",
+      "started_at": "2026-11-10T14:15:08.539180+00:00",
+      "latency_s": 6.1807,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d21_clean_report",
+          "text": "Q3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 250
+        },
+        "entities": [
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "Q3 2024",
+            "type": "date",
+            "context": "Q3 2024 Customer Support Report"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "10,769",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 10,769."
+          },
+          {
+            "text": "95%",
+            "type": "key_term",
+            "context": "CSAT held steady at 95%."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "report",
+        "runner_up_type": "correspondence",
+        "rationale": "The document provides a structured summary of operational metrics, performance data, and recommendations for a specific quarter, which is characteristic of a business report.",
+        "confidence": 5,
+        "confidence_reason": "The document contains explicit headings, prepared-by information, statistical metrics, and recommendations typical of a formal performance report."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Victor Alvarez\n- [date] Q3 2024\n- [organization] Support Operations\n- [key_term] 10,769\n- [key_term] 95%",
+          "raw_response": "{\n  \"doc_type\": \"report\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document provides a structured summary of operational metrics, performance data, and recommendations for a specific quarter, which is characteristic of a business report.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains explicit headings, prepared-by information, statistical metrics, and recommendations typical of a formal performance report.\"\n}",
+          "prompt_tokens": 199,
+          "completion_tokens": 100,
+          "latency_s": 6.1804,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains explicit headings, prepared-by information, statistical metrics, and recommendations typical of a formal performance report.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "452e6d90dfd5a6b2",
+      "trace_id": "bf7b7d5c2ac659f580634992dc587c15",
+      "parent_span_id": "6a045407f8e3a9b1",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:15:14.719939+00:00",
+      "latency_s": 6.2849,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d21_clean_report",
+          "text": "Q3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.",
+          "word_count": 40,
+          "char_count": 250
+        },
+        "entities": [
+          {
+            "text": "Victor Alvarez",
+            "type": "person",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "Q3 2024",
+            "type": "date",
+            "context": "Q3 2024 Customer Support Report"
+          },
+          {
+            "text": "Support Operations",
+            "type": "organization",
+            "context": "Prepared by: Victor Alvarez, Support Operations"
+          },
+          {
+            "text": "10,769",
+            "type": "key_term",
+            "context": "Ticket volume rose 19% to 10,769."
+          },
+          {
+            "text": "95%",
+            "type": "key_term",
+            "context": "CSAT held steady at 95%."
+          }
+        ],
+        "doc_type": "report"
+      },
+      "output": {
+        "title": "Q3 2024 Customer Support Report Summary",
+        "summary": "The Q3 2024 customer support report indicates a 19 percent increase in ticket volume to 10,769, while the median first response time improved from 6.7 hours to 5.0 hours. Customer satisfaction (CSAT) remained stable at 95 percent. To manage the upcoming Q4 peak, the report recommends hiring eight additional agents.",
+        "key_fields": [
+          {
+            "name": "purpose",
+            "value": "To evaluate Q3 2024 customer support performance and operational metrics"
+          },
+          {
+            "name": "main_findings",
+            "value": "Ticket volume rose 19% to 10,769, and median first response time fell to 5.0 hours"
+          },
+          {
+            "name": "key_metrics",
+            "value": "Ticket volume: 10,769; First response time: 5.0 hours; CSAT: 95%"
+          },
+          {
+            "name": "conclusions",
+            "value": "Support efficiency improved despite higher ticket volumes, with customer satisfaction holding steady"
+          },
+          {
+            "name": "recommendations",
+            "value": "Hire 8 additional agents before the Q4 peak"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is clear, concise, and contains all necessary information to extract the required report fields accurately."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: report.\nTailor key_fields to this type. Focus on: purpose, main findings, key metrics, conclusions, recommendations.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nQ3 2024 Customer Support Report\nPrepared by: Victor Alvarez, Support Operations\nTicket volume rose 19% to 10,769. Median first response time fell from 6.7h to 5.0h.\nCSAT held steady at 95%. Recommendation: hire 8 additional agents before the Q4 peak.\n\nEXTRACTED ENTITIES:\n- [person] Victor Alvarez\n- [date] Q3 2024\n- [organization] Support Operations\n- [key_term] 10,769\n- [key_term] 95%",
+          "raw_response": "{\n  \"title\": \"Q3 2024 Customer Support Report Summary\",\n  \"summary\": \"The Q3 2024 customer support report indicates a 19 percent increase in ticket volume to 10,769, while the median first response time improved from 6.7 hours to 5.0 hours. Customer satisfaction (CSAT) remained stable at 95 percent. To manage the upcoming Q4 peak, the report recommends hiring eight additional agents.\",\n  \"key_fields\": [\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To evaluate Q3 2024 customer support performance and operational metrics\"\n    },\n    {\n      \"name\": \"main_findings\",\n      \"value\": \"Ticket volume rose 19% to 10,769, and median first response time fell to 5.0 hours\"\n    },\n    {\n      \"name\": \"key_metrics\",\n      \"value\": \"Ticket volume: 10,769; First response time: 5.0 hours; CSAT: 95%\"\n    },\n    {\n      \"name\": \"conclusions\",\n      \"value\": \"Support efficiency improved despite higher ticket volumes, with customer satisfaction holding steady\"\n    },\n    {\n      \"name\": \"recommendations\",\n      \"value\": \"Hire 8 additional agents before the Q4 peak\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is clear, concise, and contains all necessary information to extract the required report fields accurately.\"\n}",
+          "prompt_tokens": 218,
+          "completion_tokens": 358,
+          "latency_s": 6.2848,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is clear, concise, and contains all necessary information to extract the required report fields accurately.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "trace_id": "c6031adfdbc368847a53cb593f0ed0d6",
+  "root_span_id": "df66241228b94d1a",
+  "doc_id": "d35_tiny_email",
+  "started_at": "2026-11-10T14:19:39.224354+00:00",
+  "ended_at": "2026-11-10T14:19:59.191271+00:00",
+  "duration_s": 19.967,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d35_tiny_email",
+    "entities": [
+      {
+        "text": "Sofia",
+        "type": "person",
+        "context": "Hi Sofia, can you send over"
+      },
+      {
+        "text": "Monday",
+        "type": "date",
+        "context": "draft before Monday? Thanks"
+      },
+      {
+        "text": "Daniel",
+        "type": "person",
+        "context": "Thanks, Daniel"
+      },
+      {
+        "text": "draft",
+        "type": "key_term",
+        "context": "send over the draft before"
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Request for Draft Submission",
+      "summary": "Daniel sent a brief message to Sofia requesting the draft to be sent over before Monday.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Daniel"
+        },
+        {
+          "name": "recipient",
+          "value": "Sofia"
+        },
+        {
+          "name": "purpose",
+          "value": "Requesting the draft"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send over the draft"
+        },
+        {
+          "name": "deadlines",
+          "value": "Before Monday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all key fields for correspondence are clearly identifiable."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "tiny_email",
+    "failure_mode": "tiny_email",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Sofia"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "029c759892432e77",
+      "trace_id": "c6031adfdbc368847a53cb593f0ed0d6",
+      "parent_span_id": "df66241228b94d1a",
+      "name": "intake",
+      "started_at": "2026-11-10T14:19:39.224459+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d35_tiny_email",
+        "raw_text": "Hi Sofia, can you send over the draft before Monday? Thanks, Daniel"
+      },
+      "output": {
+        "doc_id": "d35_tiny_email",
+        "text": "Hi Sofia, can you send over the draft before Monday? Thanks, Daniel",
+        "word_count": 12,
+        "char_count": 67
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "c2405eb2e4e5a401",
+      "trace_id": "c6031adfdbc368847a53cb593f0ed0d6",
+      "parent_span_id": "df66241228b94d1a",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:19:39.224649+00:00",
+      "latency_s": 4.9479,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d35_tiny_email",
+          "text": "Hi Sofia, can you send over the draft before Monday? Thanks, Daniel",
+          "word_count": 12,
+          "char_count": 67
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Sofia",
+            "type": "person",
+            "context": "Hi Sofia, can you send over"
+          },
+          {
+            "text": "Monday",
+            "type": "date",
+            "context": "draft before Monday? Thanks"
+          },
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Thanks, Daniel"
+          },
+          {
+            "text": "draft",
+            "type": "key_term",
+            "context": "send over the draft before"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all present entities were accurately identified and categorized."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nHi Sofia, can you send over the draft before Monday? Thanks, Daniel",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Sofia\",\n      \"type\": \"person\",\n      \"context\": \"Hi Sofia, can you send over\"\n    },\n    {\n      \"text\": \"Monday\",\n      \"type\": \"date\",\n      \"context\": \"draft before Monday? Thanks\"\n    },\n    {\n      \"text\": \"Daniel\",\n      \"type\": \"person\",\n      \"context\": \"Thanks, Daniel\"\n    },\n    {\n      \"text\": \"draft\",\n      \"type\": \"key_term\",\n      \"context\": \"send over the draft before\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all present entities were accurately identified and categorized.\"\n}",
+          "prompt_tokens": 89,
+          "completion_tokens": 181,
+          "latency_s": 4.9477,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all present entities were accurately identified and categorized.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "38dbb2c33e71e8ad",
+      "trace_id": "c6031adfdbc368847a53cb593f0ed0d6",
+      "parent_span_id": "df66241228b94d1a",
+      "name": "classification",
+      "started_at": "2026-11-10T14:19:44.172651+00:00",
+      "latency_s": 8.1476,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d35_tiny_email",
+          "text": "Hi Sofia, can you send over the draft before Monday? Thanks, Daniel",
+          "word_count": 12,
+          "char_count": 67
+        },
+        "entities": [
+          {
+            "text": "Sofia",
+            "type": "person",
+            "context": "Hi Sofia, can you send over"
+          },
+          {
+            "text": "Monday",
+            "type": "date",
+            "context": "draft before Monday? Thanks"
+          },
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Thanks, Daniel"
+          },
+          {
+            "text": "draft",
+            "type": "key_term",
+            "context": "send over the draft before"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "other",
+        "rationale": "The document is a short, informal message between two individuals asking for a draft by a specific date, which fits the definition of correspondence.",
+        "confidence": 5,
+        "confidence_reason": "The text contains a direct greeting and sign-off typical of an email or instant message, clearly indicating correspondence."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Sofia, can you send over the draft before Monday? Thanks, Daniel\n\nEXTRACTED ENTITIES:\n- [person] Sofia\n- [date] Monday\n- [person] Daniel\n- [key_term] draft",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is a short, informal message between two individuals asking for a draft by a specific date, which fits the definition of correspondence.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains a direct greeting and sign-off typical of an email or instant message, clearly indicating correspondence.\"\n}",
+          "prompt_tokens": 112,
+          "completion_tokens": 98,
+          "latency_s": 7.0953,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains a direct greeting and sign-off typical of an email or instant message, clearly indicating correspondence.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d1c4fee6d80fd4f6",
+      "trace_id": "c6031adfdbc368847a53cb593f0ed0d6",
+      "parent_span_id": "df66241228b94d1a",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:19:52.320376+00:00",
+      "latency_s": 6.8708,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d35_tiny_email",
+          "text": "Hi Sofia, can you send over the draft before Monday? Thanks, Daniel",
+          "word_count": 12,
+          "char_count": 67
+        },
+        "entities": [
+          {
+            "text": "Sofia",
+            "type": "person",
+            "context": "Hi Sofia, can you send over"
+          },
+          {
+            "text": "Monday",
+            "type": "date",
+            "context": "draft before Monday? Thanks"
+          },
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Thanks, Daniel"
+          },
+          {
+            "text": "draft",
+            "type": "key_term",
+            "context": "send over the draft before"
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Request for Draft Submission",
+        "summary": "Daniel sent a brief message to Sofia requesting the draft to be sent over before Monday.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Daniel"
+          },
+          {
+            "name": "recipient",
+            "value": "Sofia"
+          },
+          {
+            "name": "purpose",
+            "value": "Requesting the draft"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send over the draft"
+          },
+          {
+            "name": "deadlines",
+            "value": "Before Monday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all key fields for correspondence are clearly identifiable."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Sofia, can you send over the draft before Monday? Thanks, Daniel\n\nEXTRACTED ENTITIES:\n- [person] Sofia\n- [date] Monday\n- [person] Daniel\n- [key_term] draft",
+          "raw_response": "{\n  \"title\": \"Request for Draft Submission\",\n  \"summary\": \"Daniel sent a brief message to Sofia requesting the draft to be sent over before Monday.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Daniel\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Sofia\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Requesting the draft\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send over the draft\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Before Monday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all key fields for correspondence are clearly identifiable.\"\n}",
+          "prompt_tokens": 130,
+          "completion_tokens": 199,
+          "latency_s": 6.8706,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all key fields for correspondence are clearly identifiable.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

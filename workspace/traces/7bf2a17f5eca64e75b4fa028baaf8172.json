@@ -1,0 +1,385 @@
+{
+  "trace_id": "7bf2a17f5eca64e75b4fa028baaf8172",
+  "root_span_id": "f18e47af45dd2021",
+  "doc_id": "doc_001_clean_invoice",
+  "started_at": "2026-11-04T19:42:49.472509+00:00",
+  "ended_at": "2026-11-04T19:43:09.965195+00:00",
+  "duration_s": 20.493,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "doc_001_clean_invoice",
+    "entities": [
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "Vendor: Brightline Supplies Ltd."
+      },
+      {
+        "text": "Harmon & Co.",
+        "type": "organization",
+        "context": "Bill to: Harmon & Co."
+      },
+      {
+        "text": "2024-03-02",
+        "type": "date",
+        "context": "Date: 2024-03-02 Due: 2024-04-01"
+      },
+      {
+        "text": "2024-04-01",
+        "type": "date",
+        "context": "Date: 2024-03-02 Due: 2024-04-01"
+      },
+      {
+        "text": "$85.00",
+        "type": "amount",
+        "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+      },
+      {
+        "text": "$1,700.00",
+        "type": "amount",
+        "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+      },
+      {
+        "text": "$1,700.00 USD",
+        "type": "amount",
+        "context": "Total due: $1,700.00 USD"
+      },
+      {
+        "text": "Office chairs",
+        "type": "key_term",
+        "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 4471 from Brightline Supplies Ltd.",
+      "summary": "Invoice #4471 issued by Brightline Supplies Ltd. to Harmon & Co. for 20 office chairs, with a total amount due of $1,700.00 USD by April 1, 2024.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Harmon & Co."
+        },
+        {
+          "name": "invoice number",
+          "value": "4471"
+        },
+        {
+          "name": "line items",
+          "value": "20x Office chairs @ $85.00 = $1,700.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$1,700.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "2024-04-01"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the document and extracted entities."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "invoice",
+    "failure_mode": "none"
+  },
+  "spans": [
+    {
+      "span_id": "6e13562fa9f7d762",
+      "trace_id": "7bf2a17f5eca64e75b4fa028baaf8172",
+      "parent_span_id": "f18e47af45dd2021",
+      "name": "intake",
+      "started_at": "2026-11-04T19:42:49.472637+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_001_clean_invoice",
+        "raw_text": "INVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02   Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD"
+      },
+      "output": {
+        "doc_id": "doc_001_clean_invoice",
+        "text": "INVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD",
+        "word_count": 27,
+        "char_count": 172
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5ad1b562f17bc762",
+      "trace_id": "7bf2a17f5eca64e75b4fa028baaf8172",
+      "parent_span_id": "f18e47af45dd2021",
+      "name": "extraction",
+      "started_at": "2026-11-04T19:42:49.472923+00:00",
+      "latency_s": 1.5176,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_001_clean_invoice",
+          "text": "INVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD",
+          "word_count": 27,
+          "char_count": 172
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Harmon & Co.",
+            "type": "organization",
+            "context": "Bill to: Harmon & Co."
+          },
+          {
+            "text": "2024-03-02",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "2024-04-01",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00 USD",
+            "type": "amount",
+            "context": "Total due: $1,700.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All standard invoice entities such as organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Brightline Supplies Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Vendor: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"Harmon & Co.\",\n      \"type\": \"organization\",\n      \"context\": \"Bill to: Harmon & Co.\"\n    },\n    {\n      \"text\": \"2024-03-02\",\n      \"type\": \"date\",\n      \"context\": \"Date: 2024-03-02 Due: 2024-04-01\"\n    },\n    {\n      \"text\": \"2024-04-01\",\n      \"type\": \"date\",\n      \"context\": \"Date: 2024-03-02 Due: 2024-04-01\"\n    },\n    {\n      \"text\": \"$85.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 20x Office chairs @ $85.00 = $1,700.00\"\n    },\n    {\n      \"text\": \"$1,700.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 20x Office chairs @ $85.00 = $1,700.00\"\n    },\n    {\n      \"text\": \"$1,700.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total due: $1,700.00 USD\"\n    },\n    {\n      \"text\": \"Office chairs\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 20x Office chairs @ $85.00 = $1,700.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All standard invoice entities such as organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.\"\n}",
+          "prompt_tokens": 165,
+          "completion_tokens": 481,
+          "latency_s": 1.5171,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All standard invoice entities such as organizations, dates, amounts, and key terms were clearly identified and extracted without ambiguity.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "cc15ebe9bf31a13b",
+      "trace_id": "7bf2a17f5eca64e75b4fa028baaf8172",
+      "parent_span_id": "f18e47af45dd2021",
+      "name": "classification",
+      "started_at": "2026-11-04T19:42:50.990558+00:00",
+      "latency_s": 5.3671,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_001_clean_invoice",
+          "text": "INVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD",
+          "word_count": 27,
+          "char_count": 172
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Harmon & Co.",
+            "type": "organization",
+            "context": "Bill to: Harmon & Co."
+          },
+          {
+            "text": "2024-03-02",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "2024-04-01",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00 USD",
+            "type": "amount",
+            "context": "Total due: $1,700.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains standard invoice elements such as an invoice number, vendor, billing details, itemized goods, unit prices, and total due amount.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE #4471' at the top and lists standard payment terms and totals."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Harmon & Co.\n- [date] 2024-03-02\n- [date] 2024-04-01\n- [amount] $85.00\n- [amount] $1,700.00\n- [amount] $1,700.00 USD\n- [key_term] Office chairs",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, vendor, billing details, itemized goods, unit prices, and total due amount.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE #4471' at the top and lists standard payment terms and totals.\"\n}",
+          "prompt_tokens": 262,
+          "completion_tokens": 102,
+          "latency_s": 0.8843,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE #4471' at the top and lists standard payment terms and totals.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "280653c3c9ecdd6f",
+      "trace_id": "7bf2a17f5eca64e75b4fa028baaf8172",
+      "parent_span_id": "f18e47af45dd2021",
+      "name": "summarization",
+      "started_at": "2026-11-04T19:42:56.357788+00:00",
+      "latency_s": 13.6073,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_001_clean_invoice",
+          "text": "INVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD",
+          "word_count": 27,
+          "char_count": 172
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Harmon & Co.",
+            "type": "organization",
+            "context": "Bill to: Harmon & Co."
+          },
+          {
+            "text": "2024-03-02",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "2024-04-01",
+            "type": "date",
+            "context": "Date: 2024-03-02 Due: 2024-04-01"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00",
+            "type": "amount",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "text": "$1,700.00 USD",
+            "type": "amount",
+            "context": "Total due: $1,700.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 20x Office chairs @ $85.00 = $1,700.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 4471 from Brightline Supplies Ltd.",
+        "summary": "Invoice #4471 issued by Brightline Supplies Ltd. to Harmon & Co. for 20 office chairs, with a total amount due of $1,700.00 USD by April 1, 2024.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Harmon & Co."
+          },
+          {
+            "name": "invoice number",
+            "value": "4471"
+          },
+          {
+            "name": "line items",
+            "value": "20x Office chairs @ $85.00 = $1,700.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$1,700.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "2024-04-01"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice fields are clearly stated in the document and extracted entities."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #4471\nVendor: Brightline Supplies Ltd.\nBill to: Harmon & Co.\nDate: 2024-03-02 Due: 2024-04-01\nItems: 20x Office chairs @ $85.00 = $1,700.00\nTotal due: $1,700.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Harmon & Co.\n- [date] 2024-03-02\n- [date] 2024-04-01\n- [amount] $85.00\n- [amount] $1,700.00\n- [amount] $1,700.00 USD\n- [key_term] Office chairs",
+          "raw_response": "{\n  \"title\": \"Invoice 4471 from Brightline Supplies Ltd.\",\n  \"summary\": \"Invoice #4471 issued by Brightline Supplies Ltd. to Harmon & Co. for 20 office chairs, with a total amount due of $1,700.00 USD by April 1, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Harmon & Co.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"4471\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"20x Office chairs @ $85.00 = $1,700.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$1,700.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2024-04-01\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice fields are clearly stated in the document and extracted entities.\"\n}",
+          "prompt_tokens": 287,
+          "completion_tokens": 305,
+          "latency_s": 8.4915,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated in the document and extracted entities.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

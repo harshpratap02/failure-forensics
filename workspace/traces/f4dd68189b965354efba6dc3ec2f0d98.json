@@ -1,0 +1,395 @@
+{
+  "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+  "root_span_id": "998f7c73efb60084",
+  "doc_id": "d32_ocr_noise",
+  "started_at": "2026-11-10T14:18:37.294818+00:00",
+  "ended_at": "2026-11-10T14:18:55.653120+00:00",
+  "duration_s": 18.358,
+  "status": "degraded",
+  "final_score": 0.8,
+  "final_output": {
+    "doc_id": "d32_ocr_noise",
+    "entities": [
+      {
+        "text": "Caste11an Retail",
+        "type": "organization",
+        "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+      },
+      {
+        "text": "Lakeside Foods Inc.",
+        "type": "organization",
+        "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+      },
+      {
+        "text": "26 April 2024",
+        "type": "date",
+        "context": "Date: 26 April 2024"
+      },
+      {
+        "text": "$310.00",
+        "type": "amount",
+        "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+      },
+      {
+        "text": "$6,200.00",
+        "type": "amount",
+        "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+      },
+      {
+        "text": "$6,200.00 U5D",
+        "type": "amount",
+        "context": "T0ta1: $6,200.00 U5D"
+      },
+      {
+        "text": "Standing desks",
+        "type": "key_term",
+        "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 7564 from Castellan Retail to Lakeside Foods Inc.",
+      "summary": "Invoice number 7564 issued by Castellan Retail to Lakeside Foods Inc. on 26 April 2024 for 20 standing desks totaling $6,200.00 USD, with payment due in 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Castellan Retail"
+        },
+        {
+          "name": "customer",
+          "value": "Lakeside Foods Inc."
+        },
+        {
+          "name": "invoice number",
+          "value": "7564"
+        },
+        {
+          "name": "line items",
+          "value": "20x Standing desks @ $310.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$6,200.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "26 May 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the document."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "ocr_noise",
+    "failure_mode": "ocr_noise",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-05-26"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "e0361656c73af246",
+      "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+      "parent_span_id": "998f7c73efb60084",
+      "name": "intake",
+      "started_at": "2026-11-10T14:18:37.294902+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d32_ocr_noise",
+        "raw_text": "INVO1CE #7564\nFr0m: Caste11an Retail   To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d32_ocr_noise",
+        "text": "INVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+        "word_count": 30,
+        "char_count": 184
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "5132fefb05f059eb",
+      "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+      "parent_span_id": "998f7c73efb60084",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:18:37.295130+00:00",
+      "latency_s": 6.606,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d32_ocr_noise",
+          "text": "INVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+          "word_count": 30,
+          "char_count": 184
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Caste11an Retail",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "26 April 2024",
+            "type": "date",
+            "context": "Date: 26 April 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00 U5D",
+            "type": "amount",
+            "context": "T0ta1: $6,200.00 U5D"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Caste11an Retail\",\n      \"type\": \"organization\",\n      \"context\": \"Fr0m: Caste11an Retail To: Lakeside Foods Inc.\"\n    },\n    {\n      \"text\": \"Lakeside Foods Inc.\",\n      \"type\": \"organization\",\n      \"context\": \"Fr0m: Caste11an Retail To: Lakeside Foods Inc.\"\n    },\n    {\n      \"text\": \"26 April 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 26 April 2024\"\n    },\n    {\n      \"text\": \"$310.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 20x 5tanding desks @ $310.00 = $6,200.00\"\n    },\n    {\n      \"text\": \"$6,200.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 20x 5tanding desks @ $310.00 = $6,200.00\"\n    },\n    {\n      \"text\": \"$6,200.00 U5D\",\n      \"type\": \"amount\",\n      \"context\": \"T0ta1: $6,200.00 U5D\"\n    },\n    {\n      \"text\": \"Standing desks\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 20x 5tanding desks @ $310.00 = $6,200.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context snippets.\"\n}",
+          "prompt_tokens": 169,
+          "completion_tokens": 437,
+          "latency_s": 1.6128,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities including organizations, dates, amounts, and key terms were clearly identified and extracted with verbatim context snippets.",
+      "warnings": [
+        "Entity not found in source: 'Standing desks'"
+      ],
+      "error": null
+    },
+    {
+      "span_id": "f7d9a3852002b167",
+      "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+      "parent_span_id": "998f7c73efb60084",
+      "name": "classification",
+      "started_at": "2026-11-10T14:18:43.901188+00:00",
+      "latency_s": 6.375,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d32_ocr_noise",
+          "text": "INVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+          "word_count": 30,
+          "char_count": 184
+        },
+        "entities": [
+          {
+            "text": "Caste11an Retail",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "26 April 2024",
+            "type": "date",
+            "context": "Date: 26 April 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00 U5D",
+            "type": "amount",
+            "context": "T0ta1: $6,200.00 U5D"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document contains an invoice number, line items with quantities and prices, a total amount due, and payment terms asking to remit payment.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an invoice and includes standard billing elements such as items, prices, total, and remittance instructions."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Caste11an Retail\n- [organization] Lakeside Foods Inc.\n- [date] 26 April 2024\n- [amount] $310.00\n- [amount] $6,200.00\n- [amount] $6,200.00 U5D\n- [key_term] Standing desks",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document contains an invoice number, line items with quantities and prices, a total amount due, and payment terms asking to remit payment.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an invoice and includes standard billing elements such as items, prices, total, and remittance instructions.\"\n}",
+          "prompt_tokens": 251,
+          "completion_tokens": 100,
+          "latency_s": 1.9878,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an invoice and includes standard billing elements such as items, prices, total, and remittance instructions.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "3d79b89e04a9d1b2",
+      "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+      "parent_span_id": "998f7c73efb60084",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:18:50.276236+00:00",
+      "latency_s": 5.3768,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d32_ocr_noise",
+          "text": "INVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+          "word_count": 30,
+          "char_count": 184
+        },
+        "entities": [
+          {
+            "text": "Caste11an Retail",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "Lakeside Foods Inc.",
+            "type": "organization",
+            "context": "Fr0m: Caste11an Retail To: Lakeside Foods Inc."
+          },
+          {
+            "text": "26 April 2024",
+            "type": "date",
+            "context": "Date: 26 April 2024"
+          },
+          {
+            "text": "$310.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00",
+            "type": "amount",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          },
+          {
+            "text": "$6,200.00 U5D",
+            "type": "amount",
+            "context": "T0ta1: $6,200.00 U5D"
+          },
+          {
+            "text": "Standing desks",
+            "type": "key_term",
+            "context": "Items: 20x 5tanding desks @ $310.00 = $6,200.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 7564 from Castellan Retail to Lakeside Foods Inc.",
+        "summary": "Invoice number 7564 issued by Castellan Retail to Lakeside Foods Inc. on 26 April 2024 for 20 standing desks totaling $6,200.00 USD, with payment due in 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Castellan Retail"
+          },
+          {
+            "name": "customer",
+            "value": "Lakeside Foods Inc."
+          },
+          {
+            "name": "invoice number",
+            "value": "7564"
+          },
+          {
+            "name": "line items",
+            "value": "20x Standing desks @ $310.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$6,200.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "26 May 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the document."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVO1CE #7564\nFr0m: Caste11an Retail To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Caste11an Retail\n- [organization] Lakeside Foods Inc.\n- [date] 26 April 2024\n- [amount] $310.00\n- [amount] $6,200.00\n- [amount] $6,200.00 U5D\n- [key_term] Standing desks",
+          "raw_response": "{\n  \"title\": \"Invoice 7564 from Castellan Retail to Lakeside Foods Inc.\",\n  \"summary\": \"Invoice number 7564 issued by Castellan Retail to Lakeside Foods Inc. on 26 April 2024 for 20 standing desks totaling $6,200.00 USD, with payment due in 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Castellan Retail\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Lakeside Foods Inc.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"7564\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"20x Standing desks @ $310.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$6,200.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"26 May 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice details including vendor, customer, line items, and totals are clearly provided in the document.\"\n}",
+          "prompt_tokens": 276,
+          "completion_tokens": 306,
+          "latency_s": 1.3644,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice details including vendor, customer, line items, and totals are clearly provided in the document.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

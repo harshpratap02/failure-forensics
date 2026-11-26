@@ -1,0 +1,435 @@
+{
+  "trace_id": "e8290a1cf708a9ea8f92e94aa825a749",
+  "root_span_id": "61e4212f31ab921a",
+  "doc_id": "d41_mixed_currency",
+  "started_at": "2026-11-10T14:22:07.080039+00:00",
+  "ended_at": "2026-11-10T14:22:22.612518+00:00",
+  "duration_s": 15.532,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d41_mixed_currency",
+    "entities": [
+      {
+        "text": "Sterling Print Works",
+        "type": "organization",
+        "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+      },
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+      },
+      {
+        "text": "23 June 2024",
+        "type": "date",
+        "context": "Date: 23 June 2024"
+      },
+      {
+        "text": "€3,847.00",
+        "type": "amount",
+        "context": "Freight: €3,847.00"
+      },
+      {
+        "text": "$279.00",
+        "type": "amount",
+        "context": "Customs handling: $279.00"
+      },
+      {
+        "text": "£177.00",
+        "type": "amount",
+        "context": "Local courier: £177.00"
+      },
+      {
+        "text": "Freight",
+        "type": "key_term",
+        "context": "Freight: €3,847.00"
+      },
+      {
+        "text": "Customs handling",
+        "type": "key_term",
+        "context": "Customs handling: $279.00"
+      },
+      {
+        "text": "Local courier",
+        "type": "key_term",
+        "context": "Local courier: £177.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice #6140 from Sterling Print Works",
+      "summary": "Invoice #6140 issued by Sterling Print Works to Brightline Supplies Ltd. on 23 June 2024, featuring multiple currency line items for freight, customs handling, and local courier, with payment due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Sterling Print Works"
+        },
+        {
+          "name": "customer",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "invoice number",
+          "value": "#6140"
+        },
+        {
+          "name": "line items",
+          "value": "Freight: €3,847.00, Customs handling: $279.00, Local courier: £177.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "not specified"
+        },
+        {
+          "name": "due date",
+          "value": "Within 30 days of 23 June 2024"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear invoice details, vendors, and line items, but lacks a single summed total amount."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "mixed_currency",
+    "failure_mode": "mixed_currency",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "€3,847.00"
+      },
+      {
+        "kind": "entity_present",
+        "text": "£177.00"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "8dcf1c2008eba90b",
+      "trace_id": "e8290a1cf708a9ea8f92e94aa825a749",
+      "parent_span_id": "61e4212f31ab921a",
+      "name": "intake",
+      "started_at": "2026-11-10T14:22:07.080167+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d41_mixed_currency",
+        "raw_text": "INVOICE #6140\nFrom: Sterling Print Works   To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d41_mixed_currency",
+        "text": "INVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.",
+        "word_count": 28,
+        "char_count": 191
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "dd4f7b482fc31c9f",
+      "trace_id": "e8290a1cf708a9ea8f92e94aa825a749",
+      "parent_span_id": "61e4212f31ab921a",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:22:07.080494+00:00",
+      "latency_s": 8.2469,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d41_mixed_currency",
+          "text": "INVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 191
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "23 June 2024",
+            "type": "date",
+            "context": "Date: 23 June 2024"
+          },
+          {
+            "text": "€3,847.00",
+            "type": "amount",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "$279.00",
+            "type": "amount",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "£177.00",
+            "type": "amount",
+            "context": "Local courier: £177.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £177.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities, dates, organizations, amounts, and key terms were clearly identified and extracted from the concise document."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Sterling Print Works\",\n      \"type\": \"organization\",\n      \"context\": \"From: Sterling Print Works To: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"Brightline Supplies Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Sterling Print Works To: Brightline Supplies Ltd.\"\n    },\n    {\n      \"text\": \"23 June 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 23 June 2024\"\n    },\n    {\n      \"text\": \"€3,847.00\",\n      \"type\": \"amount\",\n      \"context\": \"Freight: €3,847.00\"\n    },\n    {\n      \"text\": \"$279.00\",\n      \"type\": \"amount\",\n      \"context\": \"Customs handling: $279.00\"\n    },\n    {\n      \"text\": \"£177.00\",\n      \"type\": \"amount\",\n      \"context\": \"Local courier: £177.00\"\n    },\n    {\n      \"text\": \"Freight\",\n      \"type\": \"key_term\",\n      \"context\": \"Freight: €3,847.00\"\n    },\n    {\n      \"text\": \"Customs handling\",\n      \"type\": \"key_term\",\n      \"context\": \"Customs handling: $279.00\"\n    },\n    {\n      \"text\": \"Local courier\",\n      \"type\": \"key_term\",\n      \"context\": \"Local courier: £177.00\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities, dates, organizations, amounts, and key terms were clearly identified and extracted from the concise document.\"\n}",
+          "prompt_tokens": 152,
+          "completion_tokens": 448,
+          "latency_s": 8.2465,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities, dates, organizations, amounts, and key terms were clearly identified and extracted from the concise document.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "e07a44f725233186",
+      "trace_id": "e8290a1cf708a9ea8f92e94aa825a749",
+      "parent_span_id": "61e4212f31ab921a",
+      "name": "classification",
+      "started_at": "2026-11-10T14:22:15.327502+00:00",
+      "latency_s": 5.3738,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d41_mixed_currency",
+          "text": "INVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 191
+        },
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "23 June 2024",
+            "type": "date",
+            "context": "Date: 23 June 2024"
+          },
+          {
+            "text": "€3,847.00",
+            "type": "amount",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "$279.00",
+            "type": "amount",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "£177.00",
+            "type": "amount",
+            "context": "Local courier: £177.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £177.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "other",
+        "rationale": "The document contains an invoice number, a list of charges with amounts, a billing direction from Sterling Print Works to Brightline Supplies Ltd., and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an invoice, lists itemized shipping charges, and includes payment remittance instructions."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Sterling Print Works\n- [organization] Brightline Supplies Ltd.\n- [date] 23 June 2024\n- [amount] €3,847.00\n- [amount] $279.00\n- [amount] £177.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document contains an invoice number, a list of charges with amounts, a billing direction from Sterling Print Works to Brightline Supplies Ltd., and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an invoice, lists itemized shipping charges, and includes payment remittance instructions.\"\n}",
+          "prompt_tokens": 245,
+          "completion_tokens": 100,
+          "latency_s": 5.3736,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an invoice, lists itemized shipping charges, and includes payment remittance instructions.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "08418ac3ae3aff76",
+      "trace_id": "e8290a1cf708a9ea8f92e94aa825a749",
+      "parent_span_id": "61e4212f31ab921a",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:22:20.701380+00:00",
+      "latency_s": 1.911,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d41_mixed_currency",
+          "text": "INVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.",
+          "word_count": 28,
+          "char_count": 191
+        },
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "From: Sterling Print Works To: Brightline Supplies Ltd."
+          },
+          {
+            "text": "23 June 2024",
+            "type": "date",
+            "context": "Date: 23 June 2024"
+          },
+          {
+            "text": "€3,847.00",
+            "type": "amount",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "$279.00",
+            "type": "amount",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "£177.00",
+            "type": "amount",
+            "context": "Local courier: £177.00"
+          },
+          {
+            "text": "Freight",
+            "type": "key_term",
+            "context": "Freight: €3,847.00"
+          },
+          {
+            "text": "Customs handling",
+            "type": "key_term",
+            "context": "Customs handling: $279.00"
+          },
+          {
+            "text": "Local courier",
+            "type": "key_term",
+            "context": "Local courier: £177.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice #6140 from Sterling Print Works",
+        "summary": "Invoice #6140 issued by Sterling Print Works to Brightline Supplies Ltd. on 23 June 2024, featuring multiple currency line items for freight, customs handling, and local courier, with payment due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Sterling Print Works"
+          },
+          {
+            "name": "customer",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "invoice number",
+            "value": "#6140"
+          },
+          {
+            "name": "line items",
+            "value": "Freight: €3,847.00, Customs handling: $279.00, Local courier: £177.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "not specified"
+          },
+          {
+            "name": "due date",
+            "value": "Within 30 days of 23 June 2024"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document provides clear invoice details, vendors, and line items, but lacks a single summed total amount."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #6140\nFrom: Sterling Print Works To: Brightline Supplies Ltd.\nDate: 23 June 2024\nFreight: €3,847.00\nCustoms handling: $279.00\nLocal courier: £177.00\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Sterling Print Works\n- [organization] Brightline Supplies Ltd.\n- [date] 23 June 2024\n- [amount] €3,847.00\n- [amount] $279.00\n- [amount] £177.00\n- [key_term] Freight\n- [key_term] Customs handling\n- [key_term] Local courier",
+          "raw_response": "{\n  \"title\": \"Invoice #6140 from Sterling Print Works\",\n  \"summary\": \"Invoice #6140 issued by Sterling Print Works to Brightline Supplies Ltd. on 23 June 2024, featuring multiple currency line items for freight, customs handling, and local courier, with payment due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Sterling Print Works\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"#6140\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"Freight: €3,847.00, Customs handling: $279.00, Local courier: £177.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"Within 30 days of 23 June 2024\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document provides clear invoice details, vendors, and line items, but lacks a single summed total amount.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 319,
+          "latency_s": 1.2845,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear invoice details, vendors, and line items, but lacks a single summed total amount.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

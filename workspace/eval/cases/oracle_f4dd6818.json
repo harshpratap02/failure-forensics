@@ -1,0 +1,59 @@
+{
+  "case_id": "oracle_f4dd6818",
+  "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+  "doc_id": "d32_ocr_noise",
+  "created_at": "2026-11-22T17:43:05.352400+00:00",
+  "input_text": "INVO1CE #7564\nFr0m: Caste11an Retail   To: Lakeside Foods Inc.\nDate: 26 April 2024\nItems: 20x 5tanding desks @ $310.00 = $6,200.00\nT0ta1: $6,200.00 U5D\nPlease remit total within 30 days.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 7564 from Castellan Retail to Lakeside Foods Inc.",
+    "summary": "Invoice number 7564 issued by Castellan Retail to Lakeside Foods Inc. on 26 April 2024 for 20 standing desks totaling $6,200.00 USD, with payment due in 30 days.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Castellan Retail"
+      },
+      {
+        "name": "customer",
+        "value": "Lakeside Foods Inc."
+      },
+      {
+        "name": "invoice number",
+        "value": "7564"
+      },
+      {
+        "name": "line items",
+        "value": "20x Standing desks @ $310.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$6,200.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "26 May 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-05-26",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

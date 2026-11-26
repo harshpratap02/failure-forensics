@@ -1,0 +1,421 @@
+{
+  "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+  "root_span_id": "16e8acd7460360ae",
+  "doc_id": "d15_letter_binding",
+  "started_at": "2026-11-10T14:12:56.557690+00:00",
+  "ended_at": "2026-11-10T14:13:16.415693+00:00",
+  "duration_s": 19.858,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "d15_letter_binding",
+    "entities": [
+      {
+        "text": "Daniel",
+        "type": "person",
+        "context": "Dear Daniel,"
+      },
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "Copperfield Ltd. will supply"
+      },
+      {
+        "text": "6 months",
+        "type": "key_term",
+        "context": "logistics coordination for 6 months starting"
+      },
+      {
+        "text": "6 September 2024",
+        "type": "date",
+        "context": "starting 6 September 2024 at a"
+      },
+      {
+        "text": "$12,000 per month",
+        "type": "amount",
+        "context": "rate of $12,000 per month."
+      },
+      {
+        "text": "Lena Fischer",
+        "type": "person",
+        "context": "Lena Fischer, Copperfield Ltd."
+      },
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "Lena Fischer, Copperfield Ltd."
+      },
+      {
+        "text": "logistics coordination",
+        "type": "key_term",
+        "context": "supply logistics coordination for"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Logistics Coordination Agreement",
+      "summary": "This agreement outlines the terms under which Copperfield Ltd. will provide logistics coordination services to Daniel for a duration of 6 months starting September 6, 2024, at a monthly rate of $12,000.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Copperfield Ltd. (represented by Lena Fischer) and Daniel"
+        },
+        {
+          "name": "effective_date",
+          "value": "6 September 2024"
+        },
+        {
+          "name": "term_or_duration",
+          "value": "6 months"
+        },
+        {
+          "name": "payment_terms",
+          "value": "$12,000 per month"
+        },
+        {
+          "name": "key_obligations",
+          "value": "Copperfield Ltd. will supply logistics coordination."
+        },
+        {
+          "name": "termination_conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all essential contract terms including parties, effective date, duration, and payment."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "letter_binding",
+    "failure_mode": "letter_binding",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Copperfield Ltd."
+      },
+      {
+        "kind": "entity_present",
+        "text": "Lena Fischer"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "classification",
+      "failures": [
+        {
+          "step": "classification",
+          "check": "type",
+          "message": "classified as contract, accepted ['correspondence']"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "f97ba593de993d03",
+      "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+      "parent_span_id": "16e8acd7460360ae",
+      "name": "intake",
+      "started_at": "2026-11-10T14:12:56.557760+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d15_letter_binding",
+        "raw_text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd."
+      },
+      "output": {
+        "doc_id": "d15_letter_binding",
+        "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+        "word_count": 58,
+        "char_count": 351
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "819bef914c7e95a5",
+      "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+      "parent_span_id": "16e8acd7460360ae",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:12:56.557907+00:00",
+      "latency_s": 7.8056,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d15_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 351
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "logistics coordination for 6 months starting"
+          },
+          {
+            "text": "6 September 2024",
+            "type": "date",
+            "context": "starting 6 September 2024 at a"
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "rate of $12,000 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "logistics coordination",
+            "type": "key_term",
+            "context": "supply logistics coordination for"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Daniel\",\n      \"type\": \"person\",\n      \"context\": \"Dear Daniel,\"\n    },\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Copperfield Ltd. will supply\"\n    },\n    {\n      \"text\": \"6 months\",\n      \"type\": \"key_term\",\n      \"context\": \"logistics coordination for 6 months starting\"\n    },\n    {\n      \"text\": \"6 September 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 6 September 2024 at a\"\n    },\n    {\n      \"text\": \"$12,000 per month\",\n      \"type\": \"amount\",\n      \"context\": \"rate of $12,000 per month.\"\n    },\n    {\n      \"text\": \"Lena Fischer\",\n      \"type\": \"person\",\n      \"context\": \"Lena Fischer, Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Lena Fischer, Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"logistics coordination\",\n      \"type\": \"key_term\",\n      \"context\": \"supply logistics coordination for\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.\"\n}",
+          "prompt_tokens": 162,
+          "completion_tokens": 364,
+          "latency_s": 5.7377,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including persons, organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "d728d9a4593744d9",
+      "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+      "parent_span_id": "16e8acd7460360ae",
+      "name": "classification",
+      "started_at": "2026-11-10T14:13:04.363544+00:00",
+      "latency_s": 6.4733,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d15_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 351
+        },
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "logistics coordination for 6 months starting"
+          },
+          {
+            "text": "6 September 2024",
+            "type": "date",
+            "context": "starting 6 September 2024 at a"
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "rate of $12,000 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "logistics coordination",
+            "type": "key_term",
+            "context": "supply logistics coordination for"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is written as a letter confirming terms and explicitly states that it will serve as a binding agreement once signed.",
+        "confidence": 5,
+        "confidence_reason": "The text contains explicit contractual terms and acts as a binding letter of agreement."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.\n\nEXTRACTED ENTITIES:\n- [person] Daniel\n- [organization] Copperfield Ltd.\n- [key_term] 6 months\n- [date] 6 September 2024\n- [amount] $12,000 per month\n- [person] Lena Fischer\n- [organization] Copperfield Ltd.\n- [key_term] logistics coordination",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is written as a letter confirming terms and explicitly states that it will serve as a binding agreement once signed.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains explicit contractual terms and acts as a binding letter of agreement.\"\n}",
+          "prompt_tokens": 236,
+          "completion_tokens": 87,
+          "latency_s": 6.2112,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains explicit contractual terms and acts as a binding letter of agreement.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fba31568ad9ca0f6",
+      "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+      "parent_span_id": "16e8acd7460360ae",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:13:10.836900+00:00",
+      "latency_s": 5.5787,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d15_letter_binding",
+          "text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+          "word_count": 58,
+          "char_count": 351
+        },
+        "entities": [
+          {
+            "text": "Daniel",
+            "type": "person",
+            "context": "Dear Daniel,"
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Copperfield Ltd. will supply"
+          },
+          {
+            "text": "6 months",
+            "type": "key_term",
+            "context": "logistics coordination for 6 months starting"
+          },
+          {
+            "text": "6 September 2024",
+            "type": "date",
+            "context": "starting 6 September 2024 at a"
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "rate of $12,000 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Lena Fischer, Copperfield Ltd."
+          },
+          {
+            "text": "logistics coordination",
+            "type": "key_term",
+            "context": "supply logistics coordination for"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Logistics Coordination Agreement",
+        "summary": "This agreement outlines the terms under which Copperfield Ltd. will provide logistics coordination services to Daniel for a duration of 6 months starting September 6, 2024, at a monthly rate of $12,000.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Copperfield Ltd. (represented by Lena Fischer) and Daniel"
+          },
+          {
+            "name": "effective_date",
+            "value": "6 September 2024"
+          },
+          {
+            "name": "term_or_duration",
+            "value": "6 months"
+          },
+          {
+            "name": "payment_terms",
+            "value": "$12,000 per month"
+          },
+          {
+            "name": "key_obligations",
+            "value": "Copperfield Ltd. will supply logistics coordination."
+          },
+          {
+            "name": "termination_conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and provides all essential contract terms including parties, effective date, duration, and payment."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.\n\nEXTRACTED ENTITIES:\n- [person] Daniel\n- [organization] Copperfield Ltd.\n- [key_term] 6 months\n- [date] 6 September 2024\n- [amount] $12,000 per month\n- [person] Lena Fischer\n- [organization] Copperfield Ltd.\n- [key_term] logistics coordination",
+          "raw_response": "{\n  \"title\": \"Logistics Coordination Agreement\",\n  \"summary\": \"This agreement outlines the terms under which Copperfield Ltd. will provide logistics coordination services to Daniel for a duration of 6 months starting September 6, 2024, at a monthly rate of $12,000.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Copperfield Ltd. (represented by Lena Fischer) and Daniel\"\n    },\n    {\n      \"name\": \"effective_date\",\n      \"value\": \"6 September 2024\"\n    },\n    {\n      \"name\": \"term_or_duration\",\n      \"value\": \"6 months\"\n    },\n    {\n      \"name\": \"payment_terms\",\n      \"value\": \"$12,000 per month\"\n    },\n    {\n      \"name\": \"key_obligations\",\n      \"value\": \"Copperfield Ltd. will supply logistics coordination.\"\n    },\n    {\n      \"name\": \"termination_conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and provides all essential contract terms including parties, effective date, duration, and payment.\"\n}",
+          "prompt_tokens": 261,
+          "completion_tokens": 298,
+          "latency_s": 5.5785,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and provides all essential contract terms including parties, effective date, duration, and payment.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

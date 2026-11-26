@@ -1,0 +1,363 @@
+{
+  "trace_id": "0ecc4cdd7cb576bda9f7a32f80680d94",
+  "root_span_id": "db235c001dbbf6ce",
+  "doc_id": "d01_contract_no_dates",
+  "started_at": "2026-11-10T14:04:28.805601+00:00",
+  "ended_at": "2026-11-10T14:04:53.711530+00:00",
+  "duration_s": 24.905,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d01_contract_no_dates",
+    "entities": [
+      {
+        "text": "Sterling Print Works",
+        "type": "organization",
+        "context": "This Agreement is made between Sterling Print Works (\"Provider\")"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "and Northwind Analytics (\"Client\")."
+      },
+      {
+        "text": "$12,000",
+        "type": "amount",
+        "context": "Client shall pay a fee of $12,000 per month."
+      },
+      {
+        "text": "marketing analytics",
+        "type": "key_term",
+        "context": "Provider will deliver weekly marketing analytics."
+      },
+      {
+        "text": "Confidentiality",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Services Agreement between Sterling Print Works and Northwind Analytics",
+      "summary": "This Services Agreement is established between Sterling Print Works as the Provider and Northwind Analytics as the Client. The Provider is obligated to deliver weekly marketing analytics, and the Client agrees to pay a monthly fee of $12,000. The contract includes provisions for termination by either party with written notice, and confidentiality obligations will survive the termination.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Sterling Print Works and Northwind Analytics"
+        },
+        {
+          "name": "effective date",
+          "value": "not specified"
+        },
+        {
+          "name": "term or duration",
+          "value": "not specified"
+        },
+        {
+          "name": "payment terms",
+          "value": "$12,000 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Provider delivers weekly marketing analytics; Client pays monthly fee; Confidentiality obligations survive termination"
+        },
+        {
+          "name": "termination conditions",
+          "value": "Either party may terminate with written notice"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and lacks certain details like effective date and exact duration, but key contractual terms are clearly stated."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "contract_no_dates",
+    "failure_mode": "contract_no_dates",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "effective date"
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "term or duration"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Sterling Print Works"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Northwind Analytics"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "2fbcb7a827113837",
+      "trace_id": "0ecc4cdd7cb576bda9f7a32f80680d94",
+      "parent_span_id": "db235c001dbbf6ce",
+      "name": "intake",
+      "started_at": "2026-11-10T14:04:28.806981+00:00",
+      "latency_s": 0.0004,
+      "status": "ok",
+      "input": {
+        "doc_id": "d01_contract_no_dates",
+        "raw_text": "SERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d01_contract_no_dates",
+        "text": "SERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+        "word_count": 41,
+        "char_count": 311
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0f227f4315294925",
+      "trace_id": "0ecc4cdd7cb576bda9f7a32f80680d94",
+      "parent_span_id": "db235c001dbbf6ce",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:04:28.807489+00:00",
+      "latency_s": 10.2265,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d01_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 311
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Sterling Print Works (\"Provider\")"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "and Northwind Analytics (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities such as organizations, amounts, and key terms were clearly identified and extracted with verbatim contexts."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Sterling Print Works\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Sterling Print Works (\\\"Provider\\\")\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"and Northwind Analytics (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$12,000\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay a fee of $12,000 per month.\"\n    },\n    {\n      \"text\": \"marketing analytics\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver weekly marketing analytics.\"\n    },\n    {\n      \"text\": \"Confidentiality\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities such as organizations, amounts, and key terms were clearly identified and extracted with verbatim contexts.\"\n}",
+          "prompt_tokens": 135,
+          "completion_tokens": 255,
+          "latency_s": 10.2261,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities such as organizations, amounts, and key terms were clearly identified and extracted with verbatim contexts.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "1044c715807fc262",
+      "trace_id": "0ecc4cdd7cb576bda9f7a32f80680d94",
+      "parent_span_id": "db235c001dbbf6ce",
+      "name": "classification",
+      "started_at": "2026-11-10T14:04:39.034085+00:00",
+      "latency_s": 4.2112,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d01_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 311
+        },
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Sterling Print Works (\"Provider\")"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "and Northwind Analytics (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "other",
+        "rationale": "The document is titled SERVICES AGREEMENT and outlines the legal terms, fees, and obligations between two parties, which is a standard contract format.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states it is an agreement, details payment terms, termination clauses, and obligations for both parties."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Sterling Print Works\n- [organization] Northwind Analytics\n- [amount] $12,000\n- [key_term] marketing analytics\n- [key_term] Confidentiality",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is titled SERVICES AGREEMENT and outlines the legal terms, fees, and obligations between two parties, which is a standard contract format.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states it is an agreement, details payment terms, termination clauses, and obligations for both parties.\"\n}",
+          "prompt_tokens": 178,
+          "completion_tokens": 98,
+          "latency_s": 4.211,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states it is an agreement, details payment terms, termination clauses, and obligations for both parties.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fad609b3a4875e98",
+      "trace_id": "0ecc4cdd7cb576bda9f7a32f80680d94",
+      "parent_span_id": "db235c001dbbf6ce",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:04:43.245362+00:00",
+      "latency_s": 10.466,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d01_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 311
+        },
+        "entities": [
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Sterling Print Works (\"Provider\")"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "and Northwind Analytics (\"Client\")."
+          },
+          {
+            "text": "$12,000",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "marketing analytics",
+            "type": "key_term",
+            "context": "Provider will deliver weekly marketing analytics."
+          },
+          {
+            "text": "Confidentiality",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Services Agreement between Sterling Print Works and Northwind Analytics",
+        "summary": "This Services Agreement is established between Sterling Print Works as the Provider and Northwind Analytics as the Client. The Provider is obligated to deliver weekly marketing analytics, and the Client agrees to pay a monthly fee of $12,000. The contract includes provisions for termination by either party with written notice, and confidentiality obligations will survive the termination.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Sterling Print Works and Northwind Analytics"
+          },
+          {
+            "name": "effective date",
+            "value": "not specified"
+          },
+          {
+            "name": "term or duration",
+            "value": "not specified"
+          },
+          {
+            "name": "payment terms",
+            "value": "$12,000 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Provider delivers weekly marketing analytics; Client pays monthly fee; Confidentiality obligations survive termination"
+          },
+          {
+            "name": "termination conditions",
+            "value": "Either party may terminate with written notice"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document is very short and lacks certain details like effective date and exact duration, but key contractual terms are clearly stated."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Sterling Print Works (\"Provider\") and Northwind Analytics (\"Client\").\nProvider will deliver weekly marketing analytics. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Sterling Print Works\n- [organization] Northwind Analytics\n- [amount] $12,000\n- [key_term] marketing analytics\n- [key_term] Confidentiality",
+          "raw_response": "{\n  \"title\": \"Services Agreement between Sterling Print Works and Northwind Analytics\",\n  \"summary\": \"This Services Agreement is established between Sterling Print Works as the Provider and Northwind Analytics as the Client. The Provider is obligated to deliver weekly marketing analytics, and the Client agrees to pay a monthly fee of $12,000. The contract includes provisions for termination by either party with written notice, and confidentiality obligations will survive the termination.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Sterling Print Works and Northwind Analytics\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$12,000 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Provider delivers weekly marketing analytics; Client pays monthly fee; Confidentiality obligations survive termination\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Either party may terminate with written notice\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document is very short and lacks certain details like effective date and exact duration, but key contractual terms are clearly stated.\"\n}",
+          "prompt_tokens": 203,
+          "completion_tokens": 321,
+          "latency_s": 8.6768,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document is very short and lacks certain details like effective date and exact duration, but key contractual terms are clearly stated.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

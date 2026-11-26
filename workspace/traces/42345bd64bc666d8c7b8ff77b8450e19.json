@@ -1,0 +1,421 @@
+{
+  "trace_id": "42345bd64bc666d8c7b8ff77b8450e19",
+  "root_span_id": "1bbf4b965155c74d",
+  "doc_id": "d25_clean_invoice",
+  "started_at": "2026-11-10T14:16:19.910632+00:00",
+  "ended_at": "2026-11-10T14:16:46.873838+00:00",
+  "duration_s": 26.963,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "d25_clean_invoice",
+    "entities": [
+      {
+        "text": "Brightline Supplies Ltd.",
+        "type": "organization",
+        "context": "Vendor: Brightline Supplies Ltd."
+      },
+      {
+        "text": "Kestrel Logistics GmbH",
+        "type": "organization",
+        "context": "Bill to: Kestrel Logistics GmbH"
+      },
+      {
+        "text": "2024-05-03",
+        "type": "date",
+        "context": "Date: 2024-05-03 Due: 2024-06-02"
+      },
+      {
+        "text": "2024-06-02",
+        "type": "date",
+        "context": "Date: 2024-05-03 Due: 2024-06-02"
+      },
+      {
+        "text": "$120.00",
+        "type": "amount",
+        "context": "31x Whiteboards @ $120.00 = $3,720.00"
+      },
+      {
+        "text": "$3,720.00",
+        "type": "amount",
+        "context": "31x Whiteboards @ $120.00 = $3,720.00"
+      },
+      {
+        "text": "$3,720.00 USD",
+        "type": "amount",
+        "context": "Total due: $3,720.00 USD"
+      },
+      {
+        "text": "Whiteboards",
+        "type": "key_term",
+        "context": "31x Whiteboards @ $120.00 = $3,720.00"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 2144 from Brightline Supplies Ltd.",
+      "summary": "Invoice #2144 issued by Brightline Supplies Ltd. to Kestrel Logistics GmbH for 31 whiteboards totaling $3,720.00 USD, due on June 2, 2024.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Brightline Supplies Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Kestrel Logistics GmbH"
+        },
+        {
+          "name": "invoice number",
+          "value": "2144"
+        },
+        {
+          "name": "line items",
+          "value": "31x Whiteboards @ $120.00 = $3,720.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$3,720.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "2024-06-02"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields are clearly present and unambiguous in the source text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_invoice",
+    "failure_mode": "none",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_date",
+        "field": "due date",
+        "date": "2024-06-02"
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 3720.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Brightline Supplies Ltd."
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "c838ff2ab80f92e5",
+      "trace_id": "42345bd64bc666d8c7b8ff77b8450e19",
+      "parent_span_id": "1bbf4b965155c74d",
+      "name": "intake",
+      "started_at": "2026-11-10T14:16:19.910724+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d25_clean_invoice",
+        "raw_text": "INVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03   Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD"
+      },
+      "output": {
+        "doc_id": "d25_clean_invoice",
+        "text": "INVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD",
+        "word_count": 26,
+        "char_count": 181
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "057dc158fd911737",
+      "trace_id": "42345bd64bc666d8c7b8ff77b8450e19",
+      "parent_span_id": "1bbf4b965155c74d",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:16:19.910880+00:00",
+      "latency_s": 7.5187,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d25_clean_invoice",
+          "text": "INVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD",
+          "word_count": 26,
+          "char_count": 181
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Bill to: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "2024-05-03",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "2024-06-02",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00 USD",
+            "type": "amount",
+            "context": "Total due: $3,720.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted successfully."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD",
+          "raw_response": "{\"entities\": [{\"text\": \"Brightline Supplies Ltd.\", \"type\": \"organization\", \"context\": \"Vendor: Brightline Supplies Ltd.\"}, {\"text\": \"Kestrel Logistics GmbH\", \"type\": \"organization\", \"context\": \"Bill to: Kestrel Logistics GmbH\"}, {\"text\": \"2024-05-03\", \"type\": \"date\", \"context\": \"Date: 2024-05-03 Due: 2024-06-02\"}, {\"text\": \"2024-06-02\", \"type\": \"date\", \"context\": \"Date: 2024-05-03 Due: 2024-06-02\"}, {\"text\": \"$120.00\", \"type\": \"amount\", \"context\": \"31x Whiteboards @ $120.00 = $3,720.00\"}, {\"text\": \"$3,720.00\", \"type\": \"amount\", \"context\": \"31x Whiteboards @ $120.00 = $3,720.00\"}, {\"text\": \"$3,720.00 USD\", \"type\": \"amount\", \"context\": \"Total due: $3,720.00 USD\"}, {\"text\": \"Whiteboards\", \"type\": \"key_term\", \"context\": \"31x Whiteboards @ $120.00 = $3,720.00\"}], \"confidence\": 5, \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted successfully.\"}",
+          "prompt_tokens": 166,
+          "completion_tokens": 367,
+          "latency_s": 7.5184,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted successfully.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "6bdcb94262908b62",
+      "trace_id": "42345bd64bc666d8c7b8ff77b8450e19",
+      "parent_span_id": "1bbf4b965155c74d",
+      "name": "classification",
+      "started_at": "2026-11-10T14:16:27.429605+00:00",
+      "latency_s": 1.9225,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d25_clean_invoice",
+          "text": "INVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD",
+          "word_count": 26,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Bill to: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "2024-05-03",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "2024-06-02",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00 USD",
+            "type": "amount",
+            "context": "Total due: $3,720.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document contains standard invoice elements such as an invoice number, vendor, bill-to party, itemized products with quantities and prices, a total due amount, and payment due dates.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE #2144' and includes all financial and billing details typical of an invoice."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Kestrel Logistics GmbH\n- [date] 2024-05-03\n- [date] 2024-06-02\n- [amount] $120.00\n- [amount] $3,720.00\n- [amount] $3,720.00 USD\n- [key_term] Whiteboards",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, vendor, bill-to party, itemized products with quantities and prices, a total due amount, and payment due dates.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE #2144' and includes all financial and billing details typical of an invoice.\"\n}",
+          "prompt_tokens": 264,
+          "completion_tokens": 111,
+          "latency_s": 1.9223,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE #2144' and includes all financial and billing details typical of an invoice.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "7102c768e794b94b",
+      "trace_id": "42345bd64bc666d8c7b8ff77b8450e19",
+      "parent_span_id": "1bbf4b965155c74d",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:16:29.352161+00:00",
+      "latency_s": 17.5215,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d25_clean_invoice",
+          "text": "INVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD",
+          "word_count": 26,
+          "char_count": 181
+        },
+        "entities": [
+          {
+            "text": "Brightline Supplies Ltd.",
+            "type": "organization",
+            "context": "Vendor: Brightline Supplies Ltd."
+          },
+          {
+            "text": "Kestrel Logistics GmbH",
+            "type": "organization",
+            "context": "Bill to: Kestrel Logistics GmbH"
+          },
+          {
+            "text": "2024-05-03",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "2024-06-02",
+            "type": "date",
+            "context": "Date: 2024-05-03 Due: 2024-06-02"
+          },
+          {
+            "text": "$120.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00",
+            "type": "amount",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "text": "$3,720.00 USD",
+            "type": "amount",
+            "context": "Total due: $3,720.00 USD"
+          },
+          {
+            "text": "Whiteboards",
+            "type": "key_term",
+            "context": "31x Whiteboards @ $120.00 = $3,720.00"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 2144 from Brightline Supplies Ltd.",
+        "summary": "Invoice #2144 issued by Brightline Supplies Ltd. to Kestrel Logistics GmbH for 31 whiteboards totaling $3,720.00 USD, due on June 2, 2024.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Brightline Supplies Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Kestrel Logistics GmbH"
+          },
+          {
+            "name": "invoice number",
+            "value": "2144"
+          },
+          {
+            "name": "line items",
+            "value": "31x Whiteboards @ $120.00 = $3,720.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$3,720.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "2024-06-02"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required key fields are clearly present and unambiguous in the source text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #2144\nVendor: Brightline Supplies Ltd.\nBill to: Kestrel Logistics GmbH\nDate: 2024-05-03 Due: 2024-06-02\nItems: 31x Whiteboards @ $120.00 = $3,720.00\nTotal due: $3,720.00 USD\n\nEXTRACTED ENTITIES:\n- [organization] Brightline Supplies Ltd.\n- [organization] Kestrel Logistics GmbH\n- [date] 2024-05-03\n- [date] 2024-06-02\n- [amount] $120.00\n- [amount] $3,720.00\n- [amount] $3,720.00 USD\n- [key_term] Whiteboards",
+          "raw_response": "{\n  \"title\": \"Invoice 2144 from Brightline Supplies Ltd.\",\n  \"summary\": \"Invoice #2144 issued by Brightline Supplies Ltd. to Kestrel Logistics GmbH for 31 whiteboards totaling $3,720.00 USD, due on June 2, 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Brightline Supplies Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Kestrel Logistics GmbH\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"2144\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"31x Whiteboards @ $120.00 = $3,720.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$3,720.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"2024-06-02\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required key fields are clearly present and unambiguous in the source text.\"\n}",
+          "prompt_tokens": 289,
+          "completion_tokens": 302,
+          "latency_s": 13.4437,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields are clearly present and unambiguous in the source text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

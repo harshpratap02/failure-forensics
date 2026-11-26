@@ -1,0 +1,341 @@
+{
+  "trace_id": "ae3d70a0d5dfea8ff1a490468a5efe42",
+  "root_span_id": "b20c7ee6e65fcec3",
+  "doc_id": "d34_clean_email",
+  "started_at": "2026-11-10T14:19:17.925454+00:00",
+  "ended_at": "2026-11-10T14:19:39.198850+00:00",
+  "duration_s": 21.273,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d34_clean_email",
+    "entities": [
+      {
+        "text": "Aisha",
+        "type": "person",
+        "context": "Hi Aisha,"
+      },
+      {
+        "text": "Friday",
+        "type": "date",
+        "context": "send the vendor quotes by Friday?"
+      },
+      {
+        "text": "Lena Fischer",
+        "type": "person",
+        "context": "Thanks,\nLena Fischer"
+      },
+      {
+        "text": "vendor quotes",
+        "type": "key_term",
+        "context": "Subject: Vendor quotes request"
+      },
+      {
+        "text": "client call",
+        "type": "key_term",
+        "context": "We need it for the client call."
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Vendor Quotes Request",
+      "summary": "Lena Fischer writes to Aisha to request the submission of vendor quotes by Friday for an upcoming client call.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Lena Fischer"
+        },
+        {
+          "name": "recipient",
+          "value": "Aisha"
+        },
+        {
+          "name": "purpose",
+          "value": "Requesting vendor quotes for a client call"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send the vendor quotes"
+        },
+        {
+          "name": "deadlines",
+          "value": "Friday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary correspondence details to accurately fill the required fields."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_email",
+    "failure_mode": "none",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Aisha Okafor"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Lena Fischer"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "2a305f51ff71de9c",
+      "trace_id": "ae3d70a0d5dfea8ff1a490468a5efe42",
+      "parent_span_id": "b20c7ee6e65fcec3",
+      "name": "intake",
+      "started_at": "2026-11-10T14:19:17.925571+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d34_clean_email",
+        "raw_text": "Subject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer"
+      },
+      "output": {
+        "doc_id": "d34_clean_email",
+        "text": "Subject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer",
+        "word_count": 24,
+        "char_count": 137
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "73dc03b051a81cea",
+      "trace_id": "ae3d70a0d5dfea8ff1a490468a5efe42",
+      "parent_span_id": "b20c7ee6e65fcec3",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:19:17.925810+00:00",
+      "latency_s": 1.1759,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d34_clean_email",
+          "text": "Subject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer",
+          "word_count": 24,
+          "char_count": 137
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Aisha",
+            "type": "person",
+            "context": "Hi Aisha,"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "send the vendor quotes by Friday?"
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Thanks,\nLena Fischer"
+          },
+          {
+            "text": "vendor quotes",
+            "type": "key_term",
+            "context": "Subject: Vendor quotes request"
+          },
+          {
+            "text": "client call",
+            "type": "key_term",
+            "context": "We need it for the client call."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all key entities were easily identified and extracted accurately."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSubject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer",
+          "raw_response": "{\"entities\":[{\"text\":\"Aisha\",\"type\":\"person\",\"context\":\"Hi Aisha,\"},{\"text\":\"Friday\",\"type\":\"date\",\"context\":\"send the vendor quotes by Friday?\"},{\"text\":\"Lena Fischer\",\"type\":\"person\",\"context\":\"Thanks,\\nLena Fischer\"},{\"text\":\"vendor quotes\",\"type\":\"key_term\",\"context\":\"Subject: Vendor quotes request\"},{\"text\":\"client call\",\"type\":\"key_term\",\"context\":\"We need it for the client call.\"}],\"confidence\":5,\"confidence_reason\":\"The document is very short and all key entities were easily identified and extracted accurately.\"}",
+          "prompt_tokens": 107,
+          "completion_tokens": 120,
+          "latency_s": 0.8123,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all key entities were easily identified and extracted accurately.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "2a96995f492a7862",
+      "trace_id": "ae3d70a0d5dfea8ff1a490468a5efe42",
+      "parent_span_id": "b20c7ee6e65fcec3",
+      "name": "classification",
+      "started_at": "2026-11-10T14:19:19.101739+00:00",
+      "latency_s": 11.5618,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d34_clean_email",
+          "text": "Subject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer",
+          "word_count": 24,
+          "char_count": 137
+        },
+        "entities": [
+          {
+            "text": "Aisha",
+            "type": "person",
+            "context": "Hi Aisha,"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "send the vendor quotes by Friday?"
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Thanks,\nLena Fischer"
+          },
+          {
+            "text": "vendor quotes",
+            "type": "key_term",
+            "context": "Subject: Vendor quotes request"
+          },
+          {
+            "text": "client call",
+            "type": "key_term",
+            "context": "We need it for the client call."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "other",
+        "rationale": "The document is a short internal email requesting vendor quotes by a certain deadline, which clearly falls under correspondence.",
+        "confidence": 5,
+        "confidence_reason": "The text contains a standard email greeting, body, and sign-off, making it unambiguously correspondence."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer\n\nEXTRACTED ENTITIES:\n- [person] Aisha\n- [date] Friday\n- [person] Lena Fischer\n- [key_term] vendor quotes\n- [key_term] client call",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is a short internal email requesting vendor quotes by a certain deadline, which clearly falls under correspondence.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains a standard email greeting, body, and sign-off, making it unambiguously correspondence.\"\n}",
+          "prompt_tokens": 141,
+          "completion_tokens": 90,
+          "latency_s": 6.374,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains a standard email greeting, body, and sign-off, making it unambiguously correspondence.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "ca0e2a1ae7dcd22d",
+      "trace_id": "ae3d70a0d5dfea8ff1a490468a5efe42",
+      "parent_span_id": "b20c7ee6e65fcec3",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:19:30.663577+00:00",
+      "latency_s": 8.5351,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d34_clean_email",
+          "text": "Subject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer",
+          "word_count": 24,
+          "char_count": 137
+        },
+        "entities": [
+          {
+            "text": "Aisha",
+            "type": "person",
+            "context": "Hi Aisha,"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "send the vendor quotes by Friday?"
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Thanks,\nLena Fischer"
+          },
+          {
+            "text": "vendor quotes",
+            "type": "key_term",
+            "context": "Subject: Vendor quotes request"
+          },
+          {
+            "text": "client call",
+            "type": "key_term",
+            "context": "We need it for the client call."
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Vendor Quotes Request",
+        "summary": "Lena Fischer writes to Aisha to request the submission of vendor quotes by Friday for an upcoming client call.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Lena Fischer"
+          },
+          {
+            "name": "recipient",
+            "value": "Aisha"
+          },
+          {
+            "name": "purpose",
+            "value": "Requesting vendor quotes for a client call"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send the vendor quotes"
+          },
+          {
+            "name": "deadlines",
+            "value": "Friday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short, clear, and contains all necessary correspondence details to accurately fill the required fields."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Vendor quotes request\nHi Aisha,\nCould you send the vendor quotes by Friday? We need it for the client call.\nThanks,\nLena Fischer\n\nEXTRACTED ENTITIES:\n- [person] Aisha\n- [date] Friday\n- [person] Lena Fischer\n- [key_term] vendor quotes\n- [key_term] client call",
+          "raw_response": "{\n  \"title\": \"Vendor Quotes Request\",\n  \"summary\": \"Lena Fischer writes to Aisha to request the submission of vendor quotes by Friday for an upcoming client call.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Lena Fischer\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Aisha\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Requesting vendor quotes for a client call\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send the vendor quotes\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Friday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short, clear, and contains all necessary correspondence details to accurately fill the required fields.\"\n}",
+          "prompt_tokens": 159,
+          "completion_tokens": 213,
+          "latency_s": 8.5349,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary correspondence details to accurately fill the required fields.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

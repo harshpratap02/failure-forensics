@@ -1,0 +1,363 @@
+{
+  "trace_id": "76772fb9ad44f1b8a69a91c504f74714",
+  "root_span_id": "b9e113119928f78d",
+  "doc_id": "d28_contract_no_dates",
+  "started_at": "2026-11-10T14:17:28.158979+00:00",
+  "ended_at": "2026-11-10T14:17:43.633986+00:00",
+  "duration_s": 15.475,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d28_contract_no_dates",
+    "entities": [
+      {
+        "text": "Veridian Labs",
+        "type": "organization",
+        "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+      },
+      {
+        "text": "Sterling Print Works",
+        "type": "organization",
+        "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+      },
+      {
+        "text": "$12,000 per month",
+        "type": "amount",
+        "context": "Client shall pay a fee of $12,000 per month."
+      },
+      {
+        "text": "managed IT support",
+        "type": "key_term",
+        "context": "Provider will deliver managed IT support."
+      },
+      {
+        "text": "Confidentiality obligations",
+        "type": "key_term",
+        "context": "Confidentiality obligations survive termination."
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Services Agreement between Veridian Labs and Sterling Print Works",
+      "summary": "This Services Agreement is between Veridian Labs (Provider) and Sterling Print Works (Client) for the delivery of managed IT support. The Client will pay a monthly fee of $12,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.",
+      "key_fields": [
+        {
+          "name": "parties",
+          "value": "Veridian Labs and Sterling Print Works"
+        },
+        {
+          "name": "effective date",
+          "value": "not specified"
+        },
+        {
+          "name": "term or duration",
+          "value": "not specified"
+        },
+        {
+          "name": "payment terms",
+          "value": "$12,000 per month"
+        },
+        {
+          "name": "key obligations",
+          "value": "Provider will deliver managed IT support; Confidentiality obligations survive termination"
+        },
+        {
+          "name": "termination conditions",
+          "value": "Either party may terminate with written notice"
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on parties, services, payment, and termination, though specific dates and term lengths are omitted."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "contract_no_dates",
+    "failure_mode": "contract_no_dates",
+    "expected_type": "contract",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "contract"
+        ]
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "effective date"
+      },
+      {
+        "kind": "field_unspecified",
+        "field": "term or duration"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Veridian Labs"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Sterling Print Works"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "541af14daad91c1b",
+      "trace_id": "76772fb9ad44f1b8a69a91c504f74714",
+      "parent_span_id": "b9e113119928f78d",
+      "name": "intake",
+      "started_at": "2026-11-10T14:17:28.159089+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d28_contract_no_dates",
+        "raw_text": "SERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination."
+      },
+      "output": {
+        "doc_id": "d28_contract_no_dates",
+        "text": "SERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+        "word_count": 41,
+        "char_count": 297
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "dc5d23f06c49c231",
+      "trace_id": "76772fb9ad44f1b8a69a91c504f74714",
+      "parent_span_id": "b9e113119928f78d",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:17:28.159347+00:00",
+      "latency_s": 2.2663,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d28_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 297
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short and all entities were clearly identified and extracted with their exact text and context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Veridian Labs\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Veridian Labs (\\\"Provider\\\") and Sterling Print Works (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"Sterling Print Works\",\n      \"type\": \"organization\",\n      \"context\": \"This Agreement is made between Veridian Labs (\\\"Provider\\\") and Sterling Print Works (\\\"Client\\\").\"\n    },\n    {\n      \"text\": \"$12,000 per month\",\n      \"type\": \"amount\",\n      \"context\": \"Client shall pay a fee of $12,000 per month.\"\n    },\n    {\n      \"text\": \"managed IT support\",\n      \"type\": \"key_term\",\n      \"context\": \"Provider will deliver managed IT support.\"\n    },\n    {\n      \"text\": \"Confidentiality obligations\",\n      \"type\": \"key_term\",\n      \"context\": \"Confidentiality obligations survive termination.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short and all entities were clearly identified and extracted with their exact text and context.\"\n}",
+          "prompt_tokens": 135,
+          "completion_tokens": 278,
+          "latency_s": 1.8056,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short and all entities were clearly identified and extracted with their exact text and context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "78588eeffda17f8a",
+      "trace_id": "76772fb9ad44f1b8a69a91c504f74714",
+      "parent_span_id": "b9e113119928f78d",
+      "name": "classification",
+      "started_at": "2026-11-10T14:17:30.425727+00:00",
+      "latency_s": 6.0729,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d28_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 297
+        },
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document establishes a formal agreement between two parties with terms of service, payment, and termination conditions, which are definitive characteristics of a contract.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly uses the title 'SERVICES AGREEMENT' and outlines binding obligations and termination clauses."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Veridian Labs\n- [organization] Sterling Print Works\n- [amount] $12,000 per month\n- [key_term] managed IT support\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document establishes a formal agreement between two parties with terms of service, payment, and termination conditions, which are definitive characteristics of a contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly uses the title 'SERVICES AGREEMENT' and outlines binding obligations and termination clauses.\"\n}",
+          "prompt_tokens": 182,
+          "completion_tokens": 97,
+          "latency_s": 1.8786,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly uses the title 'SERVICES AGREEMENT' and outlines binding obligations and termination clauses.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "ab62326cb914d8a1",
+      "trace_id": "76772fb9ad44f1b8a69a91c504f74714",
+      "parent_span_id": "b9e113119928f78d",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:17:36.498683+00:00",
+      "latency_s": 7.1352,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d28_contract_no_dates",
+          "text": "SERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.",
+          "word_count": 41,
+          "char_count": 297
+        },
+        "entities": [
+          {
+            "text": "Veridian Labs",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "Sterling Print Works",
+            "type": "organization",
+            "context": "This Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\")."
+          },
+          {
+            "text": "$12,000 per month",
+            "type": "amount",
+            "context": "Client shall pay a fee of $12,000 per month."
+          },
+          {
+            "text": "managed IT support",
+            "type": "key_term",
+            "context": "Provider will deliver managed IT support."
+          },
+          {
+            "text": "Confidentiality obligations",
+            "type": "key_term",
+            "context": "Confidentiality obligations survive termination."
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Services Agreement between Veridian Labs and Sterling Print Works",
+        "summary": "This Services Agreement is between Veridian Labs (Provider) and Sterling Print Works (Client) for the delivery of managed IT support. The Client will pay a monthly fee of $12,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.",
+        "key_fields": [
+          {
+            "name": "parties",
+            "value": "Veridian Labs and Sterling Print Works"
+          },
+          {
+            "name": "effective date",
+            "value": "not specified"
+          },
+          {
+            "name": "term or duration",
+            "value": "not specified"
+          },
+          {
+            "name": "payment terms",
+            "value": "$12,000 per month"
+          },
+          {
+            "name": "key obligations",
+            "value": "Provider will deliver managed IT support; Confidentiality obligations survive termination"
+          },
+          {
+            "name": "termination conditions",
+            "value": "Either party may terminate with written notice"
+          }
+        ],
+        "confidence": 4,
+        "confidence_reason": "The document provides clear details on parties, services, payment, and termination, though specific dates and term lengths are omitted."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSERVICES AGREEMENT\nThis Agreement is made between Veridian Labs (\"Provider\") and Sterling Print Works (\"Client\").\nProvider will deliver managed IT support. Client shall pay a fee of $12,000 per month.\nEither party may terminate with written notice. Confidentiality obligations survive termination.\n\nEXTRACTED ENTITIES:\n- [organization] Veridian Labs\n- [organization] Sterling Print Works\n- [amount] $12,000 per month\n- [key_term] managed IT support\n- [key_term] Confidentiality obligations",
+          "raw_response": "{\n  \"title\": \"Services Agreement between Veridian Labs and Sterling Print Works\",\n  \"summary\": \"This Services Agreement is between Veridian Labs (Provider) and Sterling Print Works (Client) for the delivery of managed IT support. The Client will pay a monthly fee of $12,000. Either party may terminate the agreement with written notice, and confidentiality obligations will survive termination.\",\n  \"key_fields\": [\n    {\n      \"name\": \"parties\",\n      \"value\": \"Veridian Labs and Sterling Print Works\"\n    },\n    {\n      \"name\": \"effective date\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"term or duration\",\n      \"value\": \"not specified\"\n    },\n    {\n      \"name\": \"payment terms\",\n      \"value\": \"$12,000 per month\"\n    },\n    {\n      \"name\": \"key obligations\",\n      \"value\": \"Provider will deliver managed IT support; Confidentiality obligations survive termination\"\n    },\n    {\n      \"name\": \"termination conditions\",\n      \"value\": \"Either party may terminate with written notice\"\n    }\n  ],\n  \"confidence\": 4,\n  \"confidence_reason\": \"The document provides clear details on parties, services, payment, and termination, though specific dates and term lengths are omitted.\"\n}",
+          "prompt_tokens": 207,
+          "completion_tokens": 306,
+          "latency_s": 3.0137,
+          "error": null
+        }
+      ],
+      "confidence": 4,
+      "confidence_reason": "The document provides clear details on parties, services, payment, and termination, though specific dates and term lengths are omitted.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

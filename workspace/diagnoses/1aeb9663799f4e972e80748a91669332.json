@@ -1,0 +1,30 @@
+{
+  "trace_id": "1aeb9663799f4e972e80748a91669332",
+  "doc_id": "d06_mixed_currency",
+  "root_cause_step": "summarization",
+  "category": "prompt_failure",
+  "certainty": "low",
+  "explanation": "Step 4 (summarization) failed with a prompt failure. The due date was calculated rather than stated verbatim or marked as 'not specified'. Certainty is low, so a human should confirm.",
+  "evidence": [
+    {
+      "step": "summarization",
+      "kind": "output",
+      "text": "9 October 2024",
+      "verified": true
+    },
+    {
+      "step": "summarization",
+      "kind": "source",
+      "text": "Please remit total within 30 days.",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 5,
+    "classification": 5,
+    "summarization": 4
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-22T11:29:05.588651+00:00"
+}

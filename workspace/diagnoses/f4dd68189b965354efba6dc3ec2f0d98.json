@@ -1,0 +1,36 @@
+{
+  "trace_id": "f4dd68189b965354efba6dc3ec2f0d98",
+  "doc_id": "d32_ocr_noise",
+  "root_cause_step": "extraction",
+  "category": "extraction_hallucination",
+  "certainty": "low",
+  "explanation": "Step 2 (extraction) failed with an extraction hallucination. The extracted text 'Standing desks' does not appear verbatim in the document, which reads '5tanding desks'. Certainty is low, so a human should confirm.",
+  "evidence": [
+    {
+      "step": "extraction",
+      "kind": "output",
+      "text": "\"text\": \"Standing desks\"",
+      "verified": true
+    },
+    {
+      "step": "extraction",
+      "kind": "source",
+      "text": "5tanding desks",
+      "verified": true
+    },
+    {
+      "step": "extraction",
+      "kind": "rule",
+      "text": "Entity text not found in the source: 'Standing desks'",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 4,
+    "classification": 5,
+    "summarization": 4
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-22T11:29:38.998679+00:00"
+}

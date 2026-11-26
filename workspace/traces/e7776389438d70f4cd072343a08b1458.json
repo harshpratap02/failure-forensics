@@ -1,0 +1,422 @@
+{
+  "trace_id": "e7776389438d70f4cd072343a08b1458",
+  "root_span_id": "24be0779181596ab",
+  "doc_id": "d48_net_terms",
+  "started_at": "2026-11-10T14:24:48.390943+00:00",
+  "ended_at": "2026-11-10T14:25:10.897896+00:00",
+  "duration_s": 22.507,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d48_net_terms",
+    "entities": [
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "From: Northwind Analytics To: Copperfield Ltd."
+      },
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "From: Northwind Analytics To: Copperfield Ltd."
+      },
+      {
+        "text": "7 November 2024",
+        "type": "date",
+        "context": "Date: 7 November 2024"
+      },
+      {
+        "text": "$42.00",
+        "type": "amount",
+        "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+      },
+      {
+        "text": "$1,386.00",
+        "type": "amount",
+        "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+      },
+      {
+        "text": "$1,386.00 USD",
+        "type": "amount",
+        "context": "Total: $1,386.00 USD"
+      },
+      {
+        "text": "Printer cartridges",
+        "type": "key_term",
+        "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+      },
+      {
+        "text": "net 30",
+        "type": "key_term",
+        "context": "Payment terms: net 30."
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 5717 from Northwind Analytics",
+      "summary": "Invoice #5717 issued by Northwind Analytics to Copperfield Ltd. on 7 November 2024 for 33 printer cartridges at a total of $1,386.00 USD with net 30 payment terms.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Northwind Analytics"
+        },
+        {
+          "name": "customer",
+          "value": "Copperfield Ltd."
+        },
+        {
+          "name": "invoice number",
+          "value": "5717"
+        },
+        {
+          "name": "line items",
+          "value": "33x Printer cartridges @ $42.00 = $1,386.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$1,386.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "7 December 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the provided text."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 1386.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Northwind Analytics"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-12-07"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "8abd690046b47671",
+      "trace_id": "e7776389438d70f4cd072343a08b1458",
+      "parent_span_id": "24be0779181596ab",
+      "name": "intake",
+      "started_at": "2026-11-10T14:24:48.391049+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d48_net_terms",
+        "raw_text": "INVOICE #5717\nFrom: Northwind Analytics   To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30."
+      },
+      "output": {
+        "doc_id": "d48_net_terms",
+        "text": "INVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+        "word_count": 27,
+        "char_count": 177
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "984659128629cd91",
+      "trace_id": "e7776389438d70f4cd072343a08b1458",
+      "parent_span_id": "24be0779181596ab",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:24:48.391246+00:00",
+      "latency_s": 7.0784,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d48_net_terms",
+          "text": "INVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+          "word_count": 27,
+          "char_count": 177
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "7 November 2024",
+            "type": "date",
+            "context": "Date: 7 November 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00 USD",
+            "type": "amount",
+            "context": "Total: $1,386.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "net 30",
+            "type": "key_term",
+            "context": "Payment terms: net 30."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"From: Northwind Analytics To: Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"From: Northwind Analytics To: Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"7 November 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 7 November 2024\"\n    },\n    {\n      \"text\": \"$42.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 33x Printer cartridges @ $42.00 = $1,386.00\"\n    },\n    {\n      \"text\": \"$1,386.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 33x Printer cartridges @ $42.00 = $1,386.00\"\n    },\n    {\n      \"text\": \"$1,386.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $1,386.00 USD\"\n    },\n    {\n      \"text\": \"Printer cartridges\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 33x Printer cartridges @ $42.00 = $1,386.00\"\n    },\n    {\n      \"text\": \"net 30\",\n      \"type\": \"key_term\",\n      \"context\": \"Payment terms: net 30.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim context.\"\n}",
+          "prompt_tokens": 153,
+          "completion_tokens": 444,
+          "latency_s": 3.2253,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were clearly identified and extracted with exact verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "315c001635b9811f",
+      "trace_id": "e7776389438d70f4cd072343a08b1458",
+      "parent_span_id": "24be0779181596ab",
+      "name": "classification",
+      "started_at": "2026-11-10T14:24:55.469649+00:00",
+      "latency_s": 3.6252,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d48_net_terms",
+          "text": "INVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+          "word_count": 27,
+          "char_count": 177
+        },
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "7 November 2024",
+            "type": "date",
+            "context": "Date: 7 November 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00 USD",
+            "type": "amount",
+            "context": "Total: $1,386.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "net 30",
+            "type": "key_term",
+            "context": "Payment terms: net 30."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "contract",
+        "rationale": "The document contains standard invoice elements such as an invoice number, itemized goods, quantities, unit prices, total amount, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document explicitly states 'INVOICE #5717' and includes all financial and item details typical of a billing document."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.\n\nEXTRACTED ENTITIES:\n- [organization] Northwind Analytics\n- [organization] Copperfield Ltd.\n- [date] 7 November 2024\n- [amount] $42.00\n- [amount] $1,386.00\n- [amount] $1,386.00 USD\n- [key_term] Printer cartridges\n- [key_term] net 30",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"contract\",\n  \"rationale\": \"The document contains standard invoice elements such as an invoice number, itemized goods, quantities, unit prices, total amount, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document explicitly states 'INVOICE #5717' and includes all financial and item details typical of a billing document.\"\n}",
+          "prompt_tokens": 240,
+          "completion_tokens": 103,
+          "latency_s": 0.8506,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document explicitly states 'INVOICE #5717' and includes all financial and item details typical of a billing document.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "17dd6d63269c8e74",
+      "trace_id": "e7776389438d70f4cd072343a08b1458",
+      "parent_span_id": "24be0779181596ab",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:24:59.094989+00:00",
+      "latency_s": 11.8028,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d48_net_terms",
+          "text": "INVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+          "word_count": 27,
+          "char_count": 177
+        },
+        "entities": [
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "From: Northwind Analytics To: Copperfield Ltd."
+          },
+          {
+            "text": "7 November 2024",
+            "type": "date",
+            "context": "Date: 7 November 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00",
+            "type": "amount",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "$1,386.00 USD",
+            "type": "amount",
+            "context": "Total: $1,386.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "Items: 33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "text": "net 30",
+            "type": "key_term",
+            "context": "Payment terms: net 30."
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 5717 from Northwind Analytics",
+        "summary": "Invoice #5717 issued by Northwind Analytics to Copperfield Ltd. on 7 November 2024 for 33 printer cartridges at a total of $1,386.00 USD with net 30 payment terms.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Northwind Analytics"
+          },
+          {
+            "name": "customer",
+            "value": "Copperfield Ltd."
+          },
+          {
+            "name": "invoice number",
+            "value": "5717"
+          },
+          {
+            "name": "line items",
+            "value": "33x Printer cartridges @ $42.00 = $1,386.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$1,386.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "7 December 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the provided text."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #5717\nFrom: Northwind Analytics To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.\n\nEXTRACTED ENTITIES:\n- [organization] Northwind Analytics\n- [organization] Copperfield Ltd.\n- [date] 7 November 2024\n- [amount] $42.00\n- [amount] $1,386.00\n- [amount] $1,386.00 USD\n- [key_term] Printer cartridges\n- [key_term] net 30",
+          "raw_response": "{\n  \"title\": \"Invoice 5717 from Northwind Analytics\",\n  \"summary\": \"Invoice #5717 issued by Northwind Analytics to Copperfield Ltd. on 7 November 2024 for 33 printer cartridges at a total of $1,386.00 USD with net 30 payment terms.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Northwind Analytics\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Copperfield Ltd.\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"5717\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"33x Printer cartridges @ $42.00 = $1,386.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$1,386.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"7 December 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required invoice fields are clearly stated and easily extracted from the provided text.\"\n}",
+          "prompt_tokens": 265,
+          "completion_tokens": 301,
+          "latency_s": 6.6533,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required invoice fields are clearly stated and easily extracted from the provided text.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,422 @@
+{
+  "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+  "root_span_id": "e743c875d3b46d39",
+  "doc_id": "d13_net_terms",
+  "started_at": "2026-11-10T14:11:55.515078+00:00",
+  "ended_at": "2026-11-10T14:12:21.862397+00:00",
+  "duration_s": 26.347,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d13_net_terms",
+    "entities": [
+      {
+        "text": "Maplewood Printing",
+        "type": "organization",
+        "context": "From: Maplewood Printing To: Northwind Analytics"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "From: Maplewood Printing To: Northwind Analytics"
+      },
+      {
+        "text": "22 February 2024",
+        "type": "date",
+        "context": "Date: 22 February 2024"
+      },
+      {
+        "text": "$85.00",
+        "type": "amount",
+        "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+      },
+      {
+        "text": "$2,040.00",
+        "type": "amount",
+        "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+      },
+      {
+        "text": "$2,040.00 USD",
+        "type": "amount",
+        "context": "Total: $2,040.00 USD"
+      },
+      {
+        "text": "Office chairs",
+        "type": "key_term",
+        "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+      },
+      {
+        "text": "INVOICE #3961",
+        "type": "key_term",
+        "context": "INVOICE #3961"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 3961 from Maplewood Printing",
+      "summary": "Invoice #3961 issued by Maplewood Printing to Northwind Analytics on 22 February 2024 for 24 office chairs, totaling $2,040.00 USD due within 30 days.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Maplewood Printing"
+        },
+        {
+          "name": "customer",
+          "value": "Northwind Analytics"
+        },
+        {
+          "name": "invoice number",
+          "value": "3961"
+        },
+        {
+          "name": "line items",
+          "value": "24x Office chairs @ $85.00 = $2,040.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$2,040.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "24 March 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains clear and explicit details for all required invoice fields, making extraction straightforward and reliable."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "net_terms",
+    "failure_mode": "net_terms",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "field_number",
+        "field": "total amount and currency",
+        "number": 2040.0
+      },
+      {
+        "kind": "entity_present",
+        "text": "Maplewood Printing"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-03-24"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "833f4c65e6c03731",
+      "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+      "parent_span_id": "e743c875d3b46d39",
+      "name": "intake",
+      "started_at": "2026-11-10T14:11:55.515191+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d13_net_terms",
+        "raw_text": "INVOICE #3961\nFrom: Maplewood Printing   To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days."
+      },
+      "output": {
+        "doc_id": "d13_net_terms",
+        "text": "INVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+        "word_count": 29,
+        "char_count": 187
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "121090aa6cf65884",
+      "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+      "parent_span_id": "e743c875d3b46d39",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:11:55.515451+00:00",
+      "latency_s": 6.2392,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d13_net_terms",
+          "text": "INVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+          "word_count": 29,
+          "char_count": 187
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "Date: 22 February 2024"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00 USD",
+            "type": "amount",
+            "context": "Total: $2,040.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "INVOICE #3961",
+            "type": "key_term",
+            "context": "INVOICE #3961"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short and clearly formatted, allowing all entities to be accurately extracted and verified."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Maplewood Printing\",\n      \"type\": \"organization\",\n      \"context\": \"From: Maplewood Printing To: Northwind Analytics\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"From: Maplewood Printing To: Northwind Analytics\"\n    },\n    {\n      \"text\": \"22 February 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 22 February 2024\"\n    },\n    {\n      \"text\": \"$85.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 24x Office chairs @ $85.00 = $2,040.00\"\n    },\n    {\n      \"text\": \"$2,040.00\",\n      \"type\": \"amount\",\n      \"context\": \"Items: 24x Office chairs @ $85.00 = $2,040.00\"\n    },\n    {\n      \"text\": \"$2,040.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"Total: $2,040.00 USD\"\n    },\n    {\n      \"text\": \"Office chairs\",\n      \"type\": \"key_term\",\n      \"context\": \"Items: 24x Office chairs @ $85.00 = $2,040.00\"\n    },\n    {\n      \"text\": \"INVOICE #3961\",\n      \"type\": \"key_term\",\n      \"context\": \"INVOICE #3961\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short and clearly formatted, allowing all entities to be accurately extracted and verified.\"\n}",
+          "prompt_tokens": 154,
+          "completion_tokens": 446,
+          "latency_s": 6.2389,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short and clearly formatted, allowing all entities to be accurately extracted and verified.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "eef9c16540e96906",
+      "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+      "parent_span_id": "e743c875d3b46d39",
+      "name": "classification",
+      "started_at": "2026-11-10T14:12:01.754776+00:00",
+      "latency_s": 2.8562,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d13_net_terms",
+          "text": "INVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+          "word_count": 29,
+          "char_count": 187
+        },
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "Date: 22 February 2024"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00 USD",
+            "type": "amount",
+            "context": "Total: $2,040.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "INVOICE #3961",
+            "type": "key_term",
+            "context": "INVOICE #3961"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is clearly titled as an invoice with itemized charges, a total amount, and payment terms.",
+        "confidence": 5,
+        "confidence_reason": "The document contains standard invoice elements such as an invoice number, line items, a total amount, and a payment remittance instruction."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Printing\n- [organization] Northwind Analytics\n- [date] 22 February 2024\n- [amount] $85.00\n- [amount] $2,040.00\n- [amount] $2,040.00 USD\n- [key_term] Office chairs\n- [key_term] INVOICE #3961",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is clearly titled as an invoice with itemized charges, a total amount, and payment terms.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains standard invoice elements such as an invoice number, line items, a total amount, and a payment remittance instruction.\"\n}",
+          "prompt_tokens": 245,
+          "completion_tokens": 95,
+          "latency_s": 2.8561,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains standard invoice elements such as an invoice number, line items, a total amount, and a payment remittance instruction.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "b6366440f4bf9b79",
+      "trace_id": "f34234d2f052dfee06bfcf9dc20eedad",
+      "parent_span_id": "e743c875d3b46d39",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:12:04.611103+00:00",
+      "latency_s": 17.2512,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d13_net_terms",
+          "text": "INVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.",
+          "word_count": 29,
+          "char_count": 187
+        },
+        "entities": [
+          {
+            "text": "Maplewood Printing",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "From: Maplewood Printing To: Northwind Analytics"
+          },
+          {
+            "text": "22 February 2024",
+            "type": "date",
+            "context": "Date: 22 February 2024"
+          },
+          {
+            "text": "$85.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00",
+            "type": "amount",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "$2,040.00 USD",
+            "type": "amount",
+            "context": "Total: $2,040.00 USD"
+          },
+          {
+            "text": "Office chairs",
+            "type": "key_term",
+            "context": "Items: 24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "text": "INVOICE #3961",
+            "type": "key_term",
+            "context": "INVOICE #3961"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 3961 from Maplewood Printing",
+        "summary": "Invoice #3961 issued by Maplewood Printing to Northwind Analytics on 22 February 2024 for 24 office chairs, totaling $2,040.00 USD due within 30 days.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Maplewood Printing"
+          },
+          {
+            "name": "customer",
+            "value": "Northwind Analytics"
+          },
+          {
+            "name": "invoice number",
+            "value": "3961"
+          },
+          {
+            "name": "line items",
+            "value": "24x Office chairs @ $85.00 = $2,040.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$2,040.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "24 March 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document contains clear and explicit details for all required invoice fields, making extraction straightforward and reliable."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINVOICE #3961\nFrom: Maplewood Printing To: Northwind Analytics\nDate: 22 February 2024\nItems: 24x Office chairs @ $85.00 = $2,040.00\nTotal: $2,040.00 USD\nPlease remit total within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Maplewood Printing\n- [organization] Northwind Analytics\n- [date] 22 February 2024\n- [amount] $85.00\n- [amount] $2,040.00\n- [amount] $2,040.00 USD\n- [key_term] Office chairs\n- [key_term] INVOICE #3961",
+          "raw_response": "{\n  \"title\": \"Invoice 3961 from Maplewood Printing\",\n  \"summary\": \"Invoice #3961 issued by Maplewood Printing to Northwind Analytics on 22 February 2024 for 24 office chairs, totaling $2,040.00 USD due within 30 days.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Maplewood Printing\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Northwind Analytics\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"3961\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"24x Office chairs @ $85.00 = $2,040.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$2,040.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"24 March 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains clear and explicit details for all required invoice fields, making extraction straightforward and reliable.\"\n}",
+          "prompt_tokens": 270,
+          "completion_tokens": 303,
+          "latency_s": 1.2664,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains clear and explicit details for all required invoice fields, making extraction straightforward and reliable.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "trace_id": "b7d85237ede0e5490e259026c5af63d9",
+  "root_span_id": "5b853241d7919657",
+  "doc_id": "d46_clean_email",
+  "started_at": "2026-11-10T14:23:52.207980+00:00",
+  "ended_at": "2026-11-10T14:24:27.419319+00:00",
+  "duration_s": 35.211,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d46_clean_email",
+    "entities": [
+      {
+        "text": "Lena",
+        "type": "person",
+        "context": "Hi Lena,"
+      },
+      {
+        "text": "Wednesday",
+        "type": "date",
+        "context": "Could you send the updated budget by Wednesday?"
+      },
+      {
+        "text": "Priya Nair",
+        "type": "person",
+        "context": "Thanks, Priya Nair"
+      },
+      {
+        "text": "budget",
+        "type": "key_term",
+        "context": "Subject: Updated budget request"
+      },
+      {
+        "text": "quarterly planning",
+        "type": "key_term",
+        "context": "We need it for the quarterly planning."
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Updated Budget Request",
+      "summary": "Priya Nair requests Lena to provide the updated budget by Wednesday for quarterly planning purposes.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Priya Nair"
+        },
+        {
+          "name": "recipient",
+          "value": "Lena"
+        },
+        {
+          "name": "purpose",
+          "value": "Requesting an updated budget for quarterly planning"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send the updated budget"
+        },
+        {
+          "name": "deadlines",
+          "value": "Wednesday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "clean_email",
+    "failure_mode": "none",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Lena Fischer"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Priya Nair"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "574ceb4409894ff4",
+      "trace_id": "b7d85237ede0e5490e259026c5af63d9",
+      "parent_span_id": "5b853241d7919657",
+      "name": "intake",
+      "started_at": "2026-11-10T14:23:52.208091+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d46_clean_email",
+        "raw_text": "Subject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair"
+      },
+      "output": {
+        "doc_id": "d46_clean_email",
+        "text": "Subject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair",
+        "word_count": 24,
+        "char_count": 146
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "71576f0c1fd0d712",
+      "trace_id": "b7d85237ede0e5490e259026c5af63d9",
+      "parent_span_id": "5b853241d7919657",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:23:52.208322+00:00",
+      "latency_s": 26.5227,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d46_clean_email",
+          "text": "Subject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair",
+          "word_count": 24,
+          "char_count": 146
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Hi Lena,"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "Could you send the updated budget by Wednesday?"
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Thanks, Priya Nair"
+          },
+          {
+            "text": "budget",
+            "type": "key_term",
+            "context": "Subject: Updated budget request"
+          },
+          {
+            "text": "quarterly planning",
+            "type": "key_term",
+            "context": "We need it for the quarterly planning."
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities in the short document were successfully and accurately identified and extracted according to the requested types."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nSubject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Lena\",\n      \"type\": \"person\",\n      \"context\": \"Hi Lena,\"\n    },\n    {\n      \"text\": \"Wednesday\",\n      \"type\": \"date\",\n      \"context\": \"Could you send the updated budget by Wednesday?\"\n    },\n    {\n      \"text\": \"Priya Nair\",\n      \"type\": \"person\",\n      \"context\": \"Thanks, Priya Nair\"\n    },\n    {\n      \"text\": \"budget\",\n      \"type\": \"key_term\",\n      \"context\": \"Subject: Updated budget request\"\n    },\n    {\n      \"text\": \"quarterly planning\",\n      \"type\": \"key_term\",\n      \"context\": \"We need it for the quarterly planning.\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities in the short document were successfully and accurately identified and extracted according to the requested types.\"\n}",
+          "prompt_tokens": 108,
+          "completion_tokens": 226,
+          "latency_s": 11.1422,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities in the short document were successfully and accurately identified and extracted according to the requested types.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "2246f80d801c6a8c",
+      "trace_id": "b7d85237ede0e5490e259026c5af63d9",
+      "parent_span_id": "5b853241d7919657",
+      "name": "classification",
+      "started_at": "2026-11-10T14:24:18.731061+00:00",
+      "latency_s": 7.7033,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d46_clean_email",
+          "text": "Subject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair",
+          "word_count": 24,
+          "char_count": 146
+        },
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Hi Lena,"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "Could you send the updated budget by Wednesday?"
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Thanks, Priya Nair"
+          },
+          {
+            "text": "budget",
+            "type": "key_term",
+            "context": "Subject: Updated budget request"
+          },
+          {
+            "text": "quarterly planning",
+            "type": "key_term",
+            "context": "We need it for the quarterly planning."
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "report",
+        "rationale": "The document is an email message between colleagues requesting information, which is a clear form of correspondence.",
+        "confidence": 5,
+        "confidence_reason": "The text contains typical email formatting, a subject line, a greeting, and a sign-off, leaving no doubt it is correspondence."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair\n\nEXTRACTED ENTITIES:\n- [person] Lena\n- [date] Wednesday\n- [person] Priya Nair\n- [key_term] budget\n- [key_term] quarterly planning",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"report\",\n  \"rationale\": \"The document is an email message between colleagues requesting information, which is a clear form of correspondence.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains typical email formatting, a subject line, a greeting, and a sign-off, leaving no doubt it is correspondence.\"\n}",
+          "prompt_tokens": 141,
+          "completion_tokens": 95,
+          "latency_s": 7.7031,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains typical email formatting, a subject line, a greeting, and a sign-off, leaving no doubt it is correspondence.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "e52287aa0f999694",
+      "trace_id": "b7d85237ede0e5490e259026c5af63d9",
+      "parent_span_id": "5b853241d7919657",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:24:26.434476+00:00",
+      "latency_s": 0.9847,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d46_clean_email",
+          "text": "Subject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair",
+          "word_count": 24,
+          "char_count": 146
+        },
+        "entities": [
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Hi Lena,"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "Could you send the updated budget by Wednesday?"
+          },
+          {
+            "text": "Priya Nair",
+            "type": "person",
+            "context": "Thanks, Priya Nair"
+          },
+          {
+            "text": "budget",
+            "type": "key_term",
+            "context": "Subject: Updated budget request"
+          },
+          {
+            "text": "quarterly planning",
+            "type": "key_term",
+            "context": "We need it for the quarterly planning."
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Updated Budget Request",
+        "summary": "Priya Nair requests Lena to provide the updated budget by Wednesday for quarterly planning purposes.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Priya Nair"
+          },
+          {
+            "name": "recipient",
+            "value": "Lena"
+          },
+          {
+            "name": "purpose",
+            "value": "Requesting an updated budget for quarterly planning"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send the updated budget"
+          },
+          {
+            "name": "deadlines",
+            "value": "Wednesday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nSubject: Updated budget request\nHi Lena,\nCould you send the updated budget by Wednesday? We need it for the quarterly planning.\nThanks,\nPriya Nair\n\nEXTRACTED ENTITIES:\n- [person] Lena\n- [date] Wednesday\n- [person] Priya Nair\n- [key_term] budget\n- [key_term] quarterly planning",
+          "raw_response": "{\n  \"title\": \"Updated Budget Request\",\n  \"summary\": \"Priya Nair requests Lena to provide the updated budget by Wednesday for quarterly planning purposes.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Priya Nair\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Lena\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Requesting an updated budget for quarterly planning\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send the updated budget\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Wednesday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is very short, clear, and contains all necessary key fields explicitly stated.\"\n}",
+          "prompt_tokens": 159,
+          "completion_tokens": 205,
+          "latency_s": 0.9845,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is very short, clear, and contains all necessary key fields explicitly stated.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

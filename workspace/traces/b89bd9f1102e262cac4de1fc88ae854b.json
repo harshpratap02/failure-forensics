@@ -1,0 +1,317 @@
+{
+  "trace_id": "b89bd9f1102e262cac4de1fc88ae854b",
+  "root_span_id": "66b46507643933b4",
+  "doc_id": "d30_tiny_email",
+  "started_at": "2026-11-10T14:17:59.928280+00:00",
+  "ended_at": "2026-11-10T14:18:18.144071+00:00",
+  "duration_s": 18.216,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d30_tiny_email",
+    "entities": [
+      {
+        "text": "Marcus",
+        "type": "person",
+        "context": "Hi Marcus, can you send over"
+      },
+      {
+        "text": "Wednesday",
+        "type": "date",
+        "context": "slides before Wednesday?"
+      },
+      {
+        "text": "Lena",
+        "type": "person",
+        "context": "Thanks, Lena"
+      },
+      {
+        "text": "slides",
+        "type": "key_term",
+        "context": "send over the slides before"
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Request for Presentation Slides",
+      "summary": "Lena asks Marcus to send the slides to her before Wednesday.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Lena"
+        },
+        {
+          "name": "recipient",
+          "value": "Marcus"
+        },
+        {
+          "name": "purpose",
+          "value": "To request presentation slides"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send over the slides"
+        },
+        {
+          "name": "deadlines",
+          "value": "Before Wednesday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and unambiguous, making all key correspondence fields easy to identify."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "tiny_email",
+    "failure_mode": "tiny_email",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Marcus"
+      }
+    ],
+    "oracle": {
+      "verdict": "pass",
+      "step": null,
+      "failures": []
+    }
+  },
+  "spans": [
+    {
+      "span_id": "eab20b301a2a7a9a",
+      "trace_id": "b89bd9f1102e262cac4de1fc88ae854b",
+      "parent_span_id": "66b46507643933b4",
+      "name": "intake",
+      "started_at": "2026-11-10T14:17:59.928429+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d30_tiny_email",
+        "raw_text": "Hi Marcus, can you send over the slides before Wednesday? Thanks, Lena"
+      },
+      "output": {
+        "doc_id": "d30_tiny_email",
+        "text": "Hi Marcus, can you send over the slides before Wednesday? Thanks, Lena",
+        "word_count": 12,
+        "char_count": 70
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "0f15e11bb706f4e2",
+      "trace_id": "b89bd9f1102e262cac4de1fc88ae854b",
+      "parent_span_id": "66b46507643933b4",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:17:59.928625+00:00",
+      "latency_s": 7.0937,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d30_tiny_email",
+          "text": "Hi Marcus, can you send over the slides before Wednesday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 70
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Hi Marcus, can you send over"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "slides before Wednesday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides before"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and all entities (people, date, key term) are clearly identifiable."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nHi Marcus, can you send over the slides before Wednesday? Thanks, Lena",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Marcus\",\n      \"type\": \"person\",\n      \"context\": \"Hi Marcus, can you send over\"\n    },\n    {\n      \"text\": \"Wednesday\",\n      \"type\": \"date\",\n      \"context\": \"slides before Wednesday?\"\n    },\n    {\n      \"text\": \"Lena\",\n      \"type\": \"person\",\n      \"context\": \"Thanks, Lena\"\n    },\n    {\n      \"text\": \"slides\",\n      \"type\": \"key_term\",\n      \"context\": \"send over the slides before\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and all entities (people, date, key term) are clearly identifiable.\"\n}",
+          "prompt_tokens": 89,
+          "completion_tokens": 184,
+          "latency_s": 2.4014,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and all entities (people, date, key term) are clearly identifiable.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "aab62108e44125d2",
+      "trace_id": "b89bd9f1102e262cac4de1fc88ae854b",
+      "parent_span_id": "66b46507643933b4",
+      "name": "classification",
+      "started_at": "2026-11-10T14:18:07.022356+00:00",
+      "latency_s": 9.9494,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d30_tiny_email",
+          "text": "Hi Marcus, can you send over the slides before Wednesday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 70
+        },
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Hi Marcus, can you send over"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "slides before Wednesday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides before"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "other",
+        "rationale": "The document is a short, informal message between two colleagues asking for a file, which is characteristic of business correspondence like an email or instant message.",
+        "confidence": 5,
+        "confidence_reason": "The text clearly exhibits the structure and tone of a direct communication between individuals rather than a formal contract, invoice, or report."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Marcus, can you send over the slides before Wednesday? Thanks, Lena\n\nEXTRACTED ENTITIES:\n- [person] Marcus\n- [date] Wednesday\n- [person] Lena\n- [key_term] slides",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is a short, informal message between two colleagues asking for a file, which is characteristic of business correspondence like an email or instant message.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text clearly exhibits the structure and tone of a direct communication between individuals rather than a formal contract, invoice, or report.\"\n}",
+          "prompt_tokens": 112,
+          "completion_tokens": 103,
+          "latency_s": 6.3505,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text clearly exhibits the structure and tone of a direct communication between individuals rather than a formal contract, invoice, or report.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "398384e3abcc8952",
+      "trace_id": "b89bd9f1102e262cac4de1fc88ae854b",
+      "parent_span_id": "66b46507643933b4",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:18:16.971931+00:00",
+      "latency_s": 1.1721,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d30_tiny_email",
+          "text": "Hi Marcus, can you send over the slides before Wednesday? Thanks, Lena",
+          "word_count": 12,
+          "char_count": 70
+        },
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Hi Marcus, can you send over"
+          },
+          {
+            "text": "Wednesday",
+            "type": "date",
+            "context": "slides before Wednesday?"
+          },
+          {
+            "text": "Lena",
+            "type": "person",
+            "context": "Thanks, Lena"
+          },
+          {
+            "text": "slides",
+            "type": "key_term",
+            "context": "send over the slides before"
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Request for Presentation Slides",
+        "summary": "Lena asks Marcus to send the slides to her before Wednesday.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Lena"
+          },
+          {
+            "name": "recipient",
+            "value": "Marcus"
+          },
+          {
+            "name": "purpose",
+            "value": "To request presentation slides"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send over the slides"
+          },
+          {
+            "name": "deadlines",
+            "value": "Before Wednesday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and unambiguous, making all key correspondence fields easy to identify."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Marcus, can you send over the slides before Wednesday? Thanks, Lena\n\nEXTRACTED ENTITIES:\n- [person] Marcus\n- [date] Wednesday\n- [person] Lena\n- [key_term] slides",
+          "raw_response": "{\n  \"title\": \"Request for Presentation Slides\",\n  \"summary\": \"Lena asks Marcus to send the slides to her before Wednesday.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Lena\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Marcus\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"To request presentation slides\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send over the slides\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Before Wednesday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and unambiguous, making all key correspondence fields easy to identify.\"\n}",
+          "prompt_tokens": 130,
+          "completion_tokens": 196,
+          "latency_s": 1.1719,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and unambiguous, making all key correspondence fields easy to identify.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

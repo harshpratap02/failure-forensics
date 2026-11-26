@@ -1,0 +1,17 @@
+{
+  "trace_id": "4d1defad2c95740b4bca915156075b50",
+  "doc_id": "d40_clean_contract",
+  "root_cause_step": null,
+  "category": null,
+  "certainty": "low",
+  "explanation": "The judge found no defect in any step. The flag may be a subjective call, or the problem is outside what the judge can see.",
+  "evidence": [],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 5,
+    "classification": 5,
+    "summarization": 5
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-23T16:48:40.897890+00:00"
+}

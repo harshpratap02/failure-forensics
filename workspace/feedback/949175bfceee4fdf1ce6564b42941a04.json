@@ -1,0 +1,21 @@
+{
+  "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+  "doc_id": "doc_003_invoice_mixed_currency",
+  "status": "confirmed",
+  "flagged_at": "2026-11-06T17:15:11.317772+00:00",
+  "reviewed_at": "2026-11-06T17:25:33.947573+00:00",
+  "analysis_seconds": null,
+  "diagnosis_step": "summarization",
+  "diagnosis_category": "prompt_failure",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "corrected_output": {
+    "key_fields": [
+      {
+        "name": "due date",
+        "value": "within 30 days"
+      }
+    ]
+  },
+  "note": ""
+}

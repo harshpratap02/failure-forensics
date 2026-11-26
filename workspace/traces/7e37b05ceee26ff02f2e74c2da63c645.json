@@ -1,0 +1,277 @@
+{
+  "trace_id": "7e37b05ceee26ff02f2e74c2da63c645",
+  "root_span_id": "a0fa9956cf7ecb2b",
+  "doc_id": "doc_007_tiny_email",
+  "started_at": "2026-11-10T10:26:31.447010+00:00",
+  "ended_at": "2026-11-10T10:26:44.846353+00:00",
+  "duration_s": 13.399,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "doc_007_tiny_email",
+    "entities": [
+      {
+        "text": "Sam",
+        "type": "person",
+        "context": "Hi Sam, can you send over"
+      },
+      {
+        "text": "Friday",
+        "type": "date",
+        "context": "over the file before Friday?"
+      },
+      {
+        "text": "Lee",
+        "type": "person",
+        "context": "Thanks, Lee"
+      }
+    ],
+    "doc_type": "correspondence",
+    "summary": {
+      "title": "Request for File Transfer",
+      "summary": "Lee has requested that Sam send a file before Friday.",
+      "key_fields": [
+        {
+          "name": "sender",
+          "value": "Lee"
+        },
+        {
+          "name": "recipient",
+          "value": "Sam"
+        },
+        {
+          "name": "purpose",
+          "value": "Requesting a file"
+        },
+        {
+          "name": "requested_actions",
+          "value": "Send over the file"
+        },
+        {
+          "name": "deadlines",
+          "value": "Before Friday"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and unambiguous, making all key fields straightforward to extract."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "expected_type": "correspondence",
+    "failure_mode": "too_little_context"
+  },
+  "spans": [
+    {
+      "span_id": "edaa0141c6eed99d",
+      "trace_id": "7e37b05ceee26ff02f2e74c2da63c645",
+      "parent_span_id": "a0fa9956cf7ecb2b",
+      "name": "intake",
+      "started_at": "2026-11-10T10:26:31.447180+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "doc_007_tiny_email",
+        "raw_text": "Hi Sam, can you send over the file before Friday? Thanks, Lee"
+      },
+      "output": {
+        "doc_id": "doc_007_tiny_email",
+        "text": "Hi Sam, can you send over the file before Friday? Thanks, Lee",
+        "word_count": 12,
+        "char_count": 61
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "91970012f924ae4b",
+      "trace_id": "7e37b05ceee26ff02f2e74c2da63c645",
+      "parent_span_id": "a0fa9956cf7ecb2b",
+      "name": "extraction",
+      "started_at": "2026-11-10T10:26:31.447416+00:00",
+      "latency_s": 1.9481,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_007_tiny_email",
+          "text": "Hi Sam, can you send over the file before Friday? Thanks, Lee",
+          "word_count": 12,
+          "char_count": 61
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Sam",
+            "type": "person",
+            "context": "Hi Sam, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "over the file before Friday?"
+          },
+          {
+            "text": "Lee",
+            "type": "person",
+            "context": "Thanks, Lee"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and all relevant entities (people and date) were clearly identified with high certainty."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nHi Sam, can you send over the file before Friday? Thanks, Lee",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Sam\",\n      \"type\": \"person\",\n      \"context\": \"Hi Sam, can you send over\"\n    },\n    {\n      \"text\": \"Friday\",\n      \"type\": \"date\",\n      \"context\": \"over the file before Friday?\"\n    },\n    {\n      \"text\": \"Lee\",\n      \"type\": \"person\",\n      \"context\": \"Thanks, Lee\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and all relevant entities (people and date) were clearly identified with high certainty.\"\n}",
+          "prompt_tokens": 89,
+          "completion_tokens": 151,
+          "latency_s": 1.9478,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and all relevant entities (people and date) were clearly identified with high certainty.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "fcfd4a21a4dcb158",
+      "trace_id": "7e37b05ceee26ff02f2e74c2da63c645",
+      "parent_span_id": "a0fa9956cf7ecb2b",
+      "name": "classification",
+      "started_at": "2026-11-10T10:26:33.395594+00:00",
+      "latency_s": 7.9579,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_007_tiny_email",
+          "text": "Hi Sam, can you send over the file before Friday? Thanks, Lee",
+          "word_count": 12,
+          "char_count": 61
+        },
+        "entities": [
+          {
+            "text": "Sam",
+            "type": "person",
+            "context": "Hi Sam, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "over the file before Friday?"
+          },
+          {
+            "text": "Lee",
+            "type": "person",
+            "context": "Thanks, Lee"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "correspondence",
+        "runner_up_type": "other",
+        "rationale": "The document is a short, informal message between two people asking for a file by a certain date, which fits the definition of correspondence.",
+        "confidence": 5,
+        "confidence_reason": "The text contains clear indicators of interpersonal messaging (names, conversational greeting, and request)."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Sam, can you send over the file before Friday? Thanks, Lee\n\nEXTRACTED ENTITIES:\n- [person] Sam\n- [date] Friday\n- [person] Lee",
+          "raw_response": "{\n  \"doc_type\": \"correspondence\",\n  \"runner_up_type\": \"other\",\n  \"rationale\": \"The document is a short, informal message between two people asking for a file by a certain date, which fits the definition of correspondence.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text contains clear indicators of interpersonal messaging (names, conversational greeting, and request).\"\n}",
+          "prompt_tokens": 104,
+          "completion_tokens": 93,
+          "latency_s": 3.9057,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text contains clear indicators of interpersonal messaging (names, conversational greeting, and request).",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "2c1b59946ededaba",
+      "trace_id": "7e37b05ceee26ff02f2e74c2da63c645",
+      "parent_span_id": "a0fa9956cf7ecb2b",
+      "name": "summarization",
+      "started_at": "2026-11-10T10:26:41.353601+00:00",
+      "latency_s": 3.4926,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "doc_007_tiny_email",
+          "text": "Hi Sam, can you send over the file before Friday? Thanks, Lee",
+          "word_count": 12,
+          "char_count": 61
+        },
+        "entities": [
+          {
+            "text": "Sam",
+            "type": "person",
+            "context": "Hi Sam, can you send over"
+          },
+          {
+            "text": "Friday",
+            "type": "date",
+            "context": "over the file before Friday?"
+          },
+          {
+            "text": "Lee",
+            "type": "person",
+            "context": "Thanks, Lee"
+          }
+        ],
+        "doc_type": "correspondence"
+      },
+      "output": {
+        "title": "Request for File Transfer",
+        "summary": "Lee has requested that Sam send a file before Friday.",
+        "key_fields": [
+          {
+            "name": "sender",
+            "value": "Lee"
+          },
+          {
+            "name": "recipient",
+            "value": "Sam"
+          },
+          {
+            "name": "purpose",
+            "value": "Requesting a file"
+          },
+          {
+            "name": "requested_actions",
+            "value": "Send over the file"
+          },
+          {
+            "name": "deadlines",
+            "value": "Before Friday"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is extremely short and unambiguous, making all key fields straightforward to extract."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: correspondence.\nTailor key_fields to this type. Focus on: sender, recipient, purpose, requested actions, deadlines.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nHi Sam, can you send over the file before Friday? Thanks, Lee\n\nEXTRACTED ENTITIES:\n- [person] Sam\n- [date] Friday\n- [person] Lee",
+          "raw_response": "{\n  \"title\": \"Request for File Transfer\",\n  \"summary\": \"Lee has requested that Sam send a file before Friday.\",\n  \"key_fields\": [\n    {\n      \"name\": \"sender\",\n      \"value\": \"Lee\"\n    },\n    {\n      \"name\": \"recipient\",\n      \"value\": \"Sam\"\n    },\n    {\n      \"name\": \"purpose\",\n      \"value\": \"Requesting a file\"\n    },\n    {\n      \"name\": \"requested_actions\",\n      \"value\": \"Send over the file\"\n    },\n    {\n      \"name\": \"deadlines\",\n      \"value\": \"Before Friday\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is extremely short and unambiguous, making all key fields straightforward to extract.\"\n}",
+          "prompt_tokens": 122,
+          "completion_tokens": 195,
+          "latency_s": 1.3983,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is extremely short and unambiguous, making all key fields straightforward to extract.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

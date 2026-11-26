@@ -1,0 +1,44 @@
+{
+  "case_id": "oracle_53bf1902",
+  "trace_id": "53bf1902c92e5701e60ebd38a833a0af",
+  "doc_id": "d15_letter_binding",
+  "created_at": "2026-11-10T15:19:30.539354+00:00",
+  "input_text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Copperfield Ltd. will supply\nlogistics coordination for 6 months starting 6 September 2024 at a rate of $12,000 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Copperfield Ltd.",
+  "failing_step": "classification",
+  "category": "misclassification",
+  "bad_output": {
+    "doc_type": "contract",
+    "runner_up_type": "correspondence",
+    "rationale": "The document is written as a letter confirming terms and explicitly states that it will serve as a binding agreement once signed."
+  },
+  "corrected_output": null,
+  "acceptable_types": [
+    "correspondence"
+  ],
+  "diagnosis_agreed": false,
+  "note": "classified as contract, accepted ['correspondence']",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "correspondence"
+      ]
+    },
+    {
+      "kind": "entity_present",
+      "text": "Copperfield Ltd."
+    },
+    {
+      "kind": "entity_present",
+      "text": "Lena Fischer"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

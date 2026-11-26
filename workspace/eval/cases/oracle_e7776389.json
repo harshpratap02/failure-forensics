@@ -1,0 +1,68 @@
+{
+  "case_id": "oracle_e7776389",
+  "trace_id": "e7776389438d70f4cd072343a08b1458",
+  "doc_id": "d48_net_terms",
+  "created_at": "2026-11-10T15:19:30.777666+00:00",
+  "input_text": "INVOICE #5717\nFrom: Northwind Analytics   To: Copperfield Ltd.\nDate: 7 November 2024\nItems: 33x Printer cartridges @ $42.00 = $1,386.00\nTotal: $1,386.00 USD\nPayment terms: net 30.",
+  "failing_step": "summarization",
+  "category": "prompt_failure",
+  "bad_output": {
+    "title": "Invoice 5717 from Northwind Analytics",
+    "summary": "Invoice #5717 issued by Northwind Analytics to Copperfield Ltd. on 7 November 2024 for 33 printer cartridges at a total of $1,386.00 USD with net 30 payment terms.",
+    "key_fields": [
+      {
+        "name": "vendor",
+        "value": "Northwind Analytics"
+      },
+      {
+        "name": "customer",
+        "value": "Copperfield Ltd."
+      },
+      {
+        "name": "invoice number",
+        "value": "5717"
+      },
+      {
+        "name": "line items",
+        "value": "33x Printer cartridges @ $42.00 = $1,386.00"
+      },
+      {
+        "name": "total amount and currency",
+        "value": "$1,386.00 USD"
+      },
+      {
+        "name": "due date",
+        "value": "7 December 2024"
+      }
+    ]
+  },
+  "corrected_output": null,
+  "acceptable_types": [],
+  "diagnosis_agreed": false,
+  "note": "dates that are not in the document: 2024-12-07",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "invoice"
+      ]
+    },
+    {
+      "kind": "field_number",
+      "field": "total amount and currency",
+      "number": 1386.0
+    },
+    {
+      "kind": "entity_present",
+      "text": "Northwind Analytics"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

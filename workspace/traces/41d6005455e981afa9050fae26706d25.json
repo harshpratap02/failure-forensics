@@ -1,0 +1,37 @@
+{
+  "trace_id": "41d6005455e981afa9050fae26706d25",
+  "root_span_id": "b05eb78fffc64cca",
+  "doc_id": "doc_empty",
+  "started_at": "2026-11-04T23:58:56.313980+00:00",
+  "ended_at": "2026-11-04T23:58:56.314292+00:00",
+  "duration_s": 0.0,
+  "status": "failure",
+  "final_score": 0.0,
+  "final_output": null,
+  "error": "ValueError: Empty document",
+  "metadata": {
+    "expected_type": "other",
+    "failure_mode": "empty_input"
+  },
+  "spans": [
+    {
+      "span_id": "88b59f294293404d",
+      "trace_id": "41d6005455e981afa9050fae26706d25",
+      "parent_span_id": "b05eb78fffc64cca",
+      "name": "intake",
+      "started_at": "2026-11-04T23:58:56.314119+00:00",
+      "latency_s": 0.0001,
+      "status": "error",
+      "input": {
+        "doc_id": "doc_empty",
+        "raw_text": "   "
+      },
+      "output": null,
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": "ValueError: Empty document"
+    }
+  ]
+}

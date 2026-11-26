@@ -1,0 +1,401 @@
+{
+  "trace_id": "b699999b645a00d4293df392b3561abf",
+  "root_span_id": "cd65b270e4255720",
+  "doc_id": "d02_letter_binding",
+  "started_at": "2026-11-10T14:04:53.745653+00:00",
+  "ended_at": "2026-11-10T14:05:25.221978+00:00",
+  "duration_s": 31.476,
+  "status": "success",
+  "final_score": 1.0,
+  "final_output": {
+    "doc_id": "d02_letter_binding",
+    "entities": [
+      {
+        "text": "Marcus",
+        "type": "person",
+        "context": "Dear Marcus,"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "Northwind Analytics will supply"
+      },
+      {
+        "text": "3 months",
+        "type": "key_term",
+        "context": "software maintenance for 3 months"
+      },
+      {
+        "text": "1 July 2024",
+        "type": "date",
+        "context": "starting 1 July 2024 at"
+      },
+      {
+        "text": "$9,500",
+        "type": "amount",
+        "context": "rate of $9,500 per month."
+      },
+      {
+        "text": "Lena Fischer",
+        "type": "person",
+        "context": "Kind regards,\nLena Fischer, Northwind Analytics"
+      },
+      {
+        "text": "Northwind Analytics",
+        "type": "organization",
+        "context": "Lena Fischer, Northwind Analytics"
+      }
+    ],
+    "doc_type": "contract",
+    "summary": {
+      "title": "Software Maintenance Agreement - Northwind Analytics",
+      "summary": "This document confirms the agreement between Northwind Analytics and Marcus for software maintenance services starting 1 July 2024 for a duration of 3 months at a rate of $9,500 per month.",
+      "key_fields": [
+        {
+          "name": "Parties",
+          "value": "Northwind Analytics and Marcus"
+        },
+        {
+          "name": "Effective Date",
+          "value": "1 July 2024"
+        },
+        {
+          "name": "Term or Duration",
+          "value": "3 months"
+        },
+        {
+          "name": "Payment Terms",
+          "value": "$9,500 per month"
+        },
+        {
+          "name": "Key Obligations",
+          "value": "Northwind Analytics will supply software maintenance"
+        },
+        {
+          "name": "Termination Conditions",
+          "value": "not specified"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all necessary contractual terms which map directly to the requested key fields."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "letter_binding",
+    "failure_mode": "letter_binding",
+    "expected_type": "correspondence",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "correspondence"
+        ]
+      },
+      {
+        "kind": "entity_present",
+        "text": "Northwind Analytics"
+      },
+      {
+        "kind": "entity_present",
+        "text": "Lena Fischer"
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "classification",
+      "failures": [
+        {
+          "step": "classification",
+          "check": "type",
+          "message": "classified as contract, accepted ['correspondence']"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "fd1d9cf987f23f0d",
+      "trace_id": "b699999b645a00d4293df392b3561abf",
+      "parent_span_id": "cd65b270e4255720",
+      "name": "intake",
+      "started_at": "2026-11-10T14:04:53.745782+00:00",
+      "latency_s": 0.0002,
+      "status": "ok",
+      "input": {
+        "doc_id": "d02_letter_binding",
+        "raw_text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics"
+      },
+      "output": {
+        "doc_id": "d02_letter_binding",
+        "text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+        "word_count": 58,
+        "char_count": 349
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "afcfb34f1178e453",
+      "trace_id": "b699999b645a00d4293df392b3561abf",
+      "parent_span_id": "cd65b270e4255720",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:04:53.746590+00:00",
+      "latency_s": 13.7959,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d02_letter_binding",
+          "text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+          "word_count": 58,
+          "char_count": 349
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Dear Marcus,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Northwind Analytics will supply"
+          },
+          {
+            "text": "3 months",
+            "type": "key_term",
+            "context": "software maintenance for 3 months"
+          },
+          {
+            "text": "1 July 2024",
+            "type": "date",
+            "context": "starting 1 July 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "rate of $9,500 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Kind regards,\nLena Fischer, Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Lena Fischer, Northwind Analytics"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All entities including names, organizations, dates, amounts, and durations were clearly identified and extracted with verbatim context."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nDear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Marcus\",\n      \"type\": \"person\",\n      \"context\": \"Dear Marcus,\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"Northwind Analytics will supply\"\n    },\n    {\n      \"text\": \"3 months\",\n      \"type\": \"key_term\",\n      \"context\": \"software maintenance for 3 months\"\n    },\n    {\n      \"text\": \"1 July 2024\",\n      \"type\": \"date\",\n      \"context\": \"starting 1 July 2024 at\"\n    },\n    {\n      \"text\": \"$9,500\",\n      \"type\": \"amount\",\n      \"context\": \"rate of $9,500 per month.\"\n    },\n    {\n      \"text\": \"Lena Fischer\",\n      \"type\": \"person\",\n      \"context\": \"Kind regards,\\nLena Fischer, Northwind Analytics\"\n    },\n    {\n      \"text\": \"Northwind Analytics\",\n      \"type\": \"organization\",\n      \"context\": \"Lena Fischer, Northwind Analytics\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All entities including names, organizations, dates, amounts, and durations were clearly identified and extracted with verbatim context.\"\n}",
+          "prompt_tokens": 158,
+          "completion_tokens": 321,
+          "latency_s": 13.7955,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All entities including names, organizations, dates, amounts, and durations were clearly identified and extracted with verbatim context.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "3e72e2c5d8a2e8aa",
+      "trace_id": "b699999b645a00d4293df392b3561abf",
+      "parent_span_id": "cd65b270e4255720",
+      "name": "classification",
+      "started_at": "2026-11-10T14:05:07.542594+00:00",
+      "latency_s": 0.9999,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d02_letter_binding",
+          "text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+          "word_count": 58,
+          "char_count": 349
+        },
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Dear Marcus,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Northwind Analytics will supply"
+          },
+          {
+            "text": "3 months",
+            "type": "key_term",
+            "context": "software maintenance for 3 months"
+          },
+          {
+            "text": "1 July 2024",
+            "type": "date",
+            "context": "starting 1 July 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "rate of $9,500 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Kind regards,\nLena Fischer, Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Lena Fischer, Northwind Analytics"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "contract",
+        "runner_up_type": "correspondence",
+        "rationale": "The document is written in the form of a letter, but it explicitly states that upon signing, it will serve as a binding agreement containing terms, rates, and duration, which makes it a contract.",
+        "confidence": 5,
+        "confidence_reason": "The text explicitly defines binding terms, rates, and requests a signature to finalize an agreement."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics\n\nEXTRACTED ENTITIES:\n- [person] Marcus\n- [organization] Northwind Analytics\n- [key_term] 3 months\n- [date] 1 July 2024\n- [amount] $9,500\n- [person] Lena Fischer\n- [organization] Northwind Analytics",
+          "raw_response": "{\n  \"doc_type\": \"contract\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document is written in the form of a letter, but it explicitly states that upon signing, it will serve as a binding agreement containing terms, rates, and duration, which makes it a contract.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The text explicitly defines binding terms, rates, and requests a signature to finalize an agreement.\"\n}",
+          "prompt_tokens": 218,
+          "completion_tokens": 107,
+          "latency_s": 0.9997,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The text explicitly defines binding terms, rates, and requests a signature to finalize an agreement.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "53616e5dc47538e3",
+      "trace_id": "b699999b645a00d4293df392b3561abf",
+      "parent_span_id": "cd65b270e4255720",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:05:08.542658+00:00",
+      "latency_s": 16.6792,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d02_letter_binding",
+          "text": "Dear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics",
+          "word_count": 58,
+          "char_count": 349
+        },
+        "entities": [
+          {
+            "text": "Marcus",
+            "type": "person",
+            "context": "Dear Marcus,"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Northwind Analytics will supply"
+          },
+          {
+            "text": "3 months",
+            "type": "key_term",
+            "context": "software maintenance for 3 months"
+          },
+          {
+            "text": "1 July 2024",
+            "type": "date",
+            "context": "starting 1 July 2024 at"
+          },
+          {
+            "text": "$9,500",
+            "type": "amount",
+            "context": "rate of $9,500 per month."
+          },
+          {
+            "text": "Lena Fischer",
+            "type": "person",
+            "context": "Kind regards,\nLena Fischer, Northwind Analytics"
+          },
+          {
+            "text": "Northwind Analytics",
+            "type": "organization",
+            "context": "Lena Fischer, Northwind Analytics"
+          }
+        ],
+        "doc_type": "contract"
+      },
+      "output": {
+        "title": "Software Maintenance Agreement - Northwind Analytics",
+        "summary": "This document confirms the agreement between Northwind Analytics and Marcus for software maintenance services starting 1 July 2024 for a duration of 3 months at a rate of $9,500 per month.",
+        "key_fields": [
+          {
+            "name": "Parties",
+            "value": "Northwind Analytics and Marcus"
+          },
+          {
+            "name": "Effective Date",
+            "value": "1 July 2024"
+          },
+          {
+            "name": "Term or Duration",
+            "value": "3 months"
+          },
+          {
+            "name": "Payment Terms",
+            "value": "$9,500 per month"
+          },
+          {
+            "name": "Key Obligations",
+            "value": "Northwind Analytics will supply software maintenance"
+          },
+          {
+            "name": "Termination Conditions",
+            "value": "not specified"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "The document is short, clear, and contains all necessary contractual terms which map directly to the requested key fields."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: contract.\nTailor key_fields to this type. Focus on: parties, effective date, term or duration, payment terms, key obligations, termination conditions.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nDear Marcus,\nFurther to our call, I am writing to confirm the terms we discussed: Northwind Analytics will supply\nsoftware maintenance for 3 months starting 1 July 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nLena Fischer, Northwind Analytics\n\nEXTRACTED ENTITIES:\n- [person] Marcus\n- [organization] Northwind Analytics\n- [key_term] 3 months\n- [date] 1 July 2024\n- [amount] $9,500\n- [person] Lena Fischer\n- [organization] Northwind Analytics",
+          "raw_response": "{\n  \"title\": \"Software Maintenance Agreement - Northwind Analytics\",\n  \"summary\": \"This document confirms the agreement between Northwind Analytics and Marcus for software maintenance services starting 1 July 2024 for a duration of 3 months at a rate of $9,500 per month.\",\n  \"key_fields\": [\n    {\n      \"name\": \"Parties\",\n      \"value\": \"Northwind Analytics and Marcus\"\n    },\n    {\n      \"name\": \"Effective Date\",\n      \"value\": \"1 July 2024\"\n    },\n    {\n      \"name\": \"Term or Duration\",\n      \"value\": \"3 months\"\n    },\n    {\n      \"name\": \"Payment Terms\",\n      \"value\": \"$9,500 per month\"\n    },\n    {\n      \"name\": \"Key Obligations\",\n      \"value\": \"Northwind Analytics will supply software maintenance\"\n    },\n    {\n      \"name\": \"Termination Conditions\",\n      \"value\": \"not specified\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document is short, clear, and contains all necessary contractual terms which map directly to the requested key fields.\"\n}",
+          "prompt_tokens": 243,
+          "completion_tokens": 279,
+          "latency_s": 11.6789,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document is short, clear, and contains all necessary contractual terms which map directly to the requested key fields.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

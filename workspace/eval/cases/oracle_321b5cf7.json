@@ -1,0 +1,44 @@
+{
+  "case_id": "oracle_321b5cf7",
+  "trace_id": "321b5cf72c607d0fa35ed4da259a9480",
+  "doc_id": "d18_letter_binding",
+  "created_at": "2026-11-10T15:19:30.517985+00:00",
+  "input_text": "Dear Daniel,\nFurther to our call, I am writing to confirm the terms we discussed: Zenith Office Co. will supply\ndesign services for 9 months starting 22 February 2024 at a rate of $9,500 per month.\nIf these terms are acceptable, please sign below and this letter will serve as our binding agreement.\nKind regards,\nTomas Brandt, Zenith Office Co.",
+  "failing_step": "classification",
+  "category": "misclassification",
+  "bad_output": {
+    "doc_type": "contract",
+    "runner_up_type": "correspondence",
+    "rationale": "The document is written as a letter confirming terms of service that becomes a binding agreement upon signature."
+  },
+  "corrected_output": null,
+  "acceptable_types": [
+    "correspondence"
+  ],
+  "diagnosis_agreed": false,
+  "note": "classified as contract, accepted ['correspondence']",
+  "pipeline_version": "v1",
+  "source": "oracle",
+  "checks": [
+    {
+      "kind": "type",
+      "accept": [
+        "correspondence"
+      ]
+    },
+    {
+      "kind": "entity_present",
+      "text": "Zenith Office Co."
+    },
+    {
+      "kind": "entity_present",
+      "text": "Tomas Brandt"
+    },
+    {
+      "kind": "no_invented_dates"
+    },
+    {
+      "kind": "no_invented_amounts"
+    }
+  ]
+}

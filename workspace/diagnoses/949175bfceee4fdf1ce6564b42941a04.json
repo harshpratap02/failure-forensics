@@ -1,0 +1,30 @@
+{
+  "trace_id": "949175bfceee4fdf1ce6564b42941a04",
+  "doc_id": "doc_003_invoice_mixed_currency",
+  "root_cause_step": "summarization",
+  "category": "prompt_failure",
+  "certainty": "low",
+  "explanation": "Step 4 (summarization) failed with a prompt failure. The step provided an inferred due date ('12 July 2024') instead of noting that an explicit due date was not specified in the document. Certainty is low, so a human should confirm.",
+  "evidence": [
+    {
+      "step": "summarization",
+      "kind": "output",
+      "text": "12 July 2024 (Within 30 days of 12 June 2024)",
+      "verified": true
+    },
+    {
+      "step": "summarization",
+      "kind": "source",
+      "text": "Please remit total within 30 days.",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 5,
+    "classification": 5,
+    "summarization": 4
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-04T20:49:25.833970+00:00"
+}

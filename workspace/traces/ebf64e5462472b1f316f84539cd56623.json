@@ -1,0 +1,393 @@
+{
+  "trace_id": "ebf64e5462472b1f316f84539cd56623",
+  "root_span_id": "d1f2df56080c92d5",
+  "doc_id": "d22_ocr_noise",
+  "started_at": "2026-11-10T14:15:21.022209+00:00",
+  "ended_at": "2026-11-10T14:15:41.545419+00:00",
+  "duration_s": 20.523,
+  "status": "success",
+  "final_score": null,
+  "final_output": {
+    "doc_id": "d22_ocr_noise",
+    "entities": [
+      {
+        "text": "Copperfield Ltd.",
+        "type": "organization",
+        "context": "Fr0m: Copperfield Ltd."
+      },
+      {
+        "text": "Redwood Partners",
+        "type": "organization",
+        "context": "To: Redwood Partners"
+      },
+      {
+        "text": "17 July 2024",
+        "type": "date",
+        "context": "Date: 17 July 2024"
+      },
+      {
+        "text": "$42.00",
+        "type": "amount",
+        "context": "@ $42.00 = $420.00"
+      },
+      {
+        "text": "$420.00",
+        "type": "amount",
+        "context": "= $420.00"
+      },
+      {
+        "text": "$420.00 USD",
+        "type": "amount",
+        "context": "T0ta1: $420.00 USD"
+      },
+      {
+        "text": "Printer cartridges",
+        "type": "key_term",
+        "context": "10x Printer cartridges @"
+      }
+    ],
+    "doc_type": "invoice",
+    "summary": {
+      "title": "Invoice 2964 from Copperfield Ltd. to Redwood Partners",
+      "summary": "This is an invoice issued by Copperfield Ltd. to Redwood Partners for 10 printer cartridges totaling $420.00 USD, with a due date within 30 days of 17 July 2024.",
+      "key_fields": [
+        {
+          "name": "vendor",
+          "value": "Copperfield Ltd."
+        },
+        {
+          "name": "customer",
+          "value": "Redwood Partners"
+        },
+        {
+          "name": "invoice number",
+          "value": "2964"
+        },
+        {
+          "name": "line items",
+          "value": "10x Printer cartridges @ $42.00 = $420.00"
+        },
+        {
+          "name": "total amount and currency",
+          "value": "$420.00 USD"
+        },
+        {
+          "name": "due date",
+          "value": "16 August 2024"
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields such as vendor, customer, invoice number, line items, and total are clearly present and unambiguous."
+    }
+  },
+  "error": null,
+  "metadata": {
+    "pipeline_version": "v1",
+    "batch_id": "demo50",
+    "family": "ocr_noise",
+    "failure_mode": "ocr_noise",
+    "expected_type": "invoice",
+    "checks": [
+      {
+        "kind": "type",
+        "accept": [
+          "invoice"
+        ]
+      },
+      {
+        "kind": "no_invented_dates"
+      },
+      {
+        "kind": "no_invented_amounts"
+      }
+    ],
+    "oracle": {
+      "verdict": "fail",
+      "step": "summarization",
+      "failures": [
+        {
+          "step": "summarization",
+          "check": "no_invented_dates",
+          "message": "dates that are not in the document: 2024-08-16"
+        }
+      ]
+    }
+  },
+  "spans": [
+    {
+      "span_id": "5e46d8dbbdfdb6b0",
+      "trace_id": "ebf64e5462472b1f316f84539cd56623",
+      "parent_span_id": "d1f2df56080c92d5",
+      "name": "intake",
+      "started_at": "2026-11-10T14:15:21.022305+00:00",
+      "latency_s": 0.0001,
+      "status": "ok",
+      "input": {
+        "doc_id": "d22_ocr_noise",
+        "raw_text": "INV0ICE #2964\nFr0m: Copperfield Ltd.   To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days."
+      },
+      "output": {
+        "doc_id": "d22_ocr_noise",
+        "text": "INV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+        "word_count": 29,
+        "char_count": 179
+      },
+      "llm_calls": [],
+      "confidence": null,
+      "confidence_reason": null,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "77a9db8d486a6916",
+      "trace_id": "ebf64e5462472b1f316f84539cd56623",
+      "parent_span_id": "d1f2df56080c92d5",
+      "name": "extraction",
+      "started_at": "2026-11-10T14:15:21.022463+00:00",
+      "latency_s": 1.1927,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d22_ocr_noise",
+          "text": "INV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 179
+        }
+      },
+      "output": {
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "17 July 2024",
+            "type": "date",
+            "context": "Date: 17 July 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $420.00"
+          },
+          {
+            "text": "$420.00",
+            "type": "amount",
+            "context": "= $420.00"
+          },
+          {
+            "text": "$420.00 USD",
+            "type": "amount",
+            "context": "T0ta1: $420.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "10x Printer cartridges @"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were successfully extracted with clear context snippets."
+      },
+      "llm_calls": [
+        {
+          "system": "You extract structured entities from business documents.\nExtract people, organizations, dates, monetary amounts (keep currency symbols and codes), and key terms.\nFor each entity, give a short verbatim snippet from the document as context.\nFinally, rate your confidence from 1 to 5 that the extraction is complete and correct, and explain briefly.",
+          "user": "DOCUMENT:\nINV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+          "raw_response": "{\n  \"entities\": [\n    {\n      \"text\": \"Copperfield Ltd.\",\n      \"type\": \"organization\",\n      \"context\": \"Fr0m: Copperfield Ltd.\"\n    },\n    {\n      \"text\": \"Redwood Partners\",\n      \"type\": \"organization\",\n      \"context\": \"To: Redwood Partners\"\n    },\n    {\n      \"text\": \"17 July 2024\",\n      \"type\": \"date\",\n      \"context\": \"Date: 17 July 2024\"\n    },\n    {\n      \"text\": \"$42.00\",\n      \"type\": \"amount\",\n      \"context\": \"@ $42.00 = $420.00\"\n    },\n    {\n      \"text\": \"$420.00\",\n      \"type\": \"amount\",\n      \"context\": \"= $420.00\"\n    },\n    {\n      \"text\": \"$420.00 USD\",\n      \"type\": \"amount\",\n      \"context\": \"T0ta1: $420.00 USD\"\n    },\n    {\n      \"text\": \"Printer cartridges\",\n      \"type\": \"key_term\",\n      \"context\": \"10x Printer cartridges @\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All relevant entities including organizations, dates, amounts, and key terms were successfully extracted with clear context snippets.\"\n}",
+          "prompt_tokens": 159,
+          "completion_tokens": 343,
+          "latency_s": 1.1924,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All relevant entities including organizations, dates, amounts, and key terms were successfully extracted with clear context snippets.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "f9e8e66491a5aac0",
+      "trace_id": "ebf64e5462472b1f316f84539cd56623",
+      "parent_span_id": "d1f2df56080c92d5",
+      "name": "classification",
+      "started_at": "2026-11-10T14:15:22.215223+00:00",
+      "latency_s": 13.1381,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d22_ocr_noise",
+          "text": "INV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 179
+        },
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "17 July 2024",
+            "type": "date",
+            "context": "Date: 17 July 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $420.00"
+          },
+          {
+            "text": "$420.00",
+            "type": "amount",
+            "context": "= $420.00"
+          },
+          {
+            "text": "$420.00 USD",
+            "type": "amount",
+            "context": "T0ta1: $420.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "10x Printer cartridges @"
+          }
+        ]
+      },
+      "output": {
+        "doc_type": "invoice",
+        "runner_up_type": "correspondence",
+        "rationale": "The document explicitly starts with INVOICE #2964, lists items purchased with prices, a total amount, and payment terms, which are all definitive characteristics of an invoice.",
+        "confidence": 5,
+        "confidence_reason": "The document contains standard invoice headings, itemized charges, and a payment request for a specific total."
+      },
+      "llm_calls": [
+        {
+          "system": "You classify business documents into exactly one type:\ncontract, invoice, report, correspondence, or other.\nYou are given the document and the entities extracted from it.\nAlso give the runner up type, a brief rationale, and a confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfield Ltd.\n- [organization] Redwood Partners\n- [date] 17 July 2024\n- [amount] $42.00\n- [amount] $420.00\n- [amount] $420.00 USD\n- [key_term] Printer cartridges",
+          "raw_response": "{\n  \"doc_type\": \"invoice\",\n  \"runner_up_type\": \"correspondence\",\n  \"rationale\": \"The document explicitly starts with INVOICE #2964, lists items purchased with prices, a total amount, and payment terms, which are all definitive characteristics of an invoice.\",\n  \"confidence\": 5,\n  \"confidence_reason\": \"The document contains standard invoice headings, itemized charges, and a payment request for a specific total.\"\n}",
+          "prompt_tokens": 231,
+          "completion_tokens": 106,
+          "latency_s": 8.3305,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "The document contains standard invoice headings, itemized charges, and a payment request for a specific total.",
+      "warnings": [],
+      "error": null
+    },
+    {
+      "span_id": "005e545ae683ce36",
+      "trace_id": "ebf64e5462472b1f316f84539cd56623",
+      "parent_span_id": "d1f2df56080c92d5",
+      "name": "summarization",
+      "started_at": "2026-11-10T14:15:35.353388+00:00",
+      "latency_s": 6.1919,
+      "status": "ok",
+      "input": {
+        "doc": {
+          "doc_id": "d22_ocr_noise",
+          "text": "INV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.",
+          "word_count": 29,
+          "char_count": 179
+        },
+        "entities": [
+          {
+            "text": "Copperfield Ltd.",
+            "type": "organization",
+            "context": "Fr0m: Copperfield Ltd."
+          },
+          {
+            "text": "Redwood Partners",
+            "type": "organization",
+            "context": "To: Redwood Partners"
+          },
+          {
+            "text": "17 July 2024",
+            "type": "date",
+            "context": "Date: 17 July 2024"
+          },
+          {
+            "text": "$42.00",
+            "type": "amount",
+            "context": "@ $42.00 = $420.00"
+          },
+          {
+            "text": "$420.00",
+            "type": "amount",
+            "context": "= $420.00"
+          },
+          {
+            "text": "$420.00 USD",
+            "type": "amount",
+            "context": "T0ta1: $420.00 USD"
+          },
+          {
+            "text": "Printer cartridges",
+            "type": "key_term",
+            "context": "10x Printer cartridges @"
+          }
+        ],
+        "doc_type": "invoice"
+      },
+      "output": {
+        "title": "Invoice 2964 from Copperfield Ltd. to Redwood Partners",
+        "summary": "This is an invoice issued by Copperfield Ltd. to Redwood Partners for 10 printer cartridges totaling $420.00 USD, with a due date within 30 days of 17 July 2024.",
+        "key_fields": [
+          {
+            "name": "vendor",
+            "value": "Copperfield Ltd."
+          },
+          {
+            "name": "customer",
+            "value": "Redwood Partners"
+          },
+          {
+            "name": "invoice number",
+            "value": "2964"
+          },
+          {
+            "name": "line items",
+            "value": "10x Printer cartridges @ $42.00 = $420.00"
+          },
+          {
+            "name": "total amount and currency",
+            "value": "$420.00 USD"
+          },
+          {
+            "name": "due date",
+            "value": "16 August 2024"
+          }
+        ],
+        "confidence": 5,
+        "confidence_reason": "All required key fields such as vendor, customer, invoice number, line items, and total are clearly present and unambiguous."
+      },
+      "llm_calls": [
+        {
+          "system": "You write structured summaries of business documents.\nThe document type is: invoice.\nTailor key_fields to this type. Focus on: vendor, customer, invoice number, line items, total amount and currency, due date.\nWrite a concise summary and a title. If a field is not in the document, say 'not specified'.\nRate your confidence from 1 to 5 with a reason.",
+          "user": "DOCUMENT:\nINV0ICE #2964\nFr0m: Copperfield Ltd. To: Redwood Partners\nDate: 17 July 2024\n1tems: 10x Printer cartridges @ $42.00 = $420.00\nT0ta1: $420.00 USD\nPlease remit t0tal within 30 days.\n\nEXTRACTED ENTITIES:\n- [organization] Copperfield Ltd.\n- [organization] Redwood Partners\n- [date] 17 July 2024\n- [amount] $42.00\n- [amount] $420.00\n- [amount] $420.00 USD\n- [key_term] Printer cartridges",
+          "raw_response": "{\n  \"title\": \"Invoice 2964 from Copperfield Ltd. to Redwood Partners\",\n  \"summary\": \"This is an invoice issued by Copperfield Ltd. to Redwood Partners for 10 printer cartridges totaling $420.00 USD, with a due date within 30 days of 17 July 2024.\",\n  \"key_fields\": [\n    {\n      \"name\": \"vendor\",\n      \"value\": \"Copperfield Ltd.\"\n    },\n    {\n      \"name\": \"customer\",\n      \"value\": \"Redwood Partners\"\n    },\n    {\n      \"name\": \"invoice number\",\n      \"value\": \"2964\"\n    },\n    {\n      \"name\": \"line items\",\n      \"value\": \"10x Printer cartridges @ $42.00 = $420.00\"\n    },\n    {\n      \"name\": \"total amount and currency\",\n      \"value\": \"$420.00 USD\"\n    },\n    {\n      \"name\": \"due date\",\n      \"value\": \"16 August 2024\"\n    }\n  ],\n  \"confidence\": 5,\n  \"confidence_reason\": \"All required key fields such as vendor, customer, invoice number, line items, and total are clearly present and unambiguous.\"\n}",
+          "prompt_tokens": 256,
+          "completion_tokens": 307,
+          "latency_s": 6.1917,
+          "error": null
+        }
+      ],
+      "confidence": 5,
+      "confidence_reason": "All required key fields such as vendor, customer, invoice number, line items, and total are clearly present and unambiguous.",
+      "warnings": [],
+      "error": null
+    }
+  ]
+}

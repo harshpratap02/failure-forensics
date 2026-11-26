@@ -1,0 +1,24 @@
+{
+  "trace_id": "b165be8603dc0ddcfb0814217a4d9fc6",
+  "doc_id": "d20_net_terms",
+  "root_cause_step": "summarization",
+  "category": "prompt_failure",
+  "certainty": "medium",
+  "explanation": "Step 4 (summarization) failed with a prompt failure. The due date '10 October 2024' is an inferred/calculated value not stated in the source document. Instructions required setting fields not explicitly present to 'not specified'.",
+  "evidence": [
+    {
+      "step": "summarization",
+      "kind": "output",
+      "text": "\"value\": \"10 October 2024\"",
+      "verified": true
+    }
+  ],
+  "affected_steps": [],
+  "step_scores": {
+    "extraction": 4,
+    "classification": 5,
+    "summarization": 3
+  },
+  "judge_model": "gemini-3.6-flash",
+  "analyzed_at": "2026-11-22T11:28:24.806627+00:00"
+}
